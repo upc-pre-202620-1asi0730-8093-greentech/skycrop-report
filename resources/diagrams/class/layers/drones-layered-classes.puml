@@ -8,179 +8,226 @@ hide empty members
 left to right direction
 title SkyCrop - Drone Management - Layered Class Design
 package "Interfaces / Presentation" as interfacesLayer {
-class DroneController <<controller>> {
--service: IDroneApplicationService
-+register(request: RegisterDroneRequest): DroneResource
-+getById(id: Long): DroneResource
+class DronesController <<controller>> {
+-queries: IDroneQueryService
+-commands: IDroneCommandService
++getAll(): IActionResult
++getById(id: int): IActionResult
++create(resource: CreateDroneResource): IActionResult
++update(id: int, resource: UpdateDroneResource): IActionResult
 }
-class RegisterDroneRequest <<request>> {
--ownerId: Long
--serialNumber: String
--model: String
+class FlightRoutesController <<controller>> {
+-queries: IDroneQueryService
+-commands: IDroneCommandService
++getAll(): IActionResult
++getById(id: int): IActionResult
++create(resource: CreateFlightRouteResource): IActionResult
++update(id: int, resource: UpdateFlightRouteResource): IActionResult
+}
+class FlightsController <<controller>> {
+-queries: IDroneQueryService
+-commands: IDroneCommandService
++getAll(): IActionResult
++getById(id: int): IActionResult
++plan(resource: PlanFlightResource): IActionResult
++cancel(id: int, resource: CancelFlightResource): IActionResult
+}
+class AerialImagesController <<controller>> {
+-queries: IDroneQueryService
++getAll(): IActionResult
++getById(id: int): IActionResult
+}
+class CreateDroneResource <<resource>> {
++name: String
++model: String
++serialNumber: String
++camera: String
++autonomyMinutes: Decimal
++battery: Decimal
++imageUrl: String?
++status: String
 }
 class DroneResource <<resource>> {
--id: Long
++id: int
++name: String
++model: String
++serialNumber: String
++camera: String
++autonomyMinutes: Decimal
++battery: Decimal
++status: String
++imageUrl: String
++createdAt: DateTimeOffset?
 }
-class DroneResourceAssembler <<assembler>> {
-+toResource(entity: Drone): DroneResource
+class DroneCommandFromResourceAssembler <<assembler>> {
++toCommandFromResource(resource: CreateDroneResource): CreateDroneCommand
++toCommandFromResource(id: int, resource: UpdateDroneResource): UpdateDroneCommand
+}
+class DroneResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(drone: Drone): DroneResource
++toResourceFromEntity(route: FlightRoute): FlightRouteResource
++toResourceFromEntity(flight: Flight): FlightResource
++toResourceFromEntity(image: AerialImage): AerialImageResource
 }
 }
 package "Application" as applicationLayer {
-class RegisterDroneCommand <<command>> {
--ownerId: Long
--serialNumber: String
--model: String
+class CreateDroneCommand <<command>> {
++name: String
++model: String
++serialNumber: String
++camera: String
++autonomyMinutes: Decimal
++battery: Decimal
++imageUrl: String?
++status: String
 }
-interface IDroneApplicationService {
-+register(command: RegisterDroneCommand): DroneResource
-+getById(id: Long): DroneResource
+interface IDroneCommandService {
++handle(command: CreateDroneCommand): Result<Drone>
++handle(command: UpdateDroneCommand): Result<Drone>
++handle(command: CreateFlightRouteCommand): Result<FlightRoute>
++handle(command: UpdateFlightRouteCommand): Result<FlightRoute>
++handle(command: PlanFlightCommand): Result<Flight>
++handle(command: CancelFlightCommand): Result<Flight>
 }
-class DroneApplicationService <<application service>> {
--repository: IDroneRepository
-+register(command: RegisterDroneCommand): DroneResource
-+getById(id: Long): DroneResource
+interface IDroneQueryService {
++handle(query: GetAllDronesQuery): IEnumerable<Drone>
++handle(query: GetDroneByIdQuery): Drone?
++handle(query: GetAllFlightRoutesQuery): IEnumerable<FlightRoute>
++handle(query: GetAllFlightsQuery): IEnumerable<Flight>
++handle(query: GetAllAerialImagesQuery): IEnumerable<AerialImage>
+}
+class DroneCommandService <<command service>> {
+-drones: IDroneRepository
+-routes: IFlightRouteRepository
+-flights: IFlightRepository
+-unitOfWork: IDroneUnitOfWork
+}
+class DroneQueryService <<query service>> {
+-drones: IDroneRepository
+-routes: IFlightRouteRepository
+-flights: IFlightRepository
+-images: IAerialImageRepository
 }
 }
 package "Domain" as domainLayer {
 class Drone <<aggregate root>> {
--id: Long
+-id: int
+-name: String
+-model: String
 -serialNumber: DroneSerialNumber
--model: Name
--status: DroneStatus
-+configure(): void
+-camera: String
+-autonomyMinutes: Decimal
+-battery: BatteryLevel
+-status: EDroneStatus
+-version: Guid
++update(command: UpdateDroneCommand): void
++touch(): void
+}
+class FlightRoute <<aggregate root>> {
+-id: int
+-name: String
+-plotId: int
+-parameters: FlightParameters
+-waypoints: IReadOnlyCollection<RouteWaypoint>
+-version: Guid
++update(command: UpdateFlightRouteCommand): void
+}
+class Flight <<aggregate root>> {
+-id: int
+-droneId: int
+-flightRouteId: int
+-plotId: int
+-status: EFlightStatus
++cancel(): void
+}
+class AerialImage <<entity>> {
+-id: int
+-flightId: int
+-fileUrl: String
+-capturedAt: DateTimeOffset
+}
+class DroneSerialNumber <<value object>> {
++value: String {readOnly}
++key: String
+}
+class BatteryLevel <<value object>> {
++value: Decimal {readOnly}
+}
+class FlightParameters <<value object>> {
++altitudeMeters: Decimal {readOnly}
++speedMetersPerSecond: Decimal {readOnly}
 }
 interface IDroneRepository <<repository contract>> {
-+findById(id: Long): Drone [0..1]
-+save(entity: Drone): void
++findBySerialKeyAsync(key: String): Drone?
 }
+interface IFlightRouteRepository <<repository contract>>
+interface IFlightRepository <<repository contract>> {
++hasActiveFlightForDroneAsync(droneId: int): bool
++hasActiveFlightForRouteAsync(routeId: int): bool
+}
+interface IAerialImageRepository <<repository contract>>
 }
 package "Infrastructure" as infrastructureLayer {
 class DroneRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): Drone [0..1]
-+save(entity: Drone): void
+-context: AppDbContext
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class FlightRouteRepository <<repository>> {
+-context: AppDbContext
+}
+class FlightRepository <<repository>> {
+-context: AppDbContext
+}
+class AerialImageRepository <<repository>> {
+-context: AppDbContext
+}
+class DroneUnitOfWork <<unit of work>> {
+-context: AppDbContext
++completeAsync(): void
+}
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-DroneController --> IDroneApplicationService : delegates
-DroneController ..> RegisterDroneRequest : receives
-DroneController ..> RegisterDroneCommand : builds
-DroneController ..> DroneResource : responds
-DroneApplicationService ..|> IDroneApplicationService
-IDroneApplicationService ..> RegisterDroneCommand : receives
-DroneApplicationService --> IDroneRepository : queries and persists
-DroneApplicationService ..> Drone : executes operations
-DroneApplicationService ..> DroneResourceAssembler : transforms
-DroneResourceAssembler ..> Drone : reads
-DroneResourceAssembler ..> DroneResource : produces
+DronesController --> IDroneCommandService : delegates
+DronesController --> IDroneQueryService : queries
+FlightRoutesController --> IDroneCommandService : delegates
+FlightRoutesController --> IDroneQueryService : queries
+FlightsController --> IDroneCommandService : delegates
+FlightsController --> IDroneQueryService : queries
+AerialImagesController --> IDroneQueryService : queries
+DronesController ..> CreateDroneResource : receives
+DronesController ..> DroneCommandFromResourceAssembler : transforms
+DronesController ..> DroneResourceFromEntityAssembler : transforms
+DronesController ..> DroneResource : responds
+DroneCommandFromResourceAssembler ..> CreateDroneCommand : builds
+DroneCommandService ..|> IDroneCommandService
+DroneQueryService ..|> IDroneQueryService
+DroneCommandService --> IDroneRepository : persists
+DroneCommandService --> IFlightRouteRepository : persists
+DroneCommandService --> IFlightRepository : persists
+DroneCommandService --> DroneUnitOfWork : commits
+DroneQueryService --> IDroneRepository : queries
+DroneQueryService --> IFlightRouteRepository : queries
+DroneQueryService --> IFlightRepository : queries
+DroneQueryService --> IAerialImageRepository : queries
+DroneResourceFromEntityAssembler ..> Drone : reads
+DroneResourceFromEntityAssembler ..> DroneResource : produces
 DroneRepository ..|> IDroneRepository
-IDroneRepository ..> Drone : persistence contract
-DroneRepository --> SkyCropDbContext : data access
-package "Application" as applicationLayer {
-interface IDroneGateway <<integration contract>> {
-+connect(droneId: Long): boolean
-}
-}
-package "Infrastructure" as infrastructureLayer {
-class DroneGatewayAdapter <<adapter>> {
-+connect(droneId: Long): boolean
-}
-}
-DroneApplicationService --> IDroneGateway : requests an operation
-DroneGatewayAdapter ..|> IDroneGateway
-note bottom of DroneGatewayAdapter
-Encapsulates communication with the registered device.
-end note
-DroneController -[hidden]down-> DroneApplicationService
-DroneApplicationService -[hidden]down-> Drone
-Drone -[hidden]down-> DroneRepository
-legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
-endlegend
-package "Domain" as domainLayer {
-class DroneSerialNumber <<value object>> {
--value: String {readOnly}
-}
-note right of DroneSerialNumber
-Non-empty text after trimming outer whitespace.
-Preserves case; equality compares the stored value.
-Uniqueness is checked by the registration use case.
-end note
-}
+FlightRouteRepository ..|> IFlightRouteRepository
+FlightRepository ..|> IFlightRepository
+AerialImageRepository ..|> IAerialImageRepository
+DroneRepository --> AppDbContext : data access
+FlightRouteRepository --> AppDbContext : data access
+FlightRepository --> AppDbContext : data access
+AerialImageRepository --> AppDbContext : data access
+DroneUnitOfWork --> AppDbContext : saves
 Drone "1" *-- "1" DroneSerialNumber : serialNumber
-note right of RegisterDroneCommand
-The application service constructs DroneSerialNumber and Name
-before assigning the serial number and model to the aggregate.
-Invalid input must not be persisted.
-end note
-package "Domain" as domainLayer {
-class FlightParameters <<value object>> {
--altitude: Altitude {readOnly}
--speed: Speed {readOnly}
-}
-note right of FlightParameters
-Positive altitude in meters and speed in meters per second.
-Device limits are checked by the flight planning policy.
-Equality compares altitude and speed; updates replace both values.
-end note
-class ConnectionSettings <<value object>> {
--endpoint: String {readOnly}
--protocol: String {readOnly}
-}
-note right of ConnectionSettings
-Non-empty absolute endpoint and a supported protocol.
-The device adapter validates protocol and endpoint compatibility.
-Equality compares both values; credentials are not embedded.
-end note
-class SecuritySettings <<value object>> {
--requiresAuthentication: boolean {readOnly}
--requiresEncryptedTransport: boolean {readOnly}
-}
-note right of SecuritySettings
-Explicit device authentication and transport requirements.
-The connection policy rejects unsupported combinations.
-Stores no password or secret; equality compares both flags.
-end note
-class DroneConfiguration <<entity>> {
--id: Long
--connectionSettings: ConnectionSettings
--flightSettings: FlightParameters
--securitySettings: SecuritySettings
-}
-class Name <<value object>> {
--value: String {readOnly}
-}
-note right of Name
-Non-empty text after trimming outer whitespace.
-Equality compares the stored text.
-end note
-class Altitude <<value object>> {
--meters: Decimal {readOnly}
-}
-class Speed <<value object>> {
--metersPerSecond: Decimal {readOnly}
-}
-note right of Altitude
-Non-negative meters; flight parameters require a positive value.
-Equality compares meters.
-end note
-note right of Speed
-Positive meters per second; equality compares this value.
-end note
-}
-Drone "1" *-- "1" Name : model
-Drone "1" *-- "1" DroneConfiguration : configuration
-DroneConfiguration "1" *-- "1" ConnectionSettings : connectionSettings
-DroneConfiguration "1" *-- "1" FlightParameters : flightSettings
-DroneConfiguration "1" *-- "1" SecuritySettings : securitySettings
-FlightParameters "1" *-- "1" Altitude : altitude
-FlightParameters "1" *-- "1" Speed : speed
+Drone "1" *-- "1" BatteryLevel : battery
+FlightRoute "1" *-- "1" FlightParameters : parameters
 interfacesLayer -[hidden]down-> applicationLayer
 applicationLayer -[hidden]down-> domainLayer
 domainLayer -[hidden]down-> infrastructureLayer
+legend bottom
+Implemented layered class architecture in GreenTech.SkyCrop.Platform.Drones.
+endlegend
 @enduml
