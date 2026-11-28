@@ -8,122 +8,161 @@ hide empty members
 left to right direction
 title SkyCrop - IAM — Identity and Access Management - Layered Class Design
 package "Interfaces / Presentation" as interfacesLayer {
-class AccountController <<controller>> {
--service: IAccountApplicationService
-+authenticate(request: AuthenticateRequest): AccessTokenResource
+class AuthenticationController <<controller>> {
+-userCommandService: IUserCommandService
++signUp(resource: SignUpResource): IActionResult
++signIn(resource: SignInResource): IActionResult
 }
-class AuthenticateRequest <<request>> {
--username: String
--password: String
+class UsersController <<controller>> {
+-userQueryService: IUserQueryService
++getAll(email: String?): IActionResult
++getById(id: int): IActionResult
++getCurrentUser(): IActionResult
 }
-class AccessTokenResource <<resource>> {
--token: String
--expiresAt: Timestamp
+class SignUpResource <<resource>> {
++name: String
++email: String
++password: String
 }
-class AccessTokenIssuer <<token issuer>> {
-+issue(accountId: Long): AccessTokenResource
+class SignInResource <<resource>> {
++email: String
++password: String
+}
+class AuthenticatedUserResource <<resource>> {
++id: int
++name: String
++email: String
++token: String
+}
+class UserResource <<resource>> {
++id: int
++name: String
++email: String
+}
+class SignInCommandFromResourceAssembler <<assembler>> {
++toCommandFromResource(resource: SignInResource): SignInCommand
+}
+class SignUpCommandFromResourceAssembler <<assembler>> {
++toCommandFromResource(resource: SignUpResource): SignUpCommand
+}
+class AuthenticatedUserResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(entity: User, token: String): AuthenticatedUserResource
+}
+class UserResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(entity: User): UserResource
 }
 }
 package "Application" as applicationLayer {
-class AuthenticateCommand <<command>> {
--username: String
--password: String
+class SignUpCommand <<command>> {
++name: String
++email: String
++password: String
 }
-interface IAccountApplicationService {
-+authenticate(command: AuthenticateCommand): AccessTokenResource
+class SignInCommand <<command>> {
++email: String
++password: String
 }
-class AccountApplicationService <<application service>> {
--repository: IAccountRepository
-+authenticate(command: AuthenticateCommand): AccessTokenResource
+interface IUserCommandService {
++handle(command: SignUpCommand): Result<(User, String)>
++handle(command: SignInCommand): Result<(User, String)>
+}
+interface IUserQueryService {
++handle(query: GetAllUsersQuery): IEnumerable<User>
++handle(query: GetUserByIdQuery): User?
++handle(query: GetUserByEmailQuery): User?
+}
+class UserCommandService <<command service>> {
+-userRepository: IUserRepository
+-hashingService: IHashingService
+-tokenService: ITokenService
+-unitOfWork: IUnitOfWork
+}
+class UserQueryService <<query service>> {
+-userRepository: IUserRepository
+}
+class IamContextFacade <<ACL facade>> {
+-userQueryService: IUserQueryService
++fetchUserIdByEmailAsync(email: String): int
++fetchUserEmailByIdAsync(userId: int): String
++userExistsAsync(userId: int): bool
+}
+interface IHashingService <<outbound contract>> {
++hashPassword(password: String): String
++verifyPassword(password: String, passwordHash: String): bool
+}
+interface ITokenService <<outbound contract>> {
++generateToken(user: User): String
++validateToken(token: String): int?
 }
 }
 package "Domain" as domainLayer {
-class Account <<aggregate root>> {
--id: Long
--username: Username
--passwordHash: PasswordHash
--status: AccountStatus
-+authenticate(): boolean
+class User <<aggregate root>> {
+-id: int
+-name: String
+-email: String
+-passwordHash: String
+-createdAt: DateTimeOffset?
+-updatedAt: DateTimeOffset?
++updateName(name: String): void
++updatePasswordHash(passwordHash: String): void
 }
-interface IAccountRepository <<repository contract>> {
-+findByUsername(username: Username): Account [0..1]
-+save(entity: Account): void
+class EmailAddress <<value object>> {
++value: String {readOnly}
 }
-}
-package "Infrastructure" as infrastructureLayer {
-class AccountRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findByUsername(username: Username): Account [0..1]
-+save(entity: Account): void
-}
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
-}
-}
-AccountController --> IAccountApplicationService : delegates
-AccountController ..> AuthenticateRequest : receives
-AccountController ..> AuthenticateCommand : builds
-AccountController ..> AccessTokenResource : responds
-AccountApplicationService ..|> IAccountApplicationService
-IAccountApplicationService ..> AuthenticateCommand : receives
-AccountApplicationService --> IAccountRepository : queries and persists
-AccountApplicationService ..> Account : executes operations
-AccountApplicationService ..> AccessTokenIssuer : transforms
-AccessTokenIssuer ..> AccessTokenResource : produces
-AccountRepository ..|> IAccountRepository
-IAccountRepository ..> Account : persistence contract
-AccountRepository --> SkyCropDbContext : data access
-package "Application" as applicationLayer {
-interface ICredentialVerifier <<integration contract>> {
-+verify(password: String, passwordHash: PasswordHash): boolean
+interface IUserRepository <<repository contract>> {
++findByEmailAsync(email: String): User?
++existsByEmailAsync(email: String): bool
 }
 }
 package "Infrastructure" as infrastructureLayer {
-class PasswordHashVerifier <<adapter>> {
-+verify(password: String, passwordHash: PasswordHash): boolean
+class UserRepository <<repository>> {
+-context: AppDbContext
++findByEmailAsync(email: String): User?
++existsByEmailAsync(email: String): bool
+}
+class HashingService <<service>> {
++hashPassword(password: String): String
++verifyPassword(password: String, passwordHash: String): bool
+}
+class TokenService <<service>> {
++generateToken(user: User): String
++validateToken(token: String): int?
+}
+class JwtAuthenticationHandler <<middleware>> {
+#handleAuthenticateAsync(): AuthenticateResult
+}
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-AccountApplicationService --> ICredentialVerifier : requests an operation
-PasswordHashVerifier ..|> ICredentialVerifier
-note bottom of PasswordHashVerifier
-Verifies credentials without returning the password or its hash.
-end note
-AccountController -[hidden]down-> AccountApplicationService
-AccountApplicationService -[hidden]down-> Account
-Account -[hidden]down-> AccountRepository
-legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and credential verification.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
-endlegend
-package "Domain" as domainLayer {
-class Username <<value object>> {
--value: String {readOnly}
-}
-note right of Username
-Non-empty text after trimming outer whitespace.
-Preserves case; equality compares the stored value.
-Account uniqueness follows the identity policy.
-end note
-class PasswordHash <<value object>> {
--encodedValue: String {readOnly}
-}
-note right of PasswordHash
-Non-empty encoded output of the credential hasher.
-Contains the algorithm parameters required by the verifier.
-Never stores plaintext or appears in HTTP responses.
-Equality compares the encoded representation.
-end note
-}
-Account "1" *-- "1" Username : username
-Account "1" *-- "1" PasswordHash : passwordHash
-note right of AuthenticateCommand
-HTTP input remains plain text. The use case constructs Username
-before querying the account and verifies the supplied password
-against the stored PasswordHash without returning it.
-end note
+AuthenticationController --> IUserCommandService : delegates commands
+UsersController --> IUserQueryService : delegates queries
+AuthenticationController ..> SignUpResource : receives
+AuthenticationController ..> SignInResource : receives
+AuthenticationController ..> SignUpCommandFromResourceAssembler : transforms
+AuthenticationController ..> SignInCommandFromResourceAssembler : transforms
+AuthenticationController ..> AuthenticatedUserResourceFromEntityAssembler : transforms
+AuthenticationController ..> AuthenticatedUserResource : responds
+UsersController ..> UserResourceFromEntityAssembler : transforms
+UsersController ..> UserResource : responds
+UserCommandService ..|> IUserCommandService
+UserQueryService ..|> IUserQueryService
+UserCommandService --> IUserRepository : queries and persists
+UserCommandService --> IHashingService : hashes/verifies
+UserCommandService --> ITokenService : generates JWT
+UserQueryService --> IUserRepository : queries
+IamContextFacade --> IUserQueryService : uses
+User ..> EmailAddress : validates email
+UserRepository ..|> IUserRepository
+UserRepository --> AppDbContext : data access
+HashingService ..|> IHashingService
+TokenService ..|> ITokenService
+JwtAuthenticationHandler --> ITokenService : validates JWT
+JwtAuthenticationHandler --> IUserQueryService : loads user
 interfacesLayer -[hidden]down-> applicationLayer
 applicationLayer -[hidden]down-> domainLayer
 domainLayer -[hidden]down-> infrastructureLayer
+legend bottom
+Implemented layered class architecture in GreenTech.SkyCrop.Platform.IAM.
+endlegend
 @enduml
