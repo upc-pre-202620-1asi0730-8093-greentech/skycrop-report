@@ -2255,89 +2255,67 @@ Backend:
 
 ### 4.7.1. Class Diagrams. 
 
-El diseño de clases representa las entidades, los objetos de valor y los servicios del dominio de SkyCrop. Las raíces de agregado se identifican mediante `<<aggregate root>>` y las referencias a objetos de otros contextos mediante `<<external reference>>`. Los objetos de valor (`<<value object>>`) carecen de identificador y son inmutables. La notación `{readOnly}` indica atributos de solo lectura; la composición representa pertenencia al agregado o a la entidad y las dependencias expresan el uso de valores, servicios o referencias por identificador.
+El diseño de clases representa las entidades, los objetos de valor y los servicios del dominio de SkyCrop alineados con la implementación real del backend (`GreenTech.SkyCrop.Platform` en la rama `develop`) y las propuestas pendientes para los contextos aún no implementados. Las raíces de agregado se identifican mediante `<<aggregate root>>` y las referencias a objetos de otros contextos mediante `<<external reference>>`. Los objetos de valor (`<<value object>>`) carecen de identificador propio o encapsulan validaciones e igualdad estructural; la composición representa pertenencia al agregado o entidad y las dependencias expresan relaciones por identificador o uso de contratos de dominio.
 
-En la gestión de pagos, el patrón `Money` agrupa el importe decimal y la moneda. Dos valores monetarios son iguales cuando coinciden ambos atributos; las operaciones de suma y resta requieren la misma moneda y generan un nuevo valor. `EmailAddress` representa el correo electrónico, `Area` expresa la superficie en hectáreas y `Location` encapsula la ubicación textual. `WeatherData` representa una instantánea meteorológica cuya igualdad considera la temperatura, la humedad, la precipitación y la fecha de registro.
+En el backend implementado en .NET, los contextos delimitados activos son `IAM`, `Plots`, `Crops` (desacoplado como contexto independiente), `Drones`, `Diagnoses` y `Reports`, mientras que `Subscriptions and Payment Management`, `Profiles and Preferences Management` y `Notification Service` permanecen como diseño propuesto alineado con las convenciones del proyecto (identificadores `int`, servicios CQRS y `AppDbContext`).
 
-Los nombres, teléfonos, direcciones y fechas se representan mediante objetos de valor. Cada tipo agrupa su información y sus reglas de validación dentro del modelo de dominio.
-
-| Value Object | Uso | Invariantes e igualdad |
+| Value Object | Contexto / Uso | Invariantes e igualdad |
 |---|---|---|
-| `Name` | Nombres de usuarios, parcelas, cultivos, planes de vuelo y reglas agronómicas. | Texto no vacío después de quitar espacios externos. Conserva la escritura y no exige un número de palabras. Igualdad por el texto resultante. |
-| `PhoneNumber` | Teléfono opcional de `UserProfile`. | Formato internacional con `+` y hasta 15 dígitos, sin separadores. Igualdad por esa representación. La validación del formato no prueba titularidad. |
-| `PostalAddress` | Dirección opcional de `UserProfile`. | Texto no vacío después de quitar espacios externos. Igualdad por el texto resultante; no se impone código postal ni una distribución de campos no especificada. |
-| `CalendarDate` | Fecha de registro del cultivo y límites del período de suscripción. | Fecha de calendario válida, sin hora ni zona horaria. Igualdad por año, mes y día. |
-| `Timestamp` | Instantes de creación, pago, verificación, vencimiento, vuelo, captura, generación y registro meteorológico. | Fecha y hora válidas con desplazamiento horario explícito. Igualdad y comparación por el instante UTC, independientemente del desplazamiento original. |
-| `SubscriptionPeriod` | Vigencia de una suscripción. | Fechas válidas con fin posterior al inicio. Intervalo con inicio incluido y fin excluido. Igualdad por ambos límites; renovar sustituye el objeto completo. |
+| `EmailAddress` | Validación de correo en `User` (`IAM`). | Dirección de correo válida normalizada en minúsculas (máximo 254 caracteres). |
+| `CropId` | Identificador fuertemente tipado de `Crop` (`Crops`). | Entero positivo (`int`) que encapsula la clave del cultivo. |
+| `DroneSerialNumber` | Número de serie de `Drone` (`Drones`). | Texto no vacío (`Value`) con clave normalizada (`Key`) para validar unicidad. |
+| `BatteryLevel` | Nivel de batería de `Drone` (`Drones`). | Valor decimal en porcentaje (`0` a `100`). |
+| `FlightParameters` | Parámetros operativos de `FlightRoute` (`Drones`). | Altitud (`AltitudeMeters`) y velocidad (`SpeedMetersPerSecond`) positivas en formato decimal. |
+| `Ndvi` | Índice de vegetación promedio en `Diagnosis` (`Diagnoses`). | Valor numérico acotado al rango válido de NDVI (`-1.0` a `1.0`). |
+| `ReportId`, `ReportTitle`, `PersonName`, `DroneName` | Identidad y metadatos de `Report` (`Reports`). | Tipos de valor con validación de rango (`int > 0`) y longitudes máximas (`100` / `150` caracteres). |
+| `ReportMetrics`, `NdviEvolutionItem`, `ReportPerformanceItem` | Métricas consolidadas y series de `Report` (`Reports`). | Métricas agregadas (`flights`, `alerts`, `averageNdvi`, `areaHectares`) y colecciones propiedad del agregado. |
+| `DateOnly` / `DateTimeOffset` | Fechas e instantes en los contextos implementados. | Fechas de siembra/cosecha (`DateOnly`) y marcas de tiempo UTC (`DateTimeOffset`). |
 
-La revisión incorpora tipos para medidas, identificación de drones y recursos digitales. Sus unidades forman parte del contrato del dominio; los límites operativos específicos del dron o de las reglas agronómicas se validan por separado.
+Para los contextos planificados (`Profiles`, `Subscriptions` y `Notifications`) se mantienen los objetos de valor propuestos compatibles con el diseño general:
 
-| Value Object | Uso | Invariantes e igualdad |
+| Value Object (propuesto) | Uso previsto | Invariantes e igualdad |
 |---|---|---|
-| `Altitude` | Altura de `FlightPlan`. | Altura no negativa en metros respecto de la referencia del vuelo. Igualdad por metros; los límites operativos se validan al planificar el vuelo. |
-| `Speed` | Velocidad de `FlightPlan`. | Valor positivo en metros por segundo. Igualdad por el valor en esa unidad; los límites del dispositivo se validan por separado. |
-| `Percentage` | Solapamiento de imágenes, batería del dron y humedad del terreno o del clima. | Valor entre 0 y 100, incluidos ambos extremos. Igualdad numérica; no confunde porcentaje con una fracción entre 0 y 1. Las políticas de batería mínima y solapamiento se aplican según el caso de uso. |
-| `Distance` | Alcance de `Drone`. | Distancia no negativa en metros. Igualdad por metros. |
-| `DroneSerialNumber` | Número de serie de `Drone`. | Texto no vacío después de quitar espacios externos; conserva mayúsculas y minúsculas. Igualdad por el texto resultante. La unicidad se comprueba al registrar el dron. |
-| `ImageResolution` | Resolución de `AerialImage` y `TerrainMap`. | Ancho y alto enteros positivos, expresados en píxeles. Igualdad por ambas dimensiones en ese orden. |
-| `ResourceUrl` | Ubicación de mapas, imágenes y archivos devueltos por almacenamiento. | URL absoluta HTTP o HTTPS con host. Igualdad por la URL completa almacenada, incluidos ruta y parámetros. La validez del formato no acredita disponibilidad ni autorización de acceso. |
-| `Temperature` | Temperatura de `TerrainData` y `WeatherData`. | Valor expresado en grados Celsius; admite valores negativos. Igualdad por el valor en esa unidad. Los umbrales agronómicos corresponden a la regla aplicable. |
-| `Precipitation` | Precipitación de `WeatherData`. | Acumulado no negativo en milímetros para el intervalo informado por el proveedor meteorológico. Igualdad por milímetros; las comparaciones requieren intervalos compatibles. |
+| `Money` | Importe y moneda de `Payment`. | Importe decimal y código de moneda; suma y resta requieren la misma moneda. |
+| `PhoneNumber` | Teléfono opcional de `UserProfile`. | Formato internacional con `+` y hasta 15 dígitos sin separadores. |
+| `PostalAddress` | Dirección opcional de `UserProfile`. | Texto no vacío después de quitar espacios externos. |
+| `CalendarDate` | Límites de vigencia en `SubscriptionPeriod`. | Fecha de calendario válida sin hora ni zona horaria. |
+| `SubscriptionPeriod` | Vigencia de `Subscription`. | Fechas válidas con fin posterior al inicio; renovar sustituye el objeto completo. |
 
+Los agregados delimitan las entidades cuya consistencia se mantiene a través de una raíz. La composición indica pertenencia al mismo agregado; las relaciones entre agregados y entre Bounded Contexts se expresan mediante identificadores (`int` o Value Objects de ID como `CropId` y `ReportId`).
 
-La revisión de los atributos del dominio también incorpora los siguientes valores. Esta propuesta no supone que todos ellos estén implementados en el backend actual.
+| Contexto | Estado | Raíces de agregado y entidades internas | Referencias por identificador |
+|---|---|---|---|
+| Diagnoses Generation | Implementado | `Diagnosis` contiene la colección de `Anomaly` y el valor `Ndvi`. | `plotId`, `flightId` e `imageIds`. |
+| Report Management | Implementado | `Report` contiene `ReportMetrics`, `NdviEvolutionItem` y `ReportPerformanceItem`. | `ReportPerformanceItem.plotId`. |
+| Agricultural Plot Management | Implementado | `AgriculturalPlot` (agregado independiente de parcelas). | — |
+| Crop Management | Implementado | `Crop` encapsula `CropId` y `CropStatus` (`Active`, `In_Progress`, `Completed`). | — (contexto independiente en el backend actual). |
+| Drone Management | Implementado | `Drone`, `FlightRoute` (con `FlightParameters` y `RouteWaypoint`), `Flight` y `AerialImage`. | `FlightRoute.plotId`, `Flight.droneId`, `Flight.flightRouteId`, `Flight.plotId`, `Flight.activeDroneId` y `AerialImage.flightId`. |
+| IAM | Implementado | `User` (validado mediante `EmailAddress`). | — |
+| Subscriptions and Payment Management | Propuesto | `Subscription` y `Payment`. | `Subscription.userId` y `Payment.subscriptionId`. |
+| Profiles and Preferences Management | Propuesto | `UserProfile`. | `UserProfile.userId`. |
+| Notification Service | Propuesto | `Notification`. | `recipientId`, `diagnosisId` y `anomalyId`. |
 
-| Value Object | Uso | Invariantes e igualdad |
-|---|---|---|
-| `Username` | Identificación de la cuenta en IAM. | Texto no vacío después de quitar espacios externos; conserva mayúsculas y minúsculas. Igualdad por el texto almacenado. La unicidad corresponde a la política de identidad. |
-| `PasswordHash` | Credencial almacenada de `Account`. | Representación codificada no vacía producida por el servicio de hash, con los parámetros necesarios para verificarla. No contiene la contraseña en texto plano ni se devuelve en respuestas HTTP. Igualdad por la representación codificada. |
-| `PhLevel` | pH de `TerrainData`. | Valor numérico finito entre 0 y 14 para este modelo de suelo, sin unidad. Igualdad numérica; los umbrales por cultivo corresponden a `AgronomicRule`. |
-| `FlightParameters` | Parámetros de vuelo de `DroneConfiguration`. | Altura y velocidad positivas, expresadas mediante `Altitude` y `Speed`. Igualdad por ambos valores; los límites del dispositivo se validan por separado. |
-| `ConnectionSettings` | Conexión del dron. | Endpoint absoluto no vacío y protocolo admitido por el adaptador, compatibles entre sí. Igualdad por ambos valores; no incorpora credenciales en el endpoint. |
-| `SecuritySettings` | Requisitos de seguridad de la conexión del dron. | Requisitos explícitos de autenticación y transporte cifrado, cuya combinación debe ser compatible con el dispositivo. Igualdad por ambos indicadores; no almacena secretos. |
-
-`Drone.model` reutiliza `Name` para exigir un texto no vacío, sin añadir otro tipo con las mismas reglas. Los tipos primitivos permanecen como representación interna de los objetos de valor y en los contratos HTTP. Los indicadores booleanos, los identificadores y los textos libres, como observaciones o contenido del reporte, se conservan cuando no existe una regla de dominio adicional que justifique otro objeto. Las vistas por capas de IAM, Drone Management y Diagnoses Generation reflejan los mismos tipos y relaciones de composición de las vistas generales.
-
-El título de `Report` utiliza `Name`, que ya representa texto no vacío. Las vistas que repiten un objeto de valor conservan su nombre, estructura y reglas. Los identificadores de agregados siguen representados mediante `Long`; no se añaden tipos sin comportamiento propio para cada identificador.
-
-Todos estos valores se validan al construirlos y se sustituyen completos al cambiar; no tienen setters ni identificadores. Un teléfono o una dirección no proporcionados se representan por ausencia del objeto, en lugar de crear valores vacíos. `verifiedAt` permanece ausente antes de verificar el segundo factor. En un vuelo, el inicio y el fin permanecen ausentes hasta sus respectivos eventos y, cuando ambos existen, el fin no puede preceder al inicio. Un código de recuperación deja de ser válido al alcanzar su instante de vencimiento.
-
-Los agregados delimitan las entidades cuya consistencia se mantiene a través de una raíz. La composición indica pertenencia al mismo agregado; las relaciones entre agregados se expresan mediante identificadores. Los servicios consultan los datos asociados a estos identificadores sin incorporar las entidades de otros contextos al estado del agregado.
-
-| Contexto | Raíces de agregado y entidades internas | Referencias por identificador |
-|---|---|---|
-| Diagnoses Generation | `Diagnosis` contiene `TerrainData`, `Anomaly`, `TerrainMap` y su entrada de `DiagnosticHistory`; `AgronomicRule` conserva una regla de análisis. | `plotId`, `imageIds`, `cropIds` y `ruleIds`. |
-| Report Management | `Report` conserva el contenido y los diagnósticos utilizados. | `plotId`, `createdById` y `diagnosisIds`. |
-| Agricultural Plot Management | `AgriculturalPlot` contiene `Crop` y `PlotMap`. | `ownerId` y `memberIds` identifican a los usuarios autorizados. |
-| Drone Management | `Drone` contiene `DroneConfiguration`; `FlightPlan` conserva la configuración de la ruta; `Flight` contiene sus `AerialImage`. | `Drone.ownerId`, `FlightPlan.plotId`, `Flight.flightPlanId` y `Flight.droneId`. |
-| Subscriptions and Payment Management | `Subscription` controla la vigencia; `Payment` mantiene el estado de una transacción. | `Subscription.userId` y `Payment.subscriptionId`. |
-| Profiles and Preferences Management | `UserProfile` administra los datos del perfil. | `userId` relaciona el perfil con la identidad. |
-| Notification Service | `Notification` administra el aviso y su estado de envío o lectura. | `recipientId` y, para avisos de anomalías, `diagnosisId` y `anomalyId`. |
-| IAM | `User` identifica al usuario; `Account` administra credenciales, `TwoFactorAuthentication` y `RecoveryCode`. | `Account.userId` identifica al usuario. |
-
-Los identificadores se representan mediante `Long`, sin añadir comportamiento de negocio al identificador. Las clases marcadas como `external reference` muestran únicamente la identidad del objeto referenciado. Una anomalía se identifica junto con el diagnóstico al que pertenece, ya que forma parte de ese agregado. Un vuelo puede contener cero imágenes antes de la captura y un diagnóstico puede carecer de resultados mientras se encuentra en procesamiento.
-
-Las tres vistas generales siguientes agrupan varios contextos para mostrar sus relaciones. La primera combina diagnósticos y reportes (core) con notificaciones (genérico). Las vistas individuales de «Diseño de clases por capas» presentan cada contexto en el orden del catálogo: core, soporte y genéricos.
+Las tres vistas generales siguientes agrupan los contextos para mostrar sus relaciones. La primera combina diagnósticos y reportes (core) con notificaciones (genérico propuesto). Las vistas individuales de «Diseño de clases por capas» presentan cada contexto siguiendo el catálogo arquitectónico.
 
 **Diagnoses Generation, Report Management y Notification Service**
 
-Esta vista muestra a `Diagnosis` como raíz del agregado que contiene los resultados del análisis, las anomalías, el mapa y la entrada del historial. `AgronomicRule` mantiene las reglas utilizadas durante el análisis. `Report` conserva las referencias a los diagnósticos incluidos mediante `diagnosisIds`, mientras que `Notification` identifica al destinatario mediante `recipientId` y relaciona los avisos de anomalías con `diagnosisId` y `anomalyId`.
+Esta vista muestra a `Diagnosis` como raíz del agregado que contiene las anomalías (`Anomaly`) y el índice promedio `Ndvi`, utilizando los contratos `IImageAnalysis`, `IMonitoringDataSource` e `IPlotAccessService`. `Report` consolida las métricas (`ReportMetrics`), la evolución NDVI (`NdviEvolutionItem`) y el rendimiento por parcela (`ReportPerformanceItem`). `Notification` (diseño propuesto) relaciona los avisos con `recipientId`, `diagnosisId` y `anomalyId`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/ClassDiagram3-updated.png" alt="Agregados de diagnósticos, reportes y notificaciones" width="1200">
 </div>
 
-**Agricultural Plot Management y Drone Management**
+**Agricultural Plot Management, Crop Management y Drone Management**
 
-`AgriculturalPlot` contiene los cultivos y el mapa de la parcela, y relaciona a los usuarios autorizados mediante `ownerId` y `memberIds`. `Drone` contiene su configuración. `FlightPlan` referencia la parcela mediante `plotId`, y `Flight` relaciona el plan y el dron mediante `flightPlanId` y `droneId`. Las imágenes capturadas pertenecen al agregado del vuelo.
+`AgriculturalPlot` y `Crop` se representan como agregados independientes en sus respectivos Bounded Contexts (`Plots` y `Crops`), reflejando la separación implementada en el backend. `Drone` encapsula `DroneSerialNumber` y `BatteryLevel`; `FlightRoute` referencia la parcela mediante `plotId` y posee `FlightParameters` y `RouteWaypoint`; `Flight` vincula `droneId`, `flightRouteId` y `plotId`; y `AerialImage` referencia el vuelo mediante `flightId`.
 
 <div align="center">
-<img src="resources/imgs/Diagrams/ClassDiagram2-updated.png" alt="Agregados de parcelas y drones" width="1200">
+<img src="resources/imgs/Diagrams/ClassDiagram2-updated.png" alt="Agregados de parcelas, cultivos y drones" width="1200">
 </div>
 
 **Subscriptions and Payment Management, Profiles and Preferences Management e IAM**
 
-`Subscription` administra la vigencia y el estado de la suscripción. Cada `Payment` conserva su propio estado y referencia la suscripción mediante `subscriptionId`. `UserProfile` relaciona los datos del perfil con `userId`. En IAM, `User` representa la identidad del usuario y `Account` administra las credenciales, la autenticación de dos factores y los códigos de recuperación. `Account.userId` relaciona ambos agregados.
+En `IAM`, el agregado implementado es `User` junto con el objeto de valor `EmailAddress` y los contratos `IHashingService` e `ITokenService`. `UserProfile`, `Subscription` y `Payment` permanecen como diseño propuesto alineado con identificadores `int` vinculados mediante `userId` y `subscriptionId`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/ClassDiagram1-updated.png" alt="Agregados de suscripciones, perfiles e IAM" width="1200">
@@ -2345,22 +2323,20 @@ Esta vista muestra a `Diagnosis` como raíz del agregado que contiene los result
 
 **Diseño de clases por capas**
 
-Las siguientes vistas representan el diseño propuesto para el backend RESTful API en ASP.NET Core. Cada diagrama presenta un caso de uso de su Bounded Context y complementa el detalle de entidades y objetos de valor de los diagramas de dominio. Las clases de infraestructura implementan los contratos de repositorio y de integración; el dominio mantiene sus reglas sin depender de Entity Framework Core ni de proveedores externos.
+Las siguientes vistas reflejan la arquitectura por capas del backend RESTful API en ASP.NET Core bajo un enfoque CQRS (`CommandService` / `QueryService`) y persistencia con `AppDbContext` sobre Entity Framework Core.
 
 | Capa | Responsabilidad | Clases y contratos |
 |---|---|---|
-| Interfaces / Presentation | Recibir solicitudes HTTP, construir comandos y devolver recursos. | Controladores, requests, resources y assemblers. |
-| Application | Coordinar el caso de uso, las consultas y las integraciones necesarias. | Servicios de aplicación, comandos y contratos de integración. |
-| Domain | Mantener el estado y las reglas del agregado y definir su contrato de persistencia. | Raíces de agregado, entidades, objetos de valor e interfaces de repositorio. |
-| Infrastructure | Implementar persistencia y comunicación con proveedores. | Repositorios, DbContext y adaptadores. |
+| Interfaces / Presentation | Recibir solicitudes HTTP, validar recursos DTO y devolver respuestas JSON. | Controladores REST (`*Controller`), recursos (`*Resource`) y assemblers (`*Assembler`). |
+| Application | Orquestar casos de uso de escritura/lectura, transacciones y fachadas ACL. | Servicios CQRS (`I*CommandService`, `I*QueryService`), comandos, queries, fachadas y contratos de integración. |
+| Domain | Mantener el estado y las reglas de negocio del agregado y definir repositorios. | Raíces de agregado, entidades, objetos de valor, enumeraciones e interfaces `I*Repository`. |
+| Infrastructure | Implementar persistencia en MySQL y adaptadores hacia servicios/simulación. | Repositorios concretos, `AppDbContext`, `UnitOfWork`, servicios de seguridad y adaptadores. |
 
-Los requests y comandos pueden conservar primitivas para representar los datos de entrada. Antes de modificar el agregado, el servicio de aplicación construye los objetos de valor correspondientes; una entrada no válida no debe persistirse. Por ejemplo, el registro de drones recibe el número de serie como texto y lo convierte en `DroneSerialNumber`. Los contratos de mapas y almacenamiento devuelven `ResourceUrl` en lugar de una cadena sin significado explícito.
-
-Los requests contienen los datos recibidos por el API; los comandos expresan la operación solicitada. Los servicios de aplicación acceden al agregado a través de su repositorio y construyen la respuesta mediante un assembler. Los recursos devueltos contienen los datos del contrato HTTP y no exponen las entidades de persistencia. En IAM, la respuesta de autenticación se obtiene mediante `AccessTokenIssuer`, sin incluir la contraseña ni su hash.
+Los controladores reciben objetos `*Resource`, los transforman en comandos o consultas mediante assemblers y delegan la ejecución a los servicios de aplicación, los cuales devuelven resultados (`Result<T>`) o colecciones de entidades antes de proyectarlas nuevamente a recursos HTTP.
 
 **Diagnoses Generation**
 
-La generación de un diagnóstico recibe el identificador de la parcela y los de las imágenes. El servicio de aplicación solicita el análisis mediante `IImageAnalysis`, coordina el agregado `Diagnosis` y utiliza `IDiagnosisRepository` para su persistencia.
+`DiagnosesController` expone el listado, consulta por ID, mapa de anomalías (`/map`) y generación de diagnósticos (`GenerateDiagnosisResource`). `DiagnosisCommandService` coordina el agregado `Diagnosis` usando `IImageAnalysis` (implementado por `SimulatedImageAnalysis`) e `IDiagnosisRepository`, junto con los contratos `IMonitoringDataSource` e `IPlotAccessService`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/diagnoses-layered-classes.png" alt="Diseño de clases por capas de Diagnoses Generation" width="1200">
@@ -2368,7 +2344,7 @@ La generación de un diagnóstico recibe el identificador de la parcela y los de
 
 **Report Management**
 
-La generación de un reporte utiliza referencias a la parcela y a sus diagnósticos. `ReportApplicationService` coordina el agregado y el almacenamiento del documento mediante `IReportStorage`.
+`ReportsController` delega las operaciones en `ReportCommandService` y `ReportQueryService`, utilizando `IReportRepository` y `AppDbContext` para persistir reportes con sus métricas, evolución NDVI y rendimiento por parcela.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/reports-layered-classes.png" alt="Diseño de clases por capas de Report Management" width="700">
@@ -2376,7 +2352,7 @@ La generación de un reporte utiliza referencias a la parcela y a sus diagnósti
 
 **Agricultural Plot Management**
 
-El registro de una parcela recibe nombre, superficie, ubicación e identificador del propietario. `AgriculturalPlotApplicationService` coordina el registro y utiliza `IPlotMapProvider` para obtener su representación geográfica.
+`PlotsController` coordina el registro y consulta de parcelas mediante `AgriculturalPlotCommandService` y `AgriculturalPlotQueryService`, exponiendo `PlotsContextFacade` como fachada ACL hacia otros contextos y persistiendo con `IAgriculturalPlotRepository`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/plots-layered-classes.png" alt="Diseño de clases por capas de Agricultural Plot Management" width="700">
@@ -2384,7 +2360,7 @@ El registro de una parcela recibe nombre, superficie, ubicación e identificador
 
 **Drone Management**
 
-El registro de un dron relaciona el dispositivo con su propietario. `DroneApplicationService` utiliza `IDroneRepository` para conservar sus datos e `IDroneGateway` para encapsular la conexión con el dispositivo.
+Los controladores `DronesController`, `FlightRoutesController`, `FlightsController` y `AerialImagesController` delegan en `IDroneCommandService` e `IDroneQueryService`, coordinando los agregados `Drone`, `FlightRoute`, `Flight` y la entidad `AerialImage` mediante sus cuatro repositorios y `DroneUnitOfWork`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/drones-layered-classes.png" alt="Diseño de clases por capas de Drone Management" width="1200">
@@ -2392,7 +2368,7 @@ El registro de un dron relaciona el dispositivo con su propietario. `DroneApplic
 
 **Subscriptions and Payment Management**
 
-La adquisición de una suscripción recibe el usuario y el tipo de plan. `SubscriptionApplicationService` coordina la vigencia y solicita la autorización de pago mediante `IPaymentGateway`.
+Diseño por capas propuesto (pendiente de implementación en el backend) alineado con las convenciones CQRS del proyecto: `SubscriptionsController` delega en `ISubscriptionCommandService` / `ISubscriptionQueryService` y utiliza `IPaymentGateway` para autorización de pagos.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/subscriptions-layered-classes.png" alt="Diseño de clases por capas de Subscriptions and Payment Management" width="700">
@@ -2400,7 +2376,7 @@ La adquisición de una suscripción recibe el usuario y el tipo de plan. `Subscr
 
 **Profiles and Preferences Management**
 
-La actualización de un perfil recibe el identificador del usuario, el teléfono y la dirección. `UserProfileApplicationService` coordina la modificación del agregado y su persistencia, sin administrar credenciales ni transacciones.
+Diseño por capas propuesto (pendiente de implementación en el backend): `UserProfilesController` delega en `IUserProfileCommandService` / `IUserProfileQueryService` para administrar datos complementarios de perfil sin gestionar credenciales.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/profiles-layered-classes.png" alt="Diseño de clases por capas de Profiles and Preferences Management" width="700">
@@ -2408,7 +2384,7 @@ La actualización de un perfil recibe el identificador del usuario, el teléfono
 
 **Notification Service**
 
-El envío de una notificación recibe el destinatario, el mensaje y las referencias al diagnóstico y a la anomalía cuando corresponden. `NotificationApplicationService` coordina el estado del aviso y utiliza `INotificationDelivery` para su entrega.
+Diseño por capas propuesto (pendiente de implementación en el backend): `NotificationsController` delega en `INotificationCommandService` / `INotificationQueryService` e interactúa con `INotificationDelivery` para el envío de avisos.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/notifications-layered-classes.png" alt="Diseño de clases por capas de Notification Service" width="700">
@@ -2416,7 +2392,7 @@ El envío de una notificación recibe el destinatario, el mensaje y las referenc
 
 **IAM — Identity and Access Management**
 
-La autenticación consulta la cuenta mediante el nombre de usuario. `ICredentialVerifier` verifica la contraseña contra el hash almacenado y `AccessTokenIssuer` produce el recurso de acceso. El repositorio mantiene separada la consulta de credenciales de la respuesta HTTP.
+`AuthenticationController` (`sign-up`, `sign-in`) y `UsersController` (`GetAll`, `GetById`, `GetCurrentUser`) delegan en `UserCommandService` y `UserQueryService`, utilizando `HashingService` (`IHashingService`), `TokenService` (`ITokenService`), `JwtAuthenticationHandler` e `IamContextFacade` sobre `UserRepository` y `AppDbContext`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/iam-layered-classes.png" alt="Diseño de clases por capas de IAM — Identity and Access Management" width="1200">
@@ -2424,11 +2400,9 @@ La autenticación consulta la cuenta mediante el nombre de usuario. `ICredential
 
 ## 4.8. Database Design.
 
-El diseño de base de datos de SkyCrop tiene como objetivo definir la estructura necesaria para almacenar de manera persistente la información generada por los diferentes bounded contexts de la plataforma. El modelo considera la gestión de usuarios y suscripciones, parcelas agrícolas, cultivos, drones y vuelos de monitoreo, así como los diagnósticos, anomalías, reportes y notificaciones generados a partir de la información recolectada.
+El diseño de base de datos de SkyCrop define el esquema relacional en MySQL gestionado por Entity Framework Core mediante `AppDbContext` (`AppDbContextModelSnapshot`). Cada Bounded Context mantiene sus tablas con claves primarias enteras (`INT`), restricciones de unicidad (`users.email`, `drones.serial_number_key`, `flights.active_drone_id`), columnas de auditoría y tipos temporales adecuados (`DATE`, `DATETIME`, `DATETIME(6)`).
 
-Se utiliza un modelo de base de datos relacional, representando las entidades principales mediante tablas relacionadas a través de claves primarias y claves foráneas. Asimismo, se utilizan restricciones de unicidad, obligatoriedad e integridad referencial para mantener la consistencia de los datos. En las relaciones de muchos a muchos se utilizan tablas asociativas que permiten representar correctamente la participación de usuarios en parcelas y otros elementos compartidos de la plataforma.
-
-Los Database Diagrams agrupan las tablas en tres vistas de lectura que reúnen responsabilidades de distintos Bounded Contexts. La distribución del dominio se establece en el catálogo de la sección 4.6.1. Las claves foráneas y las tablas asociativas representan relaciones de persistencia; en el modelo de dominio, la comunicación entre agregados se expresa mediante identificadores.
+Las relaciones dentro de un mismo contexto utilizan claves foráneas físicas cuando corresponde (`diagnosis_anomalies`, `flight_route_waypoints`, `flights`, `aerial_images`, `ndvi_evolution_items`, `report_performance_items`), mientras que las referencias entre contextos distintos (como `plot_id` en `flight_routes`, `flights` o `diagnoses`) se modelan como referencias lógicas por identificador para preservar el desacoplamiento entre agregados.
 
 ### 4.8.1. Database Diagrams. 
 
@@ -2438,18 +2412,15 @@ Los Database Diagrams agrupan las tablas en tres vistas de lectura que reúnen r
 <img src="resources/imgs/Diagrams/DataBaseDiagram3.png" alt="DataBaseDiagram3" width="600">
 </div>
 
-Esta vista reúne Diagnoses Generation, Report Management y Notification Service. El primero conserva resultados del análisis; el segundo consolida documentos a partir de esos resultados; el tercero registra avisos derivados de eventos. Sus responsabilidades permanecen separadas. Cada sesión de monitoreo puede producir uno o más diagnósticos, los cuales contienen información sobre el estado del cultivo y pueden identificar diferentes anomalías.
-Las anomalías almacenan el tipo de problema detectado, su severidad y ubicación dentro de la parcela. Los diagnósticos también pueden producir mapas visuales, cuya ubicación en el almacenamiento externo se registra mediante terrain_maps.
-Los reportes permiten consolidar diferentes diagnósticos mediante la tabla asociativa report_diagnoses, posibilitando la generación de reportes históricos y estacionales. Finalmente, notifications registra los avisos enviados a los usuarios como consecuencia de anomalías detectadas u otros eventos relevantes de la plataforma.
+Esta vista reúne las tablas implementadas de Diagnoses Generation y Report Management junto con la tabla propuesta para Notification Service. En `diagnoses` se registran el escenario, origen, fechas de monitoreo/generación, observaciones, `average_ndvi` y la lista serializada `image_ids`, poseyendo sus anomalías en `diagnosis_anomalies`. Por su parte, `reports` almacena los metadatos y métricas globales del reporte (`flights`, `alerts`, `average_ndvi`, `area_hectares`), y posee las tablas de detalle `ndvi_evolution_items` y `report_performance_items`. La tabla `notifications` permanece planificada para avisos asociados a diagnósticos y anomalías.
 
-**Agricultural Plot Management y Drone Management**
+**Agricultural Plot Management, Crop Management y Drone Management**
 
 <div align="center">
 <img src="resources/imgs/Diagrams/DataBaseDiagram2.png" alt="DataBaseDiagram2" width="600">
 </div>
 
-Esta vista reúne Agricultural Plot Management y Drone Management. El primero persiste parcelas, cultivos y colaboración; el segundo conserva drones, configuraciones, rutas, vuelos e imágenes capturadas. Son contextos separados que se relacionan mediante referencias a la parcela. La relación entre usuarios y parcelas se representa mediante la tabla asociativa plot_users, permitiendo que una parcela pueda ser administrada colaborativamente por diferentes agricultores o agrónomos.
-Asimismo, cada dron puede almacenar una configuración asociada y ejecutar diferentes vuelos utilizando rutas previamente definidas para una parcela. Cada ejecución se registra mediante flights, permitiendo conservar su estado y tiempos de ejecución. Finalmente, las imágenes capturadas durante cada vuelo son registradas mediante aerial_images, almacenando además la referencia hacia el archivo correspondiente en el almacenamiento externo.
+Esta vista muestra el esquema implementado para `Plots`, `Crops` y `Drones`. `agricultural_plots` y `crops` residen como tablas independientes en sus respectivos contextos. En el módulo de drones, `drones` conserva las unidades y su número de serie único (`serial_number_key`), `flight_routes` almacena los parámetros de vuelo y posee sus puntos geográficos en `flight_route_waypoints`, `flights` relaciona `drone_id` y `flight_route_id` con `plot_id` (lógico) y `active_drone_id`, y `aerial_images` registra las capturas asociadas a cada vuelo.
 
 **Subscriptions and Payment Management, Profiles and Preferences Management e IAM**
 
@@ -2457,7 +2428,8 @@ Asimismo, cada dron puede almacenar una configuración asociada y ejecutar difer
 <img src="resources/imgs/Diagrams/DataBaseDiagram1.png" alt="DataBaseDiagram1" width="600">
 </div>
 
-Esta vista reúne persistencia de tres contextos distintos: IAM administra identidades y recuperación de acceso; Profiles and Preferences Management mantiene perfiles; Subscriptions and Payment Management administra planes, suscripciones y pagos. Las referencias al usuario relacionan estos contextos sin fusionar sus responsabilidades. La tabla users constituye la entidad principal, mientras que user_profiles permite separar los datos adicionales del perfil. Las suscripciones se relacionan con subscription_plans, permitiendo mantener los diferentes planes disponibles sin duplicar sus características en cada suscripción. Finalmente, payments conserva las transacciones relacionadas con cada suscripción y recovery_codes permite soportar el proceso de recuperación de cuenta.
+Esta vista reúne la tabla `users` implementada en `IAM` (`id`, `name`, `email`, `password_hash`, `created_at`, `updated_at`) junto con las tablas propuestas pendientes de implementación para perfiles (`user_profiles`) y suscripciones/pagos (`subscription_plans`, `subscriptions`, `payments`), todas estandarizadas con claves `INT` para mantener compatibilidad referencial con `users`.
+
 
 <div style="page-break-after: always;"></div>
 
