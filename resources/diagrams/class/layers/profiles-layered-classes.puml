@@ -8,82 +8,88 @@ hide empty members
 top to bottom direction
 title SkyCrop - Profiles and Preferences Management - Layered Class Design
 package "Interfaces / Presentation" {
-class UserProfileController <<controller>> {
--service: IUserProfileApplicationService
-+update(request: UpdateProfileRequest): UserProfileResource
-+getById(id: Long): UserProfileResource
+class UserProfilesController <<controller>> {
+-commandService: IUserProfileCommandService
+-queryService: IUserProfileQueryService
++update(resource: UpdateProfileResource): IActionResult
++getById(id: int): IActionResult
 }
-class UpdateProfileRequest <<request>> {
--userId: Long
--phone: String [0..1]
--address: String [0..1]
+class UpdateProfileResource <<resource>> {
+-userId: int
+-phone: String?
+-address: String?
 }
 class UserProfileResource <<resource>> {
--id: Long
+-id: int
 }
-class UserProfileResourceAssembler <<assembler>> {
-+toResource(entity: UserProfile): UserProfileResource
+class UserProfileResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(entity: UserProfile): UserProfileResource
 }
 }
 package "Application" {
 class UpdateProfileCommand <<command>> {
--userId: Long
--phone: String [0..1]
--address: String [0..1]
+-userId: int
+-phone: String?
+-address: String?
 }
-interface IUserProfileApplicationService {
-+update(command: UpdateProfileCommand): UserProfileResource
-+getById(id: Long): UserProfileResource
+interface IUserProfileCommandService {
++handle(command: UpdateProfileCommand): Result<UserProfile>
 }
-class UserProfileApplicationService <<application service>> {
+interface IUserProfileQueryService {
++handle(query: GetUserProfileByIdQuery): UserProfile?
+}
+class UserProfileCommandService <<command service>> {
 -repository: IUserProfileRepository
-+update(command: UpdateProfileCommand): UserProfileResource
-+getById(id: Long): UserProfileResource
+-unitOfWork: IUnitOfWork
++handle(command: UpdateProfileCommand): Result<UserProfile>
+}
+class UserProfileQueryService <<query service>> {
+-repository: IUserProfileRepository
++handle(query: GetUserProfileByIdQuery): UserProfile?
 }
 }
 package "Domain" {
 class UserProfile <<aggregate root>> {
--id: Long
+-id: int
 -phone: PhoneNumber [0..1]
 -address: PostalAddress [0..1]
 +updateInformation(): void
 }
 interface IUserProfileRepository <<repository contract>> {
-+findById(id: Long): UserProfile [0..1]
-+save(entity: UserProfile): void
++findByIdAsNoTrackingAsync(id: int): UserProfile?
++addAsync(entity: UserProfile): void
 }
 }
 package "Infrastructure" {
 class UserProfileRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): UserProfile [0..1]
-+save(entity: UserProfile): void
+-context: AppDbContext
++findByIdAsNoTrackingAsync(id: int): UserProfile?
++addAsync(entity: UserProfile): void
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-UserProfileController --> IUserProfileApplicationService : delegates
-UserProfileController ..> UpdateProfileRequest : receives
-UserProfileController ..> UpdateProfileCommand : builds
-UserProfileController ..> UserProfileResource : responds
-UserProfileApplicationService ..|> IUserProfileApplicationService
-IUserProfileApplicationService ..> UpdateProfileCommand : receives
-UserProfileApplicationService --> IUserProfileRepository : queries and persists
-UserProfileApplicationService ..> UserProfile : executes operations
-UserProfileApplicationService ..> UserProfileResourceAssembler : transforms
-UserProfileResourceAssembler ..> UserProfile : reads
-UserProfileResourceAssembler ..> UserProfileResource : produces
+UserProfilesController --> IUserProfileCommandService : delegates
+UserProfilesController --> IUserProfileQueryService : queries
+UserProfilesController ..> UpdateProfileResource : receives
+UserProfilesController ..> UpdateProfileCommand : builds
+UserProfilesController ..> UserProfileResource : responds
+UserProfileCommandService ..|> IUserProfileCommandService
+UserProfileQueryService ..|> IUserProfileQueryService
+IUserProfileCommandService ..> UpdateProfileCommand : receives
+UserProfileCommandService --> IUserProfileRepository : persists
+UserProfileQueryService --> IUserProfileRepository : queries
+UserProfileCommandService ..> UserProfile : executes operations
+UserProfileResourceFromEntityAssembler ..> UserProfile : reads
+UserProfileResourceFromEntityAssembler ..> UserProfileResource : produces
 UserProfileRepository ..|> IUserProfileRepository
 IUserProfileRepository ..> UserProfile : persistence contract
-UserProfileRepository --> SkyCropDbContext : data access
-UserProfileController -[hidden]down-> UserProfileApplicationService
-UserProfileApplicationService -[hidden]down-> UserProfile
+UserProfileRepository --> AppDbContext : data access
+UserProfilesController -[hidden]down-> UserProfileCommandService
+UserProfileCommandService -[hidden]down-> UserProfile
 UserProfile -[hidden]down-> UserProfileRepository
 legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
+Proposed class architecture aligned with backend conventions (pending implementation in skycrop-platform).
 endlegend
 @enduml
