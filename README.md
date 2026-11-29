@@ -3712,6 +3712,41 @@ Asimismo, mediante la sección **Insights**, se analizó la actividad general de
 
 En conclusión, las herramientas de GitHub facilitaron el monitoreo de las contribuciones y la evolución del proyecto durante el Sprint 3, proporcionando información relevante sobre la participación del equipo y el avance de las actividades de desarrollo.
 
+<div style="page-break-after: always;"></div>
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4.
+
+El Sprint 4 se enfoca en la integración completa entre la aplicación web y el RESTful API, la implementación de funcionalidades finales y correcciones para la entrega TB2 (Release Review). A continuación se presenta el resumen de la reunión de planificación del Sprint 4.
+
+| **Sprint #** | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| **Date** | YYYY-MM-DD |
+| **Time** | HH:MM AM/PM |
+| **Location** | Reunión virtual mediante Discord |
+| **Prepared By** | [Apellidos, Nombres] |
+| **Attendees (to planning meeting)** | Landa Sánchez, Sunio Danilo / Cano Gomez, Yam Antony / Jonseck Choque, Oliver / Rubio Ortiz, Luis Sebastián / Pumahualcca Garcia, Diego Rodrigo |
+| **Sprint 3 Review Summary** | [Resumen de los resultados alcanzados en el Sprint 3 a nivel de productos de software, opiniones de miembros del equipo y retroalimentación recibida.] |
+| **Sprint 3 Retrospective Summary** | [Resumen de aciertos y oportunidades de mejora identificados por el equipo en su forma de trabajo durante el Sprint 3.] |
+| **Sprint Goal & User Stories** | |
+| **Sprint 4 Goal** | **Nuestro enfoque está en** [Outcome].<br>**Creemos que esto entrega** [Impact] a [Customer(s)].<br>**Esto será confirmado cuando** [Event happens]. |
+| **Sprint 4 Velocity** | [Definir Velocity en Story Points] |
+| **Sum of Story Points** | [Colocar suma de Story Points de las User Stories incluidas] |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators.
+
+A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para los aspectos clave abordados durante el Sprint 4.
+
+| Team Member (Last Name, First Name) | GitHub Username | Frontend (Vue)<br>Leader (L) / Collaborator (C) | Backend (.NET RESTful API)<br>Leader (L) / Collaborator (C) | Integración & Pruebas<br>Leader (L) / Collaborator (C) | Project Documentation<br>Leader (L) / Collaborator (C) | Software Deployment<br>Leader (L) / Collaborator (C) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Landa Sánchez, Sunio Danilo | DanLandio | L / C | L / C | L / C | L / C | L / C |
+| Cano Gomez, Yam Antony | Yam-1CG | L / C | L / C | L / C | L / C | L / C |
+| Jonseck Choque, Oliver | Olizzy-upc | L / C | L / C | L / C | L / C | L / C |
+| Rubio Ortiz, Luis Sebastián | notoriussxd | L / C | L / C | L / C | L / C | L / C |
+| Pumahualcca Garcia, Diego Rodrigo | DiegoPumahualcca | L / C | L / C | L / C | L / C | L / C |
+
 ## 5.3. Validation Interviews. 
 
 ## 5.3.1. Diseño de Entrevistas. 
