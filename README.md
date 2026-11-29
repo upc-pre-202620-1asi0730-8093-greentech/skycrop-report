@@ -3862,6 +3862,75 @@ A continuación, se presenta la tabla de control de estado para el Sprint 4.
 <!-- <img src="resources/imgs/chapter_5/sprint4-product-navigation-video.png" alt="Captura del video de navegación del producto - Sprint 4" width="700"> -->
 </div>
 
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review.
+
+[Introducir y resumir los logros alcanzados en relación con la documentación OpenAPI / Swagger de los Web Services durante el Sprint 4.]
+
+- **Repositorio de Web Services:** `https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform`
+- **URL de documentación desplegada (OpenAPI / Swagger):** `[Colocar URL de Swagger / OpenAPI desplegado]`
+- **Commits relacionados con documentación:** `[Colocar Commit Ids y ramas]`
+
+| Endpoint | Método HTTP | Sintaxis de llamada | Parámetros | Ejemplo y explicación del Response | Enlace a documentación OpenAPI |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| `/api/v1/[recurso]` | `GET` | `GET /api/v1/[recurso]` | `[Parámetros de ruta/query o Ninguno]` | `[Código HTTP, ejemplo JSON breve y explicación]` | `[Enlace al endpoint en Swagger/OpenAPI]` |
+| `/api/v1/[recurso]` | `POST` | `POST /api/v1/[recurso]` | `[Body JSON: campos requeridos]` | `[201 Created, ejemplo JSON y explicación]` | `[Enlace al endpoint en Swagger/OpenAPI]` |
+| `/api/v1/[recurso]/{id}` | `PUT` / `PATCH` | `PATCH /api/v1/[recurso]/{id}` | `[id (path), campos en body]` | `[200 OK, ejemplo JSON y explicación]` | `[Enlace al endpoint en Swagger/OpenAPI]` |
+| `/api/v1/[recurso]/{id}` | `DELETE` | `DELETE /api/v1/[recurso]/{id}` | `[id (path)]` | `[200 OK / 204 No Content y explicación]` | `[Enlace al endpoint en Swagger/OpenAPI]` |
+
+**Evidencia de interacción con Swagger / OpenAPI**
+
+[Incluir y explicar capturas de pantalla probando los endpoints documentados con datos de muestra en Swagger / OpenAPI.]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-swagger-01.png" alt="Interacción con Swagger OpenAPI - Sprint 4" width="900"> -->
+</div>
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review.
+
+[Introducir y resumir los procesos realizados en relación con el despliegue de los productos durante el Sprint 4: Landing Page, Web Applications y Web Services.]
+
+| Producto | Plataforma / Proveedor | URL de despliegue | Estado / Verificación |
+| :--- | :--- | :--- | :--- |
+| Landing Page | GitHub Pages | `[URL pública de la Landing Page]` | `[HTTP 200 / Verificado en fecha]` |
+| Web Application | `[Vercel / proveedor cloud]` | `[URL pública de la Web Application]` | `[HTTP 200 / Verificado en fecha]` |
+| Web Services (RESTful API) | `[Azure / Render / Railway / proveedor cloud]` | `[URL base del API]` | `[HTTP 200 / Verificado en fecha]` |
+
+**Pasos y capturas del despliegue**
+
+[Documentar la configuración de cuentas, recursos en proveedores cloud, variables de entorno y automatización de despliegue junto con las capturas de respaldo.]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900"> -->
+</div>
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint.
+
+[Explicar cómo se desarrollaron las actividades de implementación y colaboración del equipo durante el Sprint 4 en Landing Page, Web Application y Web Services.]
+
+**Contributors**
+
+[Describir los aportes de cada miembro del equipo observados en GitHub Contributors.]
+
+| Team Member | GitHub Username | Commits | Descripción de aportes principales |
+| :--- | :--- | :---: | :--- |
+| Landa Sánchez, Sunio Danilo | `DanLandio` | `[#]` | `[Resumen de aportes]` |
+| Cano Gomez, Yam Antony | `Yam-1CG` | `[#]` | `[Resumen de aportes]` |
+| Jonseck Choque, Oliver | `Olizzy-upc` | `[#]` | `[Resumen de aportes]` |
+| Rubio Ortiz, Luis Sebastián | `notoriussxd` | `[#]` | `[Resumen de aportes]` |
+| Pumahualcca Garcia, Diego Rodrigo | `DiegoPumahualcca` | `[#]` | `[Resumen de aportes]` |
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors - Sprint 4" width="900"> -->
+</div>
+
+**Insights / Pulse**
+
+[Describir la actividad general registrada en GitHub Pulse / Insights durante el período del Sprint 4.]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/Sprint4-insights.png" alt="GitHub Insights - Sprint 4" width="900"> -->
+</div>
+
 ## 5.3. Validation Interviews. 
 
 ## 5.3.1. Diseño de Entrevistas. 
