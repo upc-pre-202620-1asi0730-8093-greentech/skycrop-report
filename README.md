@@ -3816,6 +3816,52 @@ A continuación, se presenta la tabla de control de estado para el Sprint 4.
 </table>
 </div>
 
+#### 5.2.4.4. Development Evidence for Sprint Review.
+
+[Introducir y resumir los principales avances de implementación logrados durante el Sprint 4 en los productos de la solución: Landing Page, Web Application y Web Services.]
+
+**Repositorios de evidencia:**
+- **Landing Page:** `https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website`
+- **Web Application / Web Services:** `https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform`
+
+**Tabla. Development Evidence for Sprint Review - Sprint 4**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| `upc-pre-202620-1asi0730-8093-greentech/skycrop-platform` | `[feature/rama]` | `[hash]` | `[feat(...): ...]` | [Descripción detallada del cambio realizado en el commit.] | `DD/MM/YYYY` |
+| `upc-pre-202620-1asi0730-8093-greentech/skycrop-platform` | `[feature/rama]` | `[hash]` | `[feat(...): ...]` | [Descripción detallada del cambio realizado en el commit.] | `DD/MM/YYYY` |
+| `upc-pre-202620-1asi0730-8093-greentech/skycrop-website` | `[feature/rama]` | `[hash]` | `[feat(...): ...]` | [Descripción detallada del cambio realizado en el commit.] | `DD/MM/YYYY` |
+
+#### 5.2.4.5. Execution Evidence for Sprint Review.
+
+[Redactar resumen que explique lo alcanzado en ejecución durante el Sprint 4 y describir las vistas implementadas de la Landing Page y de la Web Application.]
+
+**[Nombre de la vista / módulo 1]**
+
+[Breve explicación de la vista y de la funcionalidad demostrada.]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-01.png" alt="Evidencia de ejecución 1 - Sprint 4" width="900"> -->
+</div>
+
+**[Nombre de la vista / módulo 2]**
+
+[Breve explicación de la vista y de la funcionalidad demostrada.]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-02.png" alt="Evidencia de ejecución 2 - Sprint 4" width="900"> -->
+</div>
+
+**Video de navegación del producto (Product Navigation - Sprint 4)**
+
+- **Nomenclatura esperada:** `upc-pre-202620-1asi0730-8093-greentech-productnavigation-sprint-4.mp4`
+- **Duración (timing):** `hh:mm:ss`
+- **Enlace en Microsoft Stream:** [Colocar enlace privado de Microsoft Stream]
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-product-navigation-video.png" alt="Captura del video de navegación del producto - Sprint 4" width="700"> -->
+</div>
+
 ## 5.3. Validation Interviews. 
 
 ## 5.3.1. Diseño de Entrevistas. 
