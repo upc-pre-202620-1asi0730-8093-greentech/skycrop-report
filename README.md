@@ -3747,6 +3747,75 @@ A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para l
 | Rubio Ortiz, Luis Sebastián | notoriussxd | L / C | L / C | L / C | L / C | L / C |
 | Pumahualcca Garcia, Diego Rodrigo | DiegoPumahualcca | L / C | L / C | L / C | L / C | L / C |
 
+#### 5.2.4.3. Sprint Backlog 4.
+
+El Sprint Backlog 4 resume el objetivo principal del sprint y descompone las User Stories asignadas junto con las tareas técnicas y generales correspondientes para completar el alcance de la solución SkyCrop.
+
+**Enlace al tablero en Trello del Sprint Backlog 4:** [Colocar URL público del tablero de Trello]
+
+<div align="center">
+<!-- Insertar captura del tablero de Trello del Sprint Backlog 4 -->
+<!-- <img src="resources/imgs/chapter_5/sprint-4-backlog-trello.png" alt="Sprint 4 Backlog - Trello" width="700"> -->
+</div>
+
+A continuación, se presenta la tabla de control de estado para el Sprint 4.
+
+<div align="center">
+<table border="1">
+  <tr>
+    <th>Sprint #</th>
+    <th colspan="7">Sprint 4</th>
+  </tr>
+
+  <tr>
+    <th colspan="2">User Story</th>
+    <th colspan="6">Work Item / Task</th>
+  </tr>
+
+  <tr>
+    <th>Story ID</th>
+    <th>Story Title</th>
+    <th>Task ID</th>
+    <th>Task Title</th>
+    <th>Task Description</th>
+    <th>Estimation (hours)</th>
+    <th>Assigned To</th>
+    <th>Status (To-do / In-Process / To-Review / Done)</th>
+  </tr>
+
+  <tr>
+    <td rowspan="2">[US-XX]</td>
+    <td rowspan="2">[Título de la historia]</td>
+    <td>[UT-XX]</td>
+    <td>[Título de la tarea 1]</td>
+    <td>[Descripción de la tarea 1]</td>
+    <td>[Horas]</td>
+    <td>[Responsable]</td>
+    <td>[To-do / In-Process / To-Review / Done]</td>
+  </tr>
+
+  <tr>
+    <td>[UT-XX]</td>
+    <td>[Título de la tarea 2]</td>
+    <td>[Descripción de la tarea 2]</td>
+    <td>[Horas]</td>
+    <td>[Responsable]</td>
+    <td>[To-do / In-Process / To-Review / Done]</td>
+  </tr>
+
+  <tr>
+    <td>[US-YY]</td>
+    <td>[Título de la historia]</td>
+    <td>[UT-YY]</td>
+    <td>[Título de la tarea]</td>
+    <td>[Descripción de la tarea]</td>
+    <td>[Horas]</td>
+    <td>[Responsable]</td>
+    <td>[To-do / In-Process / To-Review / Done]</td>
+  </tr>
+</table>
+</div>
+
 ## 5.3. Validation Interviews. 
 
 ## 5.3.1. Diseño de Entrevistas. 
