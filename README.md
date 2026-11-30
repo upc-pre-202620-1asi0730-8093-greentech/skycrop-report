@@ -124,6 +124,7 @@ El registro reúne las modificaciones principales del informe. La autoría del d
 | 30 | 2026-10-19 | Sebastián Rubio  | Correcciones a las observaciones registradas en el TB1 |
 | 31 | 2026-10-26 | Sunio Landa      | Registro del Sprint planning 3 y la matriz de liderazgo y colaboración |
 | 32 | 2026-11-11 | Sunio Landa      | Diseño de las entrevistas de validación |
+| 33 | 2026-11-30 | Equipo GreenTech | Documentación completa del Sprint 4 (sección 5.2.4) con evidencias de desarrollo, servicios OpenAPI/Scalar, despliegue y colaboración de `skycrop-platform`, `skycrop-webapp` y `skycrop-website`. |
 
 <div style="page-break-after: always;"></div>
 
