@@ -4124,19 +4124,28 @@ La interfaz de Scalar permite autenticar la sesión ingresando el token Bearer o
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review.
 
-[Introducir y resumir los procesos realizados en relación con el despliegue de los productos durante el Sprint 4: Landing Page, Web Applications y Web Services.]
+Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y de la Aplicación Web, y se incorporó la infraestructura de empaquetado Docker y configuración de variables de entorno para el despliegue productivo del backend `.NET 10` (`skycrop-platform`).
 
 | Producto | Plataforma / Proveedor | URL de despliegue | Estado / Verificación |
 | :--- | :--- | :--- | :--- |
-| Landing Page | GitHub Pages | `[URL pública de la Landing Page]` | `[HTTP 200 / Verificado en fecha]` |
-| Web Application | `[Vercel / proveedor cloud]` | `[URL pública de la Web Application]` | `[HTTP 200 / Verificado en fecha]` |
-| Web Services (RESTful API) | `[Azure / Render / Railway / proveedor cloud]` | `[URL base del API]` | `[HTTP 200 / Verificado en fecha]` |
+| Landing Page (`skycrop-website`) | GitHub Pages | [https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/](https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/) | **HTTP 200** — Verificado el `30/11/2026` tras publicar PR #6 (`c0b96dd`). |
+| Web Application (`skycrop-webapp`) | Vercel | [https://skycrop-website.vercel.app/home](https://skycrop-website.vercel.app/home) (y `/login`) | **HTTP 200** — Verificado el `30/11/2026` para las rutas `/home` y `/login` con reescritura SPA (`vercel.json`). |
+| Web Services (`skycrop-platform`) | Docker (`.NET 10`) + MySQL *(listo para despliegue en nube)* | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: *[Colocar URL pública definitiva al aprovisionar instancia remota]* | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`); migraciones EF Core automáticas al iniciar. |
 
-**Pasos y capturas del despliegue**
+**Pasos y configuración del despliegue en Sprint 4**
 
-[Documentar la configuración de cuentas, recursos en proveedores cloud, variables de entorno y automatización de despliegue junto con las capturas de respaldo.]
+1. **Web Services (`skycrop-platform`):**
+   - **Construcción multi-stage (`Dockerfile`):** utiliza `mcr.microsoft.com/dotnet/sdk:10.0` para restaurar y publicar `GreenTech.SkyCrop.Platform` en modo `Release`, y empaqueta los binarios en la imagen ligera `mcr.microsoft.com/dotnet/aspnet:10.0` exponiendo el puerto `8080` (`ASPNETCORE_HTTP_PORTS=8080`).
+   - **Orquestación (`docker-compose.prod.yml`):** define el servicio `api` con la imagen `skycrop-platform-wa:1.0.0`, mapeando `8080:8080` e inyectando las variables de entorno `ASPNETCORE_ENVIRONMENT`, `DATABASE_URL`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA` y `TokenSettings__Secret` (o `JWT_SECRET` según `appsettings.Production.json`).
+   - **Ajustes productivos (`Program.cs`):** habilita `UseForwardedHeaders` para operar detrás de balanceadores/proxies inversos, ejecuta `context.Database.Migrate()` automáticamente en el arranque para aplicar migraciones pendientes (incluyendo las nuevas tablas/columnas de `users` y `diagnoses`), expande variables de entorno en la cadena de conexión y publica `/openapi/v1.json` y `/scalar`.
+2. **Web Application (`skycrop-webapp`):**
+   - Mantiene la publicación continua en Vercel desde `main` con `npm ci`, `npm run build` (salida `dist`) y reescritura de rutas SPA en `vercel.json`.
+   - En desarrollo local, el commit `e0e8bcc` configura `.env.development` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1` para integrarse directamente contra la instancia local del backend `.NET 10` con autenticación JWT. Para promover `develop` a producción en Vercel, basta actualizar `VITE_SKYCROP_API_URL` con la URL pública del backend desplegado.
+3. **Landing Page (`skycrop-website`):**
+   - Despliegue automático mediante GitHub Pages desde la rama `main` tras la integración de los pull requests #5 y #6 (`c0b96dd`), verificado con respuesta `HTTP 200` el 30/11/2026.
 
 <div align="center">
+<!-- Insertar capturas del despliegue en nube / ejecución del contenedor Docker y panel de Vercel -->
 <!-- <img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900"> -->
 </div>
 
