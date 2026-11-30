@@ -3754,11 +3754,11 @@ A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para l
 
 | Team Member (Last Name, First Name) | GitHub Username | Frontend (Vue)<br>Leader (L) / Collaborator (C) | Backend (.NET RESTful API)<br>Leader (L) / Collaborator (C) | Integración & Pruebas<br>Leader (L) / Collaborator (C) | Project Documentation<br>Leader (L) / Collaborator (C) | Software Deployment<br>Leader (L) / Collaborator (C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Landa Sánchez, Sunio Danilo | DanLandio | L / C | L / C | L / C | L / C | L / C |
-| Cano Gomez, Yam Antony | Yam-1CG | L / C | L / C | L / C | L / C | L / C |
-| Jonseck Choque, Oliver | Olizzy-upc | L / C | L / C | L / C | L / C | L / C |
-| Rubio Ortiz, Luis Sebastián | notoriussxd | L / C | L / C | L / C | L / C | L / C |
-| Pumahualcca Garcia, Diego Rodrigo | DiegoPumahualcca | L / C | L / C | L / C | L / C | L / C |
+| Landa Sánchez, Sunio Danilo | DanLandio | C | C | C | L | L |
+| Cano Gomez, Yam Antony | Yam-1CG | L | C | L | L | C |
+| Jonseck Choque, Oliver | Olizzy-upc | C | L | L | C | C |
+| Rubio Ortiz, Luis Sebastián | notoriussxd | L | C | C | C | L |
+| Pumahualcca Garcia, Diego Rodrigo | DiegoPumahualcca | C | L | L | C | C |
 
 #### 5.2.4.3. Sprint Backlog 4.
 
