@@ -3762,16 +3762,17 @@ A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para l
 
 #### 5.2.4.3. Sprint Backlog 4.
 
-El Sprint Backlog 4 resume el objetivo principal del sprint y descompone las User Stories asignadas junto con las tareas técnicas y generales correspondientes para completar el alcance de la solución SkyCrop.
+El Sprint Backlog 4 descompone las User Stories y Technical Stories seleccionadas en tareas técnicas concretas que trazan directamente los cambios implementados en `skycrop-platform`, `skycrop-webapp`, `skycrop-website` y `skycrop-report`.
 
-**Enlace al tablero en Trello del Sprint Backlog 4:** [Colocar URL público del tablero de Trello]
+**Enlace al tablero general del Product Backlog en Trello:** [https://trello.com/b/L5lihF6B](https://trello.com/b/L5lihF6B)
 
+<!-- Si el equipo creó un tablero específico para el Sprint 4 en Trello, reemplazar el enlace anterior y habilitar la captura siguiente:
 <div align="center">
-<!-- Insertar captura del tablero de Trello del Sprint Backlog 4 -->
-<!-- <img src="resources/imgs/chapter_5/sprint-4-backlog-trello.png" alt="Sprint 4 Backlog - Trello" width="700"> -->
+<img src="resources/imgs/chapter_5/sprint-4-backlog-trello.png" alt="Sprint 4 Backlog - Trello" width="700">
 </div>
+-->
 
-A continuación, se presenta la tabla de control de estado para el Sprint 4.
+A continuación, se presenta la tabla de control de estado del Sprint Backlog 4. La suma del esfuerzo estimado asciende a **73 horas-persona** (61 horas-persona en tareas `UT-01` a `UT-15` y 12 horas-persona en tareas generales `TG-01` a `TG-04`). El estado `Done` remite a los entregables verificables en los repositorios documentados en las secciones 5.2.4.4 a 5.2.4.7.
 
 <div align="center">
 <table border="1">
@@ -3793,38 +3794,196 @@ A continuación, se presenta la tabla de control de estado para el Sprint 4.
     <th>Task Description</th>
     <th>Estimation (hours)</th>
     <th>Assigned To</th>
-    <th>Status (To-do / In-Process / To-Review / Done)</th>
+    <th>Status</th>
   </tr>
 
   <tr>
-    <td rowspan="2">[US-XX]</td>
-    <td rowspan="2">[Título de la historia]</td>
-    <td>[UT-XX]</td>
-    <td>[Título de la tarea 1]</td>
-    <td>[Descripción de la tarea 1]</td>
-    <td>[Horas]</td>
-    <td>[Responsable]</td>
-    <td>[To-do / In-Process / To-Review / Done]</td>
+    <td rowspan="2">US-01</td>
+    <td rowspan="2">Registro de cuenta de usuario</td>
+    <td>UT-01</td>
+    <td>Implementar dominio y comando de registro IAM</td>
+    <td>Crear agregado <code>User</code>, objeto de valor <code>EmailAddress</code>, evento <code>UserRegisteredEvent</code>, catálogo <code>IamErrors</code>, comando <code>SignUpCommand</code>, servicio de hashing BCrypt y lógica de registro en <code>UserCommandService</code>.</td>
+    <td>4</td>
+    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Done</td>
   </tr>
 
   <tr>
-    <td>[UT-XX]</td>
-    <td>[Título de la tarea 2]</td>
-    <td>[Descripción de la tarea 2]</td>
-    <td>[Horas]</td>
-    <td>[Responsable]</td>
-    <td>[To-do / In-Process / To-Review / Done]</td>
+    <td>UT-02</td>
+    <td>Integrar registro de usuario con la API en la webapp</td>
+    <td>Conectar <code>session.store.js</code> con <code>IamApi.signUp</code> hacia <code>POST /api/v1/authentication/sign-up</code>, guardando el token JWT y mapeando errores HTTP 400 y 409.</td>
+    <td>3</td>
+    <td>Cano Gomez, Yam Antony</td>
+    <td>Done</td>
   </tr>
 
   <tr>
-    <td>[US-YY]</td>
-    <td>[Título de la historia]</td>
-    <td>[UT-YY]</td>
-    <td>[Título de la tarea]</td>
-    <td>[Descripción de la tarea]</td>
-    <td>[Horas]</td>
-    <td>[Responsable]</td>
-    <td>[To-do / In-Process / To-Review / Done]</td>
+    <td rowspan="2">US-02</td>
+    <td rowspan="2">Inicio de sesión</td>
+    <td>UT-03</td>
+    <td>Implementar comando de inicio de sesión y emisión de JWT</td>
+    <td>Implementar <code>SignInCommand</code>, servicio <code>TokenService</code> para firma y validación de JWT, y controlador <code>AuthenticationController</code> (<code>POST /sign-up</code> y <code>POST /sign-in</code>).</td>
+    <td>4</td>
+    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-04</td>
+    <td>Implementar sesión con token Bearer e i18n en la webapp</td>
+    <td>Crear <code>token-storage.js</code>, adjuntar automáticamente el encabezado <code>Authorization: Bearer</code> en <code>BaseApi</code>, gestionar expiración de sesión (8 h) en <code>session.store.js</code> y añadir mensajes EN/ES para recuperación no disponible.</td>
+    <td>4</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-07</td>
+    <td rowspan="2">Servicio de autenticación</td>
+    <td>UT-05</td>
+    <td>Configurar esquema JWT Bearer y middleware de autorización</td>
+    <td>Implementar <code>TokenSettings</code>, <code>JwtAuthenticationHandler</code> y registrar autenticación/autorización e inyección de dependencias de IAM en <code>Program.cs</code>.</td>
+    <td>4</td>
+    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-06</td>
+    <td>Documentar seguridad Bearer en OpenAPI y pruebas HTTP</td>
+    <td>Registrar <code>BearerSecuritySchemeTransformer</code> en OpenAPI/Scalar y actualizar <code>README.md</code> y <code>GreenTech.SkyCrop.Platform.http</code> con ejemplos de <code>sign-up</code>, <code>sign-in</code> y <code>/users/me</code>.</td>
+    <td>2</td>
+    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-01</td>
+    <td rowspan="2">Manejo de datos de usuarios</td>
+    <td>UT-07</td>
+    <td>Implementar persistencia de usuarios y fachada ACL</td>
+    <td>Configurar mapeo EF Core de la tabla <code>users</code>, generar migración, implementar <code>UserRepository</code>, <code>UserQueryService</code> y fachada <code>IamContextFacade</code>.</td>
+    <td>4</td>
+    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-08</td>
+    <td>Exponer endpoints protegidos de usuarios y compatibilidad de perfiles</td>
+    <td>Implementar <code>UsersController</code> con <code>[Authorize]</code> (<code>GET /users</code>, <code>GET /users/{id}</code>, <code>GET /users/me</code>) y proteger consultas/actualizaciones de 2FA en <code>profiles-api.js</code> frente a respuestas 404/405.</td>
+    <td>4</td>
+    <td>Cano Gomez, Yam Antony</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-02</td>
+    <td rowspan="2">Manejo de datos de parcelas</td>
+    <td>UT-09</td>
+    <td>Completar actualización y eliminación en Plots</td>
+    <td>Agregar <code>UpdatePlotCommand</code>, <code>DeletePlotCommand</code>, <code>UpdatePlotResource</code> y exponer <code>PUT</code>/<code>PATCH /api/v1/plots/{id}</code> y <code>DELETE /api/v1/plots/{id}</code> en <code>PlotsController</code>.</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-10</td>
+    <td>Completar CRUD, filtro por parcela y progreso de cultivos</td>
+    <td>Implementar <code>PUT /api/v1/crops/{cropId}</code>, <code>PATCH /api/v1/crops/{cropId}</code> (progreso monotónico <code>Active</code> → <code>In_Progress</code> → <code>Completed</code>), <code>DELETE /api/v1/crops/{cropId}</code>, filtro <code>?plotId=</code> en <code>GET /crops</code> y mensajes localizados.</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-04</td>
+    <td rowspan="2">Manejo de datos de drones</td>
+    <td>UT-11</td>
+    <td>Completar reemplazo y eliminación en Drones y FlightRoutes</td>
+    <td>Implementar <code>PUT</code>/<code>DELETE /api/v1/drones/{id}</code> y completar <code>GET /{id}</code>, <code>POST</code>, <code>PUT</code> y <code>DELETE</code> en <code>FlightRoutesController</code> (rutas <code>/flight-routes</code> y <code>/flightRoutes</code>).</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-12</td>
+    <td>Completar ciclo de vida y CRUD en Flights</td>
+    <td>Reemplazar cancelación simple por <code>ChangeFlightStatusCommand</code> (<code>PATCH /api/v1/flights/{id}</code> con estados <code>IN_PROGRESS</code>, <code>COMPLETED</code>, <code>CANCELLED</code>), agregar reprogramación <code>PUT /api/v1/flights/{id}</code> y <code>DELETE /api/v1/flights/{id}</code>.</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-05</td>
+    <td rowspan="2">Solicitud de procesamiento de imágenes</td>
+    <td>UT-13</td>
+    <td>Habilitar diagnósticos simulados autónomos y migración EF</td>
+    <td>Permitir la generación de diagnósticos simulados sin referencias obligatorias a parcela/vuelo y migrar las columnas opcionales de <code>PlotId</code> y <code>FlightId</code> en la base de datos.</td>
+    <td>5</td>
+    <td>Pumahualcca Garcia, Diego Rodrigo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-14</td>
+    <td>Completar actualización de observaciones y eliminación de diagnósticos</td>
+    <td>Implementar <code>UpdateDiagnosisCommand</code> (<code>PUT</code>/<code>PATCH /api/v1/diagnoses/{id}</code> solo para diagnósticos <code>COMPLETED</code>) y <code>DeleteDiagnosisCommand</code> (<code>DELETE /api/v1/diagnoses/{id}</code> con validación de conflicto 409 si está en proceso).</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TS-03</td>
+    <td>Manejo de reportes</td>
+    <td>UT-15</td>
+    <td>Completar edición de metadatos y eliminación de reportes</td>
+    <td>Implementar <code>UpdateReportCommand</code> (<code>PUT</code>/<code>PATCH /api/v1/reports/{reportId}</code> para título/propietario preservando snapshot inmutable) y <code>DeleteReportCommand</code> (<code>DELETE /api/v1/reports/{reportId}</code>).</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="4">General</td>
+    <td rowspan="4">Despliegue, Landing Page y Documentación</td>
+    <td>TG-01</td>
+    <td>Contenedorizar backend y ajustar configuración de despliegue</td>
+    <td>Añadir <code>Dockerfile</code> multi-stage para .NET 10, <code>docker-compose.prod.yml</code> y actualizar <code>Program.cs</code> con <code>UseForwardedHeaders</code>, migraciones automáticas y exposición de Scalar/OpenAPI.</td>
+    <td>4</td>
+    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-02</td>
+    <td>Configurar entorno de desarrollo local en la webapp y verificar producción</td>
+    <td>Configurar <code>.env.development</code> apuntando a <code>http://localhost:5231/api/v1</code> y comprobar la disponibilidad HTTP 200 de la aplicación web en Vercel.</td>
+    <td>2</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-03</td>
+    <td>Actualizar Landing Page y publicar en GitHub Pages</td>
+    <td>Incorporar íconos de redes sociales y actualizar los enlaces embebidos de videos de producto en <code>skycrop-website</code>, integrando a <code>main</code>.</td>
+    <td>2</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-04</td>
+    <td>Actualizar diagramas y documentación del Sprint 4</td>
+    <td>Sincronizar diagramas de clases/BD (secciones 4.7 y 4.8) con el backend implementado y completar las secciones 5.2.4.1 a 5.2.4.8 del informe.</td>
+    <td>4</td>
+    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Done</td>
   </tr>
 </table>
 </div>
