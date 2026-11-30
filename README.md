@@ -4038,29 +4038,44 @@ Durante el Sprint 4 (del **16 al 30 de noviembre de 2026**), el equipo GreenTech
 
 #### 5.2.4.5. Execution Evidence for Sprint Review.
 
-[Redactar resumen que explique lo alcanzado en ejecución durante el Sprint 4 y describir las vistas implementadas de la Landing Page y de la Web Application.]
+En el Sprint 4 se verificaron los flujos funcionales integrados entre la aplicación web Vue (`skycrop-webapp`), el servicio RESTful `.NET 10` (`skycrop-platform`) y la Landing Page (`skycrop-website`). La navegación de la aplicación web está controlada por `router.js` y `sessionRedirect` (`navigation-policy.js`), restringiendo el acceso al espacio de trabajo (`/home`, `/plots`, `/plots/:id/crops`, `/drones`, `/diagnoses`, `/reports`, `/profiles`, `/settings`, `/notifications`, `/subscriptions`) hasta contar con una sesión JWT válida emitida por el backend IAM.
 
-**[Nombre de la vista / módulo 1]**
+**Flujo de registro e inicio de sesión con IAM JWT (`/register` y `/login`)**
 
-[Breve explicación de la vista y de la funcionalidad demostrada.]
+La vista `access.vue` consume `useSessionStore` (`session.store.js`) y `IamApi` (`iam-api.js`) para invocar `POST /api/v1/authentication/sign-up` y `POST /api/v1/authentication/sign-in`. Al autenticarse correctamente, el token JWT recibido se almacena mediante `token-storage.js` con una vigencia de sesión de 8 horas y el interceptor de `BaseApi` (`base-api.js`) adjunta automáticamente `Authorization: Bearer <token>` en las peticiones posteriores. Ante credenciales incorrectas (`401`), correo duplicado (`409`) o solicitudes de recuperación de contraseña aún no expuestas por el backend, la interfaz muestra mensajes internacionalizados en inglés y español (`account.invalidCredentials`, `account.duplicateEmail`, `account.recoveryUnavailable`).
 
 <div align="center">
-<!-- <img src="resources/imgs/chapter_5/sprint4-vista-01.png" alt="Evidencia de ejecución 1 - Sprint 4" width="900"> -->
+<!-- Insertar captura de ejecución del flujo de acceso / login integrado con JWT -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-01-iam-access.png" alt="Evidencia de ejecución - Flujo de acceso e inicio de sesión JWT" width="900"> -->
 </div>
 
-**[Nombre de la vista / módulo 2]**
+**Panel principal y operación CRUD de parcelas, cultivos, drones, diagnósticos y reportes**
 
-[Breve explicación de la vista y de la funcionalidad demostrada.]
+Una vez iniciada la sesión, el usuario accede a `/home` (con carriles rápidos de parcelas y diagnósticos) y a los módulos de gestión agrícola (`/plots`, `/plots/:id/crops`, `/drones`, `/diagnoses`, `/reports`) respaldados por operaciones completas `GET`, `POST`, `PUT`, `PATCH` y `DELETE` en `skycrop-platform`. En particular:
+- **Cultivos (`Crops`):** admite filtrado por parcela (`GET /api/v1/crops?plotId={id}`), edición completa (`PUT`) y avance monotónico de estado (`PATCH` de `Active` a `In_Progress` y `Completed`).
+- **Drones y vuelos (`Drones`, `FlightRoutes`, `Flights`):** soporta edición/reemplazo de drones y rutas, reprogramación de vuelos en estado `PLANNED` (`PUT`) y transición explícita del ciclo de vida del vuelo (`PATCH` hacia `IN_PROGRESS`, `COMPLETED` o `CANCELLED`).
+- **Diagnósticos (`Diagnoses`):** permite generar simulaciones autónomas (`HEALTHY`, `WATER_STRESS`, `PEST`) sin requerir referencias externas, actualizar observaciones de diagnósticos `COMPLETED` (`PUT`/`PATCH`) y consultar el mapa georreferenciado (`GET /api/v1/diagnoses/{id}/map`).
+- **Reportes (`Reports`):** permite actualizar metadatos editables (`title`, `owner`) preservando inmutable la fotografía consolidada de métricas, evolución NDVI y desempeño por parcela.
 
 <div align="center">
-<!-- <img src="resources/imgs/chapter_5/sprint4-vista-02.png" alt="Evidencia de ejecución 2 - Sprint 4" width="900"> -->
+<!-- Insertar captura de ejecución de los módulos CRUD integrados -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-02-crud-modules.png" alt="Evidencia de ejecución - Módulos CRUD integrados en SkyCrop" width="900"> -->
+</div>
+
+**Actualización de Landing Page (`skycrop-website`)**
+
+La Landing Page publicada en GitHub Pages incorpora los nuevos íconos de redes sociales (`21b4954`) y los videos embebidos actualizados (`84dc7e7`), manteniendo la redirección directa hacia la aplicación web desplegada en Vercel (`https://skycrop-website.vercel.app/home`).
+
+<div align="center">
+<!-- Insertar captura de la Landing Page actualizada en GitHub Pages -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-03-landing-page.png" alt="Evidencia de ejecución - Landing Page actualizada en Sprint 4" width="900"> -->
 </div>
 
 **Video de navegación del producto (Product Navigation - Sprint 4)**
 
 - **Nomenclatura esperada:** `upc-pre-202620-1asi0730-8093-greentech-productnavigation-sprint-4.mp4`
-- **Duración (timing):** `hh:mm:ss`
-- **Enlace en Microsoft Stream:** [Colocar enlace privado de Microsoft Stream]
+- **Duración (timing):** *[Pendiente de registrar tras la grabación final en formato `hh:mm:ss`]*
+- **Enlace en Microsoft Stream:** *[Pendiente de insertar enlace privado de Microsoft Stream]*
 
 <div align="center">
 <!-- <img src="resources/imgs/chapter_5/sprint4-product-navigation-video.png" alt="Captura del video de navegación del producto - Sprint 4" width="700"> -->
