@@ -4151,31 +4151,40 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
 
-[Explicar cómo se desarrollaron las actividades de implementación y colaboración del equipo durante el Sprint 4 en Landing Page, Web Application y Web Services.]
+Durante el Sprint 4 (período del **16 al 30 de noviembre de 2026**, incluyendo los commits de `feature/diagnoses-standalone` integrados a `develop` el 18/11/2026), el trabajo colaborativo se concentró en la consolidación del backend `skycrop-platform` (**90 commits directos y 4 merges** en `v1.0.0..develop`), la integración de autenticación JWT en `skycrop-webapp` (**8 commits** en `2.0.0..develop`) y los ajustes finales de la Landing Page `skycrop-website` (**2 commits directos y 2 merges** en `20b2f42..main`).
 
 **Contributors**
 
-[Describir los aportes de cada miembro del equipo observados en GitHub Contributors.]
+La siguiente tabla resume las contribuciones registradas en el historial Git de los repositorios de producto durante el Sprint 4 (conteo de commits no-merge por repositorio). Con fines de trazabilidad exacta respecto a GitHub Contributors, se consignan por separado los commits emitidos bajo la configuración de autoría local `mathias9939` utilizada durante la implementación del contexto IAM y su integración frontend.
 
-| Team Member | GitHub Username | Commits | Descripción de aportes principales |
-| :--- | :--- | :---: | :--- |
-| Landa Sánchez, Sunio Danilo | `DanLandio` | `[#]` | `[Resumen de aportes]` |
-| Cano Gomez, Yam Antony | `Yam-1CG` | `[#]` | `[Resumen de aportes]` |
-| Jonseck Choque, Oliver | `Olizzy-upc` | `[#]` | `[Resumen de aportes]` |
-| Rubio Ortiz, Luis Sebastián | `notoriussxd` | `[#]` | `[Resumen de aportes]` |
-| Pumahualcca Garcia, Diego Rodrigo | `DiegoPumahualcca` | `[#]` | `[Resumen de aportes]` |
+| Team Member / Autor Git | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| Jonseck Choque, Oliver | `Olizzy-upc` | 55 *(+1 merge)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6, +1 379 / -120 líneas); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
+| Landa Sánchez, Sunio Danilo | `DanLandio` | 5 *(+3 merges)* | 0 | 0 | Contenedorización Docker (`Dockerfile`, `docker-compose.prod.yml`), ajustes productivos en `Program.cs`, refactor de etiqueta `Crops` e integración de ramas `feature/diagnoses-standalone` y `feature/deployment` hacia `develop`. |
+| Pumahualcca Garcia, Diego Rodrigo | `DiegoPumahualcca` | 3 | 0 | 0 | Implementación de diagnósticos simulados autónomos sin referencias externas y migración EF Core de claves opcionales (`feature/diagnoses-standalone`, +1 066 / -632 líneas). |
+| Cano Gomez, Yam Antony | `Yam-1CG` | 0 | 0 | 0 | Revisión de integración, validación de flujos de cultivos/perfiles y apoyo en documentación y cierre de entrega TB2. |
+| Rubio Ortiz, Luis Sebastián | `notoriussxd` | 0 | 0 | 0 | Mantenimiento de la configuración de despliegue en Vercel y revisión de arquitectura frontend consolidada en `v2.0.0`. |
+| *Registro de autoría adicional (IAM & Integración)* | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
 
 <div align="center">
+<!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
 <!-- <img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors - Sprint 4" width="900"> -->
 </div>
 
 **Insights / Pulse**
 
-[Describir la actividad general registrada en GitHub Pulse / Insights durante el período del Sprint 4.]
+El análisis del historial de ramas y pull requests durante el Sprint 4 refleja una actividad sostenida de integración hacia `develop` y `main`:
+- **`skycrop-platform` (`v1.0.0..develop`):** **90 commits no-merge** y **4 commits de integración** (`feature/diagnoses-standalone`, `feature/deployment` y **PR #6** desde `hotfix`), con **+4 337 adiciones** y **-2 436 eliminaciones** acumuladas en el sprint.
+- **`skycrop-webapp` (`2.0.0..develop`):** **8 commits enfocados** en la integración del cliente HTTP y almacenamiento de sesión JWT contra la API `.NET 10` (**+175 adiciones** y **-77 eliminaciones**).
+- **`skycrop-website` (`release/3.0.0..main`):** **2 pull requests integrados** (**PR #5** `hotfix` → `develop` y **PR #6** `develop` → `main`) publicando los ajustes finales en GitHub Pages.
 
 <div align="center">
+<!-- Insertar captura de GitHub Pulse / Insights de skycrop-platform / skycrop-webapp para el Sprint 4 -->
 <!-- <img src="resources/imgs/chapter_5/Sprint4-insights.png" alt="GitHub Insights - Sprint 4" width="900"> -->
 </div>
+
+<div style="page-break-after: always;"></div>
+
 
 ## 5.3. Validation Interviews. 
 
