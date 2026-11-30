@@ -3719,22 +3719,34 @@ En conclusión, las herramientas de GitHub facilitaron el monitoreo de las contr
 
 #### 5.2.4.1. Sprint Planning 4.
 
-El Sprint 4 se enfoca en la integración completa entre la aplicación web y el RESTful API, la implementación de funcionalidades finales y correcciones para la entrega TB2 (Release Review). A continuación se presenta el resumen de la reunión de planificación del Sprint 4.
+El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (Release Review), incorporando el Bounded Context de **IAM** con autenticación JWT Bearer en el backend `.NET 10`, su integración en la aplicación web Vue (`skycrop-webapp`), la expansión completa de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y reglas de transición de estado en todos los contextos implementados de `skycrop-platform`, el soporte de diagnósticos simulados autónomos y la preparación del despliegue contenedorizado con documentación OpenAPI / Scalar.
 
 | **Sprint #** | Sprint 4 |
 | :--- | :--- |
 | **Sprint Planning Background** | |
-| **Date** | YYYY-MM-DD |
-| **Time** | HH:MM AM/PM |
+| **Date** | 2026-11-16 |
+| **Time** | 14:00 PM |
 | **Location** | Reunión virtual mediante Discord |
-| **Prepared By** | [Apellidos, Nombres] |
+| **Prepared By** | Landa Sánchez, Sunio Danilo |
 | **Attendees (to planning meeting)** | Landa Sánchez, Sunio Danilo / Cano Gomez, Yam Antony / Jonseck Choque, Oliver / Rubio Ortiz, Luis Sebastián / Pumahualcca Garcia, Diego Rodrigo |
-| **Sprint 3 Review Summary** | [Resumen de los resultados alcanzados en el Sprint 3 a nivel de productos de software, opiniones de miembros del equipo y retroalimentación recibida.] |
-| **Sprint 3 Retrospective Summary** | [Resumen de aciertos y oportunidades de mejora identificados por el equipo en su forma de trabajo durante el Sprint 3.] |
+| **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
+| **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
 | **Sprint Goal & User Stories** | |
-| **Sprint 4 Goal** | **Nuestro enfoque está en** [Outcome].<br>**Creemos que esto entrega** [Impact] a [Customer(s)].<br>**Esto será confirmado cuando** [Event happens]. |
-| **Sprint 4 Velocity** | [Definir Velocity en Story Points] |
-| **Sum of Story Points** | [Colocar suma de Story Points de las User Stories incluidas] |
+| **Sprint 4 Goal** | **Nuestro enfoque está en** implementar el contexto IAM con autenticación JWT Bearer en el backend, integrarlo con la aplicación web Vue, completar las operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y diagnósticos autónomos en todos los contextos implementados del API RESTful, y preparar el despliegue contenedorizado con documentación OpenAPI/Scalar.<br>**Creemos que esto entrega** una solución segura, completa y consistente para agricultores, ingenieros agrónomos y desarrolladores que consumen los servicios de SkyCrop.<br>**Esto será confirmado cuando** los usuarios puedan registrarse e iniciar sesión obteniendo un token JWT consumido automáticamente por `skycrop-webapp`, y todos los controladores REST (`Authentication`, `Users`, `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `AerialImages`, `Diagnoses` y `Reports`) respondan conforme a sus contratos OpenAPI/Scalar y validaciones de dominio. |
+| **Sprint 4 Velocity** | 24 Story Points (referencia del Sprint 3) |
+| **Sum of Story Points** | 32 Story Points |
+
+La selección del Sprint 4 comprende ocho historias del Product Backlog (Sección 3.3): `US-01` (2), `US-02` (2), `TS-07` (3), `TS-01` (5), `TS-02` (5), `TS-04` (5), `TS-05` (5) y `TS-03` (5), que totalizan **32 Story Points**. El valor de **24 Story Points** registrado como *Sprint 4 Velocity* corresponde a la referencia de capacidad proveniente del Sprint 3; el alcance seleccionado supera dicha referencia en 8 puntos debido al cierre integral de operaciones CRUD y de autenticación requeridas para la entrega final.
+
+**Resumen de estimaciones del Sprint 4**
+
+| Concepto | Valor | Interpretación |
+| :--- | :--- | :--- |
+| Capacidad de referencia | 24 Story Points | Referencia heredada de la planificación del Sprint 3. |
+| Historias seleccionadas | 8 (`US-01`, `US-02`, `TS-01` a `TS-05`, `TS-07`) | Cobertura de autenticación JWT, usuarios y contratos CRUD completos del API. |
+| Suma del alcance seleccionado | 32 Story Points | 2 + 2 + 3 + 5 + 5 + 5 + 5 + 5. |
+| Tareas planificadas | 19 (`UT-01` a `UT-15` y `TG-01` a `TG-04`) | 15 tareas vinculadas a historias y 4 tareas transversales de despliegue, landing y documentación. |
+| Esfuerzo estimado | 73 horas-persona | 61 horas-persona en historias y 12 en tareas generales; no equivale a tiempo cronometrado. |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators.
 
