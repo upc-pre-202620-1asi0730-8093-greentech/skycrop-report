@@ -2509,6 +2509,7 @@ En esta sección, el equipo establece los medios y esquemas de organización par
 *   **Informe (skycrop-report):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-report
 *   **Landing Page (skycrop-website):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website
 *   **Aplicación web (skycrop-webapp):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp
+*   **Backend RESTful API (skycrop-platform):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform
 *   **Mock API (skycrop-mock-api):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-mock-api
 
 **Flujo de Trabajo (Workflow): GitFlow**
