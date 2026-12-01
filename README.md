@@ -58,7 +58,7 @@ Proyecto
 
 **Período 202620**
 
-**Noviembre 2026**
+**Diciembre 2026**
 
 </div>
 
@@ -105,6 +105,7 @@ El registro reúne las modificaciones principales del informe. La autoría del d
 | 32 | 2026-11-11 | Sunio Landa      | Diseño de las entrevistas de validación |
 | 33 | 2026-11-30 | Equipo GreenTech | Documentación completa del Sprint 4 (sección 5.2.4) con evidencias de desarrollo, servicios OpenAPI/Scalar, despliegue y colaboración de `skycrop-platform`, `skycrop-webapp` y `skycrop-website`. |
 | 34 | 2026-12-01 | Equipo GreenTech | Incorporación del Bounded Context `Subscriptions` y pasarela de pagos PayPal Sandbox en Sprint 4 (secciones 5.2.4.1 a 5.2.4.8), evidencias visuales de ejecución/OpenAPI y actualización de Student Outcome TB2. |
+| 35 | 2026-12-01 | Equipo GreenTech | Cierre del informe para TB2: timings del registro de entrevistas de validación, evaluación según heurísticas (5.3.3), Video About-the-Product (5.4), conclusiones finales y recomendaciones, Video About-the-Team, meta tags de Login, Register y Suscripciones, enlaces de video en los anexos A y B y actualización de los insights de colaboración. |
 
 <div style="page-break-after: always;"></div>
 
@@ -163,6 +164,22 @@ La captura de **Contributors** presenta las contribuciones de las cinco cuentas 
 El recorte de Contributors no muestra el filtro temporal ni la rama seleccionada; por ello, sus cifras se describen de forma independiente del intervalo semanal de Pulse. Los valores de ambas capturas no se suman ni se interpretan como un mismo conteo. Asimismo, Pulse presenta actividad de `main`, mientras que los cambios del informe se organizan e integran en `develop`.
 
 Las evidencias muestran participación de las cinco cuentas y actividad de integración durante la preparación de AV2. El trabajo documentado comprende planificación del Sprint 3, revisión de diagramas, entrevistas de validación y evidencias de desarrollo y servicios. La cantidad de commits y líneas modificadas describe actividad registrada; la evaluación de la colaboración se complementa con los artefactos elaborados y la matriz de liderazgo y colaboración del Sprint 3.
+
+**TB2: colaboración en el informe**
+
+Para TB2, el equipo cerró el informe con la documentación completa del Sprint 4 (sección 5.2.4), el Bounded Context `Subscriptions` con la pasarela PayPal Sandbox, las evidencias de OpenAPI/Scalar y de despliegue, los timings del registro de entrevistas de validación, la evaluación según heurísticas, las secciones de Video About-the-Product y Video About-the-Team, las conclusiones finales y los enlaces de los anexos. El equipo está conformado actualmente por dos integrantes, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro, quienes participaron en la elaboración del informe. Los cambios se relacionan con las versiones 33 a 35 del Registro de Versiones del Informe y se integraron en `develop` mediante ramas de trabajo.
+
+La captura de **Pulse** corresponde al período del **15 de noviembre al 1 de diciembre de 2026** y la de **Contributors** muestra las contribuciones de las cuentas del equipo en `skycrop-report`.
+
+<div align="center">
+  <img src="resources/imgs/chapter_0/Insights-TB2.png" alt="Pulse del repositorio skycrop-report para TB2" width="800">
+</div>
+
+<div align="center">
+  <img src="resources/imgs/chapter_0/Contributors-TB2.png.png" alt="Contributors del repositorio skycrop-report para TB2" width="800">
+</div>
+
+Los valores de Pulse y de Contributors provienen de consultas distintas y no se suman. La cantidad de commits describe actividad registrada; la evaluación de la colaboración se complementa con los artefactos elaborados, la matriz de liderazgo y colaboración del Sprint 4 y el Participant Performance Report de TB2.
 
 <div style="page-break-after: always;"></div>
 
@@ -259,7 +276,7 @@ Las evidencias muestran participación de las cinco cuentas y actividad de integ
       - [5.2.2.7. Software Deployment Evidence for Sprint Review.](#5227-software-deployment-evidence-for-sprint-review)
       - [5.2.2.8. Team Collaboration Insights during Sprint.](#5228-team-collaboration-insights-during-sprint)
     - [5.2.3. Sprint 3](#523-sprint-3)
-      - [5.2.3.1. Spring Planning 3.](#5231-spring-planning-3)
+      - [5.2.3.1. Sprint Planning 3.](#5231-sprint-planning-3)
       - [5.2.3.2. Aspect Leaders and Collaborators.](#5232-aspect-leaders-and-collaborators)
       - [5.2.3.3. Sprint Backlog 3.](#5233-sprint-backlog-3)
       - [5.2.3.4. Development Evidence for Sprint Review.](#5234-development-evidence-for-sprint-review)
@@ -277,14 +294,17 @@ Las evidencias muestran participación de las cinco cuentas y actividad de integ
       - [5.2.4.7. Software Deployment Evidence for Sprint Review.](#5247-software-deployment-evidence-for-sprint-review)
       - [5.2.4.8. Team Collaboration Insights during Sprint.](#5248-team-collaboration-insights-during-sprint)
   - [5.3. Validation Interviews.](#53-validation-interviews)
-  - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
-  - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
-  - [5.3.3. Evaluaciones según heurísticas.](#533-evaluaciones-según-heurísticas)
+    - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
+    - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
+    - [5.3.3. Evaluaciones según heurísticas.](#533-evaluaciones-según-heurísticas)
   - [5.4. Video About-the-Product.](#54-video-about-the-product)
 - [Conclusiones](#conclusiones)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
   - [Anexo A](#anexo-a)
+  - [Anexo B](#anexo-b)
 
 <div style="page-break-after: always;"></div>
 
@@ -505,7 +525,7 @@ Como criterio propuesto de evaluación, se plantea una tasa de conversión del 2
 #### 1.2.2.2. Lean UX Assumptions. 
 
 **Business Assumptions:**
-* Se plantea como supuesto que los pequeños y medianos productores agrícolas y las cooperativas agrarias están dispuestos a pagar suscripciones (Básico, Profesional y Cooperativa) por una plataforma accesible que se adapte a las necesidades agronómicas específicas de sus terrenos.
+* Se plantea como supuesto que los pequeños y medianos productores agrícolas y las cooperativas agrarias están dispuestos a pagar suscripciones (Básico, Profesional y Corporativo) por una plataforma accesible que se adapte a las necesidades agronómicas específicas de sus terrenos.
 * Se plantea como supuesto que el modelo de negocio de SkyCrop será altamente escalable al integrarse con drones comerciales estándar, evitando la necesidad de fabricar hardware propio.
 * Se plantea como supuesto que existe un espacio en el mercado para una alternativa abierta, personalizable y de menor costo frente a otras soluciones comerciales
 * Se plantea como supuesto que el equipo cuenta con las capacidades técnicas necesarias para desarrollar la planificación automática de vuelos y el procesamiento de imágenes aéreas.
@@ -554,7 +574,7 @@ Como criterio propuesto de evaluación, se plantea una tasa de conversión del 2
 
 **Hipótesis 3**
 
-*Se plantea como hipótesis alcanzar* una mayor adopción de las suscripciones Profesional y Cooperativa
+*Se plantea como hipótesis alcanzar* una mayor adopción de las suscripciones Profesional y Corporativo
 *Si* los ingenieros agrónomos y los gestores de cooperativas
 *Alcanzan* una identificación más temprana de problemas agronómicos como el estrés de los cultivos, las plagas y las deficiencias de fertilizante
 *Con* la funcionalidad de Análisis avanzado de imágenes, que analiza automáticamente las imágenes aéreas para identificar anomalías visuales relevantes.
@@ -568,7 +588,7 @@ Como criterio propuesto de evaluación, se plantea una tasa de conversión del 2
 
 **Hipótesis 5**
 
-*Se plantea como hipótesis alcanzar* una mayor tasa de conversión hacia la suscripción Cooperativa
+*Se plantea como hipótesis alcanzar* una mayor tasa de conversión hacia la suscripción Corporativa
 *Si* los gestores de cooperativas y sus equipos
 *Alcanzan* una gestión colaborativa más eficiente de múltiples parcelas y usuarios
 *Con* la consola de Gestión multiparcela y multiusuario, que permite a las cooperativas organizar múltiples áreas agrícolas y trabajar de forma colaborativa con distintos miembros del equipo.
@@ -1353,7 +1373,7 @@ Los criterios se expresan mediante escenarios Given/When/Then: precondición, ac
 |Epic / Story ID|Título|Descripción|Criterios de aceptación|Relacionado con|
 |:--------------|:-----|:----------|:----------------------|:--------------|
 | **EP-04** | Gestión de drones| El usuario de la plataforma SkyCrop requiere un sistema de registro y configuración de drones para conectar su dron y configurar una rutina de vuelo. |-Conexión del dron.<br>- Gestión de la rutina de vuelo.||
-| US-17 | Conectar el dron | El usuario requiere conectar el aplicativo con su dron | **Scenario 1: La conexión es exitosa** <br> *Given* El usuario presiona el botón "Conectar Dron" <br> *When* El dron funciona adecuadamente y está suficientemente cerca del dispositivo con el aplicativo <br> *Then* Se mostrará el mensaje "Conexión exitosa" <br> **Scenario 2: La conexión es no exitosa** <br> *Given* El usuario presiona el botón "Conectar Dron" <br> *When* El dron no funciona adecuadamente y/o está lejos del dispositivo con el aplicativo <br> *Then* Se mostrará el mensaje "Conexión fallida" | EP-04 |
+| US-17 | Conectar el dron | El usuario requiere conectar la aplicación con su dron | **Scenario 1: La conexión es exitosa** <br> *Given* El usuario presiona el botón "Conectar Dron" <br> *When* El dron funciona adecuadamente y está suficientemente cerca del dispositivo con el aplicativo <br> *Then* Se mostrará el mensaje "Conexión exitosa" <br> **Scenario 2: La conexión es no exitosa** <br> *Given* El usuario presiona el botón "Conectar Dron" <br> *When* El dron no funciona adecuadamente y/o está lejos del dispositivo con el aplicativo <br> *Then* Se mostrará el mensaje "Conexión fallida" | EP-04 |
 | US-18 | Gestionar la rutina de vuelo | El usuario requiere gestionar la rutina de vuelo que el dron va a patrullar | **Scenario 1: Se ingresa la rutina dentro de los parámetros permitidos** <br> *Given* el usuario ingresa la rutina de vuelo <br> *When* la rutina de vuelo se encuentra dentro de los parámetros <br> *Then* Se mostrará el mensaje "Rutina registrada exitosamente". <br> **Scenario 2: La rutina no se encuentra dentro de los parámetros permitidos** <br> *Given* el usuario ingresa la rutina de vuelo <br> *When* la rutina de vuelo no se encuentra dentro de los parámetros <br> *Then* Se mostrará el mensaje "Rutina debe encontrarse en los parámetros permitidos". <br>  **Scenario 3: Asignación de un dron al vuelo de la parcela** <br> *Given* que el usuario tiene permiso para gestionar vuelos sobre la parcela y dispone de un plan válido y de un dron accesible y disponible <br> *When* confirma la selección del dron para ese plan <br> *Then* el sistema registra un vuelo planificado con los identificadores del plan y del dron. <br> **Scenario 4: Selección no válida** <br> *Given* que el usuario selecciona un dron para un plan de vuelo <br> *When* el sistema detecta falta de permisos, un plan no válido o un dron no disponible <br> *Then* informa el motivo y no registra el vuelo. <br> **Scenario 5: Cancelación** <br> *Given* que la selección no ha sido confirmada <br> *When* el usuario cancela la operación <br> *Then* no se registra un vuelo ni se modifica el plan. | EP-04 |
 | US-19 | Captura de imágenes mediante dron | El usuario de la plataforma SkyCrop requiere que el dron capture imágenes automáticamente durante su rutina para recolectar datos visuales de la parcela. | **Scenario 1: Captura automática de imágenes** <br> *Given* el dron se encuentra ejecutando una rutina de vuelo activa <br> *When* alcanza un punto de control (waypoint) programado <br> *Then* la cámara del dron captura una imagen de alta resolución. <br> **Scenario: Captura fallida** <br> *Given* el dron ejecuta un vuelo y alcanza un punto de captura <br> *When* la cámara no puede obtener la imagen <br> *Then* el sistema registra el fallo asociado al vuelo y no registra una imagen como capturada correctamente. | EP-04 |
 | US-20 | Parametrización de vuelo del dron | El usuario de la plataforma SkyCrop requiere configurar los parámetros técnicos de vuelo para optimizar la toma de capturas. | **Scenario 1: Guardar parámetros válidos** <br>  *Given* el usuario se encuentra en el panel de parametrización <br> *When* ingresa valores de altura y velocidad permitidos *And* presiona "Guardar" <br> *Then* el sistema actualiza la configuración del dron. <br> **Scenario 2: Parámetros fuera de rango** <br> *Given* el usuario ingresa una altura que excede el límite legal o técnico <br> *When* intenta guardar la configuración <br> *Then* el sistema muestra la alerta "Valor fuera de rango permitido". | EP-04 |
@@ -1467,7 +1487,7 @@ Enlace al tablero: [Product Backlog en Trello](https://trello.com/b/L5lihF6B)
 | 16 | US-15 | Consulta de información de los cultivos | El usuario requiere acceder a la información de los cultivos asignados a sus parcelas. | 1 |
 | 17 | US-16 | Invitación de compañeros | El administrador de una cuenta requiere invitar compañeros o agrónomos para compartir el monitoreo de las parcelas. | 3 |
 | 18 | TS-02 | Manejo de datos de parcelas | El desarrollador requiere registrar y actualizar parcelas mediante la API para mantener su información desde una aplicación cliente. | 5 |
-| 19 | US-17 | Conectar el dron | El usuario requiere conectar el aplicativo con su dron. | 5 |
+| 19 | US-17 | Conectar el dron | El usuario requiere conectar la aplicación con su dron. | 5 |
 | 20 | US-18 | Gestionar la rutina de vuelo | El usuario requiere gestionar la rutina de vuelo que el dron va a realizar. | 5 |
 | 21 | US-19 | Captura de imágenes mediante dron | El usuario requiere que el dron capture imágenes automáticamente durante su rutina. | 5 |
 | 22 | US-20 | Parametrización de vuelo del dron | El usuario requiere configurar parámetros técnicos de vuelo para optimizar la captura de imágenes. | 3 |
@@ -1580,7 +1600,7 @@ En procesos clave o que requieren precisión técnica por parte del usuario, se 
 
 - “Configuración de Rutas de Vuelo Automatizadas”
 - “Registro de Nuevas Parcelas”
-- “Gestión de Suscripciones (Básico, Profesional, Cooperativa)”
+- “Gestión de Suscripciones (Básico, Profesional, Corporativo)”
 
 Ejemplo del proceso de configuración de vuelo automatizado:
 
@@ -1602,7 +1622,7 @@ Esto facultará a los ingenieros agrónomos a cruzar datos visuales de forma aut
 **Esquemas de Categorización**
 Según el tipo de contenido y el módulo de la plataforma, se aplicarán distintos esquemas de organización para garantizar un acceso eficiente:
 
-- **Jerárquico (Estructural):** Orientado principalmente a las suscripciones de Cooperativa, donde la información fluye desde la entidad administradora hacia los equipos de trabajo, luego a las parcelas asignadas y finalmente a los reportes individuales.
+- **Jerárquico (Estructural):** Orientado principalmente a las suscripciones Corporativas, donde la información fluye desde la entidad administradora hacia los equipos de trabajo, luego a las parcelas asignadas y finalmente a los reportes individuales.
 - **Cronológico:** Implementado de manera estricta en el módulo de "Historial de cultivos", ordenando los reportes por fechas para permitir la lectura cruzada y comparación de las condiciones de las plantas a lo largo de los diferentes ciclos estacionales.
 - **Por Tópicos (Diagnósticos):** Categorizando los mapas y alertas visuales según variables agronómicas precisas, tales como "Mapas NDVI", "Niveles de humedad" o "Presencia de maleza".
 - **Alfabético:** Para el listado de miembros del equipo de trabajo o la búsqueda rápida de parcelas guardadas por nombre dentro de la barra de búsqueda global.
@@ -1623,7 +1643,7 @@ La representación de los datos en la plataforma SkyCrop busca ser clara, intuit
 | Vuelos automatizados    |    "Planificar Vuelo"      | Configurar las rutas de los drones adaptadas al tipo de cultivo.|
 | Visor de resultados     |     "Mapas de Salud"       | Visualizar el terreno escaneado y la semaforización de anomalías detectadas. |
 | Reportes en la nube     |  "Historial de Cultivos"   | Ver diagnósticos y cruzar datos de diferentes ciclos agrícolas estacionales.|
-| Equipo y cuentas        |  "Gestión de Cooperativa"  | Administrar múltiples usuarios, permisos y suscripciones (Básico, Profesional, Cooperativa).|
+| Equipo y cuentas        |  "Gestión de Cooperativa"  | Administrar múltiples usuarios, permisos y suscripciones (Básico, Profesional, Corporativo).|
 
 Dentro de los filtros (especialmente en los módulos de mapas y reportes) se emplearán palabras clave simples y técnicas del sector como:
 - "Estado" (saludable, en riesgo, crítica).
@@ -1636,14 +1656,15 @@ Esto facilita que tanto agricultores como ingenieros agrónomos interpreten de i
 ### 4.2.3. SEO Tags and Meta Tags 
 Para optimizar la visibilidad y accesibilidad de SkyCrop en motores de búsqueda, se establecen los siguientes SEO Tags y Meta Tags que serán implementados tanto en la Landing Page como en la Web Application:
 
-TODO: Agregar meta tags para páginas adicionales (no app). Blog, Casos de Éxito, Precios, Log In, Sign Up, etc.
-
 | Página                           | Title                                            | Meta Description            | Meta Keywords            | Author         |
 | -------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------- |
 | Landing Page                     | Agricultura de Precisión y Automatización de Drones - SkyCrop         | SkyCrop es la plataforma digital de GreenTech para automatizar vuelos de drones y monitorear cultivos. Detecta a tiempo plagas, estrés hídrico y deficiencias mediante mapas NDVI accesibles y precisos. | agricultura de precisión, software AgTech, drones agrícolas, automatización de vuelos, monitoreo de cultivos, fotogrametría agrícola, mapas NDVI, estrés hídrico | Equipo GreenTech |
 | Web Application - Home           | SkyCrop App - Gestión de Parcelas a tu Alcance | Con SkyCrop administra tus terrenos, gestiona de forma colaborativa los equipos de tu cooperativa y supervisa el estado general de múltiples cultivos en un solo lugar.| gestión de parcelas, monitoreo agrícola online, cooperativas agrarias, software agrícola, administración de cultivos, AgTech | Equipo GreenTech |
 | Web Application - Historial y Mapas | SkyCrop - Mapas de Salud y Reportes Agrícolas| Visualiza mapas de salud del terreno, cruza datos visuales y compara diferentes ciclos agrícolas estacionales almacenados de forma segura en la nube.| mapas de salud agrícola, diagnóstico agronómico, historial de cultivos, detección de plagas, análisis de cultivos en la nube|Equipo GreenTech|
 | Página de reporte de parcela | Reporte de Salud: [[Nombre de la Parcela]] - [[Fecha]] - SkyCrop | Revisa el diagnóstico detallado de la parcela [[Nombre de la Parcela]]. Identifica tempranamente áreas con [[Tipo de Anomalía]] y optimiza el uso de recursos para evitar pérdidas. | reporte agrícola [[Nombre de la Parcela]], análisis NDVI [[Cultivo]], anomalías agrícolas, reporte agronómico, mapa visual de terreno|Equipo GreenTech|
+| Web Application - Login | Iniciar sesión - SkyCrop | Accede a tu cuenta de SkyCrop para gestionar tus parcelas, drones, diagnósticos y reportes agrícolas desde un solo lugar. | iniciar sesión SkyCrop, acceso plataforma agrícola, gestión de parcelas, monitoreo agrícola online | Equipo GreenTech |
+| Web Application - Register | Crear cuenta - SkyCrop | Regístrate en SkyCrop como agricultor o ingeniero agrónomo y comienza a monitorear tus cultivos con vuelos de drones, diagnósticos y mapas de salud. | registro SkyCrop, crear cuenta agrícola, software AgTech, monitoreo de cultivos, agricultura de precisión | Equipo GreenTech |
+| Web Application - Planes y Suscripciones | Planes y Suscripciones - SkyCrop | Compara los planes de suscripción de SkyCrop, elige el que se ajusta al tamaño de tus parcelas y de tu equipo de trabajo y paga de forma segura con PayPal. | planes SkyCrop, suscripción agrícola, precios software agrícola, pago con PayPal, monitoreo de parcelas | Equipo GreenTech |
 
 
 ### 4.2.4. Searching Systems. 
@@ -1701,7 +1722,7 @@ El sistema de navegación de SkyCrop está diseñado para guiar a los usuarios (
 - Puede navegar rápidamente a:
 
   - Conocer más sobre la tecnología AgTech y la compatibilidad con drones comerciales estándar.
-  - Explorar las opciones de suscripción (Básico, Profesional, Cooperativa).
+  - Explorar las opciones de suscripción (Básico, Profesional, Corporativo).
   - Registrarse como productor independiente o como entidad cooperativa.
 
 - Se invita a la acción con CTA (Call to Action) claros como:
@@ -3540,7 +3561,7 @@ En conclusión, las herramientas de GitHub facilitaron el monitoreo de las contr
 
 ### 5.2.3. Sprint 3 
 
-#### 5.2.3.1. Spring Planning 3. 
+#### 5.2.3.1. Sprint Planning 3. 
 
 El sprint 3 se enfocará en el desarrollo del backend de SkyCrop así como su integración al frontend.
 
@@ -3557,7 +3578,7 @@ El sprint 3 se enfocará en el desarrollo del backend de SkyCrop así como su in
 | **Sprint Goal & User Stories** | |
 | **Sprint 3 Goal** | **Nuestro enfoque está en** desarrollar e implementar la primera versión del backend de SkyCrop, permitiendo que la aplicación frontend pueda acceder a información de contextos como parcelas, drones o diagnosticos mediante una API RESTful. <br>**Creemos que esto entrega** una base solida para que los desarrolladores de la plataforma SkyCrop puedan crear y acceder a operaciones dentro del sistema y de la base de datos como la consulta o el registro de información. <br>**Esto será confirmado cuando** los desarrolladores creen endpoints que realicen operaciones dentro la plataforma mediante peticiones HTTP y la aplicación frontend pueda acceder a los endpoints implementados para mostrar la información necesaria. |
 | **Sprint 3 Velocity** | 24 |
-| **Sum of Story Points** | |
+| **Sum of Story Points** | 24 |
 
 #### 5.2.3.2. Aspect Leaders and Collaborators. 
 
@@ -3581,7 +3602,18 @@ Enlace al tablero en Trello del Sprint Backlog 3: [https://trello.com/b/VkrnAQuf
 <img src="resources/imgs/chapter_5/sprint-3-backlog-trello.png" alt="Sprint 3 Backlog - Trello" width="700">
 </div>
 
-A continuación se presenta la tabla del sprint backlog 3 con cada tarea relacionada a las technical stories.
+A continuación se presenta la tabla del sprint backlog 3 con cada tarea relacionada a las User Stories seleccionadas.
+
+El Sprint 3 seleccionó diez User Stories de los Bounded Contexts principales del backend. Las historias suman **24 Story Points**, igual que la velocidad del sprint, y la suma del esfuerzo estimado asciende a **71 horas-persona** (65 en tareas de historias y 6 en tareas generales).
+
+| Bounded Context | User Stories | Story Points |
+| :--- | :--- | :---: |
+| Reports | US-31 (3) | 3 |
+| Diagnoses | US-23 (3), US-25 (2) | 5 |
+| Plots | US-11 (2), US-12 (1) | 3 |
+| Crops | US-14 (2), US-15 (1) | 3 |
+| Drones | US-18 (5), US-20 (3), US-22 (2) | 10 |
+| **Total** | | **24** |
 
 <div align="center">
 <table border="1">
@@ -3606,7 +3638,180 @@ A continuación se presenta la tabla del sprint backlog 3 con cada tarea relacio
     <th>Status</th>
   </tr>
 
+  <tr>
+    <td rowspan="3">US-31</td>
+    <td rowspan="3">Creación de reporte según la estación</td>
+    <td>T3-01</td>
+    <td>Implementar servicios de comandos y consultas de reportes</td>
+    <td>Crear los servicios de comandos y consultas del Bounded Context <code>Reports</code> para generar y obtener reportes agrícolas.</td>
+    <td>6</td>
+    <td>Landa Sanchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
 
+  <tr>
+    <td>T3-02</td>
+    <td>Exponer el controlador REST y los mensajes i18n de reportes</td>
+    <td>Agregar <code>ReportsController</code> con sus recursos y los archivos de mensajes para internacionalización.</td>
+    <td>4</td>
+    <td>Landa Sanchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>T3-03</td>
+    <td>Consultar el historial de reportes y manejar excepciones</td>
+    <td>Implementar el endpoint de listado de reportes y completar el manejo de excepciones del servicio de comandos.</td>
+    <td>4</td>
+    <td>Landa Sanchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-23</td>
+    <td rowspan="2">Generación de diagnóstico</td>
+    <td>T3-04</td>
+    <td>Implementar el análisis simulado de imágenes</td>
+    <td>Desarrollar el motor simulado con validación de escenarios en el Bounded Context <code>Diagnoses</code>.</td>
+    <td>8</td>
+    <td>Pumahualcca Garcia, Diego Rodrigo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>T3-05</td>
+    <td>Configurar la persistencia de diagnósticos</td>
+    <td>Mapear entidades con Entity Framework Core para almacenar los diagnósticos en MySQL.</td>
+    <td>4</td>
+    <td>Pumahualcca Garcia, Diego Rodrigo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-25</td>
+    <td rowspan="1">Historial de diagnósticos</td>
+    <td>T3-06</td>
+    <td>Exponer los endpoints de generación y consulta de diagnósticos</td>
+    <td>Publicar los endpoints <code>POST</code> y <code>GET</code> de diagnósticos para ejecutar análisis y revisar el historial.</td>
+    <td>4</td>
+    <td>Landa Sanchez, Sunio Danilo</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-11</td>
+    <td rowspan="1">Registro de parcela</td>
+    <td>T3-07</td>
+    <td>Implementar el registro de parcelas y su evento de integración</td>
+    <td>Registrar parcelas en el contexto <code>Plots</code> y publicar el evento de integración de registro.</td>
+    <td>5</td>
+    <td>Cano Gomez, Yam Antony Gabriel</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-12</td>
+    <td rowspan="1">Consulta de estado de una parcela</td>
+    <td>T3-08</td>
+    <td>Exponer la consulta de parcelas y su fachada</td>
+    <td>Publicar <code>GET /plots</code> y <code>GET /plots/{id}</code> y la fachada de búsqueda de parcelas para otros contextos.</td>
+    <td>2</td>
+    <td>Cano Gomez, Yam Antony Gabriel</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-14</td>
+    <td rowspan="2">Registro de cultivos en una parcela</td>
+    <td>T3-09</td>
+    <td>Implementar el agregado Crop y su servicio de comandos</td>
+    <td>Crear el agregado <code>Crop</code> con su estado y evento de creación, y el servicio de comandos de cultivos.</td>
+    <td>6</td>
+    <td>Cano Gomez, Yam Antony Gabriel</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>T3-10</td>
+    <td>Registrar los servicios de cultivos en el arranque</td>
+    <td>Inyectar los servicios de <code>Crops</code> en la configuración inicial de la aplicación.</td>
+    <td>1</td>
+    <td>Cano Gomez, Yam Antony Gabriel</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-15</td>
+    <td rowspan="1">Consulta de información de los cultivos</td>
+    <td>T3-11</td>
+    <td>Exponer la consulta de cultivos</td>
+    <td>Publicar <code>GET /crops</code> y <code>GET /crops/{CropId}</code>.</td>
+    <td>2</td>
+    <td>Cano Gomez, Yam Antony Gabriel</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-18</td>
+    <td rowspan="2">Gestionar la rutina de vuelo</td>
+    <td>T3-12</td>
+    <td>Implementar rutas de vuelo y vuelos</td>
+    <td>Crear los recursos <code>/flightroutes</code> y <code>/flights</code> con consulta, programación y actualización parcial de estado.</td>
+    <td>8</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>T3-13</td>
+    <td>Implementar el registro y la consulta de drones</td>
+    <td>Crear el recurso <code>/drones</code> con <code>GET</code>, <code>POST</code> y <code>PATCH</code>.</td>
+    <td>6</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-20</td>
+    <td rowspan="1">Parametrización de vuelo del dron</td>
+    <td>T3-14</td>
+    <td>Configurar los parámetros técnicos de las rutas de vuelo</td>
+    <td>Incorporar altitud, velocidad y puntos de ruta en las rutas de vuelo.</td>
+    <td>3</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="1">US-22</td>
+    <td rowspan="1">Visualización de imágenes tomadas por el dron</td>
+    <td>T3-15</td>
+    <td>Exponer la consulta de imágenes aéreas</td>
+    <td>Publicar <code>GET /aerialimages</code> y <code>GET /aerialimages/{id}</code>.</td>
+    <td>2</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td colspan="2">Tarea general</td>
+    <td>T3-16</td>
+    <td>Documentar los endpoints con OpenAPI y Scalar</td>
+    <td>Habilitar la documentación interactiva de la API y registrar los endpoints del sprint en el informe.</td>
+    <td>3</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td colspan="2">Tarea general</td>
+    <td>T3-17</td>
+    <td>Preparar el release v1.0.0 y el CHANGELOG</td>
+    <td>Crear la rama <code>release/v1.0.0</code>, documentar el <code>CHANGELOG.md</code> e integrar a <code>main</code>.</td>
+    <td>3</td>
+    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Done</td>
+  </tr>
 
 </table>
 </div>
@@ -3639,6 +3844,19 @@ Como evidencia del trabajo realizado, se presentan los commits más representati
 
 #### 5.2.3.5. Execution Evidence for Sprint Review. 
 
+En el Sprint 3 se implementó el backend de SkyCrop y se integró con la aplicación web para que esta consulte y registre información de parcelas, cultivos, drones, diagnósticos y reportes mediante la API RESTful. Las capturas siguientes muestran la aplicación web consumiendo el backend; fueron tomadas con la versión integrada más reciente de la aplicación, que incluye la sesión autenticada incorporada en el Sprint 4. Los módulos mostrados corresponden a los Bounded Contexts implementados en este sprint.
+
+La pantalla principal presenta las tarjetas resumen de parcelas y los accesos directos a los módulos de gestión:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-01-home-autenticado.png" alt="Evidencia de ejecución Sprint 3 - Vista Home de skycrop-webapp con datos del backend" width="900">
+</div>
+
+El módulo *Mis parcelas* consulta los registros persistidos en el backend (`/api/v1/plots`) y presenta el buscador, el filtro por estado, el botón *Añadir parcela* y el listado:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-02-parcelas-crud.png" alt="Evidencia de ejecución Sprint 3 - Listado de parcelas obtenido del backend" width="900">
+</div>
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review. 
 
@@ -3665,8 +3883,15 @@ En el repositorio del backend, cada recurso corresponde a su respectivo Bounded 
 
 El motor de diagnósticos ejecuta un análisis simulado con validación de escenarios y control de acceso por parcela, mientras que la integración entre contextos se gestiona mediante fachadas (*Facades*) y eventos de dominio e integración. La evidencia de despliegue y disponibilidad del servicio en la nube se presenta en la sección correspondiente de infraestructura.
 
+La interfaz de Scalar permite probar de forma interactiva los recursos de los Bounded Contexts implementados. La captura siguiente corresponde a la documentación de la API (`GreenTech.SkyCrop.Platform | v1`), con los controladores expuestos:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-scalar-openapi.png" alt="Interacción con Scalar OpenAPI - Sprint 3" width="900">
+</div>
+
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review. 
 
+Durante el Sprint 3 se preparó el lanzamiento de la primera versión del backend. La rama `release/v1.0.0` incorporó el archivo `CHANGELOG.md` (`3dde811`, 15/11/2026) y se integró a `main` (`26ebcd9`, 15/11/2026), consolidando el código estable de la versión `v1.0.0`. El despliegue del backend en la nube se documenta en la sección 5.2.4.7.
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint.
 
@@ -3923,7 +4148,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td rowspan="2">Adquisición de suscripciones</td>
     <td>UT-16</td>
     <td>Implementar dominio, persistencia y endpoints de planes y suscripciones</td>
-    <td>Crear agregados <code>SubscriptionPlan</code> y <code>Subscription</code>, objetos de valor <code>SubscriptionStatus</code>, configuración EF Core y semilla USD (Starter, Pro, Enterprise), repositorios, servicios CQRS y controladores <code>SubscriptionPlansController</code> y <code>SubscriptionsController</code> (<code>GET /subscription-plans</code>, <code>GET /subscriptions</code>, <code>POST /subscriptions/{id}/cancel</code>).</td>
+    <td>Crear agregados <code>SubscriptionPlan</code> y <code>Subscription</code>, objetos de valor <code>SubscriptionStatus</code>, configuración EF Core y semilla USD (Básico, Profesional, Corporativo), repositorios, servicios CQRS y controladores <code>SubscriptionPlansController</code> y <code>SubscriptionsController</code> (<code>GET /subscription-plans</code>, <code>GET /subscriptions</code>, <code>POST /subscriptions/{id}/cancel</code>).</td>
     <td>4</td>
     <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
@@ -4002,7 +4227,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
 
 Durante el Sprint 4 (del **16 de noviembre al 1 de diciembre de 2026**), el equipo GreenTech consolidó los tres productos de software del ecosistema SkyCrop:
 
-- **Web Services (`skycrop-platform`):** se integraron **131 commits directos y 8 merges** posteriores al lanzamiento `v1.0.0` sobre `develop`, abarcando cinco bloques principales: (1) generación de diagnósticos simulados autónomos con migración EF Core (`feature/diagnoses-standalone`), (2) empaquetado Docker y preparación productiva en `Program.cs` (`feature/deployment`, `hotfix/azure`), (3) implementación completa del Bounded Context **IAM** con hashing BCrypt, emisión/validación de tokens JWT Bearer, `AuthenticationController`, `UsersController` protegido y seguridad Bearer en OpenAPI/Scalar, (4) expansión integral de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y validaciones de estado en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), y (5) implementación completa del Bounded Context **Subscriptions** con planes en USD (`Starter`, `Pro`, `Enterprise`), ciclo de vida de suscripciones, cliente **PayPal Sandbox REST API v2** (`PayPalGateway` + `PayPalTokenCache`) y controladores `SubscriptionPlansController`, `SubscriptionsController` y `PaymentsController`.
+- **Web Services (`skycrop-platform`):** se integraron **131 commits directos y 8 merges** posteriores al lanzamiento `v1.0.0` sobre `develop`, abarcando cinco bloques principales: (1) generación de diagnósticos simulados autónomos con migración EF Core (`feature/diagnoses-standalone`), (2) empaquetado Docker y preparación productiva en `Program.cs` (`feature/deployment`, `hotfix/azure`), (3) implementación completa del Bounded Context **IAM** con hashing BCrypt, emisión/validación de tokens JWT Bearer, `AuthenticationController`, `UsersController` protegido y seguridad Bearer en OpenAPI/Scalar, (4) expansión integral de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y validaciones de estado en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), y (5) implementación completa del Bounded Context **Subscriptions** con planes en USD (`Básico`, `Profesional`, `Corporativo`), ciclo de vida de suscripciones, cliente **PayPal Sandbox REST API v2** (`PayPalGateway` + `PayPalTokenCache`) y controladores `SubscriptionPlansController`, `SubscriptionsController` y `PaymentsController`.
 - **Web Application (`skycrop-webapp`):** se incorporaron **13 commits** posteriores al release `2.0.0` sobre `develop`: 8 commits para conectar el flujo de acceso de la aplicación Vue con el backend IAM (`IamApi`, `token-storage.js`, interceptor `Authorization: Bearer` en `BaseApi`, 2FA en `profiles-api.js`, i18n EN/ES y `.env.development`) y 5 commits para integrar la pasarela de pagos **PayPal Sandbox** (`@paypal/paypal-js`, `paypal-gateway.js`, actualización de `subscriptions-api.js` y `subscriptions.store.js`, renderizado de *PayPal Smart Payment Buttons* en `subscriptions.vue` y traducciones EN/ES).
 - **Landing Page (`skycrop-website`):** se integraron **4 commits** posteriores a `release/3.0.0` (PR #5 y PR #6) añadiendo íconos de redes sociales y actualizando los enlaces de videos demostrativos embebidos en `index.html`, publicados automáticamente en GitHub Pages.
 
@@ -4039,7 +4264,7 @@ Durante el Sprint 4 (del **16 de noviembre al 1 de diciembre de 2026**), el equi
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d52c7d1`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d52c7d16b690e200df39dc14443dc6138b89a701) | `fix(program): enable OpenAPI in production` | Habilita la generación de OpenAPI/Scalar y configuración Docker Compose (`b70d41d`, integrados vía PR #7 y PR #11) en entornos productivos. | `30/11/2026` |
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d25d063`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d25d0639fecd2e49d9fb97c95e21bb3f4b7b9d14) | `feat(subscriptions): add Subscription aggregate root` | Implementa los agregados raíz `SubscriptionPlan`, `Subscription` (`d25d063`) y `Payment` (`427b38c`) junto con sus objetos de valor y eventos de ciclo de vida. | `01/12/2026` |
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`40f8f62`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/40f8f62d108176c5649ecdb67f5778d3e832d755) | `feat(subscriptions): implement PayPalGateway REST API v2 client` | Implementa el cliente HTTP hacia PayPal Sandbox REST API v2 con caché singleton de tokens OAuth (`f2a4b71`) y servicios `SubscriptionCommandService` (`ef4f5e1`) y `PaymentCommandService` (`0cb6d49`). | `01/12/2026` |
-| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`ed2d630`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ed2d630a3393f141dda042fc52fae51ae6a05d8a) | `feat(subscriptions): add EF Core entity configuration and USD plan seed` | Configura las tablas `subscription_plans`, `subscriptions` y `payments` en MySQL con datos semilla USD (`Starter`, `Pro`, `Enterprise`) y su migración EF Core (`cbe3dbe`). | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`ed2d630`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ed2d630a3393f141dda042fc52fae51ae6a05d8a) | `feat(subscriptions): add EF Core entity configuration and USD plan seed` | Configura las tablas `subscription_plans`, `subscriptions` y `payments` en MySQL con datos semilla USD (`Básico`, `Profesional`, `Corporativo`) y su migración EF Core (`cbe3dbe`). | `01/12/2026` |
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`64a6c47`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/64a6c477ee2c7a1149c411651ec3115ddbe17327) | `feat(subscriptions): add PaymentsController` | Expone `SubscriptionPlansController` (`72a0e8b`), `SubscriptionsController` (`efa5bf7`) y `PaymentsController` (`64a6c47`) y registra el contexto en `Program.cs` (`62a0223`). | `01/12/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a68c8f9`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a68c8f9d6d4553d41c25612c98a0ed79ed859bca) | `feat(iam): add session token storage helpers` | Crea `token-storage.js` para leer, escribir y depurar de forma segura la sesión y el token JWT en el almacenamiento del navegador. | `27/11/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a4ea61c`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a4ea61c995561851125ca97754b0240bb77a3580) | `feat(iam): add IAM API client for authentication and users` | Implementa `IamApi` (`src/iam/infrastructure/iam-api.js`) consumiendo `/authentication/sign-up`, `/authentication/sign-in`, `/users/me` y `/users/{id}`. | `27/11/2026` |
@@ -4090,7 +4315,7 @@ Asimismo, al navegar hacia el módulo *Mis parcelas* (`/plots`), la aplicación 
 
 **Pasarela de pagos con PayPal Sandbox y gestión de suscripciones (`/subscriptions`)**
 
-Desde el módulo *Suscripciones* (`/subscriptions`), el usuario autenticado consulta los planes vigentes en dólares estadounidenses (`Starter`, `Pro`, `Enterprise`) provistos por `GET /api/v1/subscription-plans`, verifica su suscripción activa e historial de pagos y accede a la vista **Adquirir una suscripción**. Mediante `paypal-gateway.js` (`@paypal/paypal-js`) y `SubscriptionsApi`, la aplicación web renderiza los *PayPal Smart Payment Buttons* (*PayPal* y *Tarjeta de débito o crédito*) previa confirmación del plan e importe mensual; al aprobar la orden se invoca `POST /api/v1/payments/paypal/orders` y `POST /api/v1/payments/paypal/orders/{orderId}/capture`, mientras que si el usuario abandona la ventana de pago se ejecuta `POST /api/v1/payments/paypal/orders/{orderId}/cancel` mostrando el mensaje localizado de cancelación (*«El pago con PayPal fue cancelado antes de completarse»*), tal como se evidencia en la siguiente captura:
+Desde el módulo *Suscripciones* (`/subscriptions`), el usuario autenticado consulta los planes vigentes en dólares estadounidenses (`Básico`, `Profesional`, `Corporativo`) provistos por `GET /api/v1/subscription-plans`, verifica su suscripción activa e historial de pagos y accede a la vista **Adquirir una suscripción**. Mediante `paypal-gateway.js` (`@paypal/paypal-js`) y `SubscriptionsApi`, la aplicación web renderiza los *PayPal Smart Payment Buttons* (*PayPal* y *Tarjeta de débito o crédito*) previa confirmación del plan e importe mensual; al aprobar la orden se invoca `POST /api/v1/payments/paypal/orders` y `POST /api/v1/payments/paypal/orders/{orderId}/capture`, mientras que si el usuario abandona la ventana de pago se ejecuta `POST /api/v1/payments/paypal/orders/{orderId}/cancel` mostrando el mensaje localizado de cancelación (*«El pago con PayPal fue cancelado antes de completarse»*), tal como se evidencia en la siguiente captura:
 
 <div align="center">
   <img src="resources/imgs/chapter_5/sprint4-vista-03-pasarela-paypal.png" alt="Evidencia de ejecución Sprint 4 - Pasarela de pagos PayPal Sandbox en skycrop-webapp" width="900">
@@ -4102,14 +4327,14 @@ La Landing Page publicada en GitHub Pages incorpora los nuevos íconos de redes 
 
 <div align="center">
 <!-- Insertar captura de la Landing Page actualizada en GitHub Pages -->
-<!-- <img src="resources/imgs/chapter_5/sprint4-vista-03-landing-page.png" alt="Evidencia de ejecución - Landing Page actualizada en Sprint 4" width="900"> -->
+<img src="resources/imgs/chapter_5/sprint4-vista-03-landing-page.png" alt="Evidencia de ejecución - Landing Page actualizada en Sprint 4" width="900">
 </div>
 
 **Video de navegación del producto (Product Navigation - Sprint 4)**
 
 - **Nomenclatura esperada:** `upc-pre-202620-1asi0730-8093-greentech-productnavigation-sprint-4.mp4`
-- **Duración (timing):** *[Pendiente de registrar tras la grabación final en formato `hh:mm:ss`]*
-- **Enlace en Microsoft Stream:** *[Pendiente de insertar enlace privado de Microsoft Stream]*
+- **Duración (timing):** 00:00:36
+- **Enlace en Microsoft Stream:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQB0ukzymNPxTYyfJXaoqAB7AYzY1HfPFaAa0jA4AXVlORY?e=45WwtC](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQB0ukzymNPxTYyfJXaoqAB7AYzY1HfPFaAa0jA4AXVlORY?e=45WwtC)
 
 <div align="center">
 <!-- <img src="resources/imgs/chapter_5/sprint4-product-navigation-video.png" alt="Captura del video de navegación del producto - Sprint 4" width="700"> -->
@@ -4144,7 +4369,7 @@ El servicio backend **SkyCrop Platform** (`.NET 10`, ASP.NET Core Web API, Entit
 | `/api/v1/aerial-images` *(alias `/aerialImages`)* | `GET` | `GET /api/v1/aerial-images` <br> `GET /api/v1/aerial-images/{id}` | Path `id` ≥ 1 (para consulta individual). | `200 OK` (`AerialImageResource` o lista de imágenes asociadas a vuelos) / `404 Not Found`. | `{BASE_URL}/scalar#tag/aerialimages` |
 | `/api/v1/diagnoses` y `/{id}` / `/{id}/map` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET /api/v1/diagnoses?plotId={id}` <br> `GET /api/v1/diagnoses/{id}/map` <br> `POST` / `PUT` / `PATCH` / `DELETE` | `POST` (`GenerateDiagnosisResource`): `scenario` (`HEALTHY`, `WATER_STRESS`, `PEST`) y opcionalmente el trío `plotId`, `flightId`, `imageIds`. `PUT`/`PATCH` (`UpdateDiagnosisResource`): `observations`. | `201 Created` (`DiagnosisResource` con `status`, `averageNdvi`, `anomalies`); `GET /{id}/map` devuelve `DiagnosisMapResource` (`AVAILABLE`, `PARTIAL` o `UNAVAILABLE`); `204 No Content` en `DELETE` (`409` si está en proceso). | `{BASE_URL}/scalar#tag/diagnoses` |
 | `/api/v1/reports` y `/{reportId}` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET` / `POST /api/v1/reports` <br> `GET` / `PUT` / `PATCH` / `DELETE /api/v1/reports/{reportId}` | Header opcional `Accept-Language`. `POST` (`CreateReportResource`): metadatos, métricas, `ndviEvolution`, `performance`; `PUT`/`PATCH` (`UpdateReportResource`): `title`, `owner`. | `200 OK` / `201 Created` (`ReportResource` con `metrics`, `ndviEvolution` y `performance`) / `204 No Content` en `DELETE`. | `{BASE_URL}/scalar#tag/reports` |
-| `/api/v1/subscription-plans` | `GET` | `GET /api/v1/subscription-plans` | Público (`AllowAnonymous`). Sin parámetros obligatorios. | `200 OK`: arreglo de `SubscriptionPlanResource` (`id`, `name`, `price`, `currency: "USD"`, `features`) para `Starter` ($19.00), `Pro` ($49.00) y `Enterprise` ($99.00). | `{BASE_URL}/scalar#tag/subscription-plans` |
+| `/api/v1/subscription-plans` | `GET` | `GET /api/v1/subscription-plans` | Público (`AllowAnonymous`). Sin parámetros obligatorios. | `200 OK`: arreglo de `SubscriptionPlanResource` (`id`, `name`, `price`, `currency: "USD"`, `features`) para `Básico` ($19.00), `Profesional` ($49.00) y `Corporativo` ($99.00). | `{BASE_URL}/scalar#tag/subscription-plans` |
 | `/api/v1/subscriptions` y `/{id}/cancel` | `GET`, `POST` | `GET /api/v1/subscriptions` <br> `POST /api/v1/subscriptions/{id}/cancel` | Header `Authorization: Bearer <token>`. Path `id` ≥ 1 en `/cancel`. | `200 OK`: lista de `SubscriptionResource` del usuario autenticado o la suscripción cancelada (`404` no encontrada, `409` si no está activa). | `{BASE_URL}/scalar#tag/subscriptions` |
 | `/api/v1/payments` y `/paypal/orders/*` | `GET`, `POST` | `GET /api/v1/payments` <br> `POST /api/v1/payments/paypal/orders` <br> `POST /api/v1/payments/paypal/orders/{orderId}/capture` <br> `POST /api/v1/payments/paypal/orders/{orderId}/cancel` | Header `Authorization: Bearer <token>`. Body `POST /orders` (`CreatePayPalOrderResource`): `planId`. Path `orderId` (PayPal Order ID) en `/capture` y `/cancel`. | `200 OK`: `PaymentResource[]` en `GET`; `PayPalOrderCreatedResource` (`orderId`, `subscriptionId`, `paymentId`, `amount`, `currency`, `status`) en creación; `PayPalOrderOutcomeResource` (`payment`, `subscription` activa por 1 mes o cancelada) en `/capture` y `/cancel` (`400`/`404`/`409`/`422`/`502`). | `{BASE_URL}/scalar#tag/payments` |
 
@@ -4168,7 +4393,7 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
 | :--- | :--- | :--- | :--- |
 | Landing Page (`skycrop-website`) | GitHub Pages | [https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/](https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/) | **HTTP 200** — Verificado el `30/11/2026` tras publicar PR #6 (`c0b96dd`). |
 | Web Application (`skycrop-webapp`) | Vercel | [https://skycrop-website.vercel.app/home](https://skycrop-website.vercel.app/home) (y `/login`) | **HTTP 200** — Verificado el `30/11/2026` para las rutas `/home` y `/login` con reescritura SPA (`vercel.json`). |
-| Web Services (`skycrop-platform`) | Docker (`.NET 10`) + MySQL *(listo para despliegue en nube)* | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: *[Colocar URL pública definitiva al aprovisionar instancia remota]* | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`, `b70d41d`); migraciones EF Core automáticas al iniciar (incluyendo `users`, `crops.plot_id`, `subscription_plans`, `subscriptions` y `payments`). |
+| Web Services (`skycrop-platform`) | Azure App Service (`.NET 10`, contenedor Docker) + MySQL | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: [https://skycrop-wa-hvawdudufzggd0d5.westus3-01.azurewebsites.net/scalar/](https://skycrop-wa-hvawdudufzggd0d5.westus3-01.azurewebsites.net/scalar/) | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`, `b70d41d`); migraciones EF Core automáticas al iniciar (incluyendo `users`, `crops.plot_id`, `subscription_plans`, `subscriptions` y `payments`). |
 
 **Pasos y configuración del despliegue en Sprint 4**
 
@@ -4184,7 +4409,7 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
 
 <div align="center">
 <!-- Insertar capturas del despliegue en nube / ejecución del contenedor Docker y panel de Vercel -->
-<!-- <img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900"> -->
+<img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900">
 </div>
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
@@ -4201,9 +4426,10 @@ La siguiente tabla resume las contribuciones de los integrantes que participaron
 | Castillo Guevara, Mathias Alejandro | `mathias9939` | 64 | 13 | 0 | Implementación completa del Bounded Context `IAM` (BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF), migración `crop.plot_id` (`315d2e2`) e implementación íntegra del Bounded Context `Subscriptions` con pasarela **PayPal Sandbox REST API v2**, semilla USD y controladores REST en `skycrop-platform` (`+6 007 / -2` líneas); integración JWT (`IamApi`, `token-storage.js`, interceptor `BaseApi`, `session.store.js`, 2FA) e integración completa de **PayPal Sandbox SDK** (`@paypal/paypal-js`, `paypal-gateway.js`, `subscriptions-api.js`, `subscriptions.store.js`, `subscriptions.vue` e i18n EN/ES) en `skycrop-webapp` (`+672 / -223` líneas). |
 
 <div align="center">
-<!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
-<!-- <img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors - Sprint 4" width="900"> -->
+<img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors del repositorio skycrop-platform - Sprint 4" width="900">
 </div>
+
+La captura corresponde al repositorio `skycrop-platform`, donde se concentra la mayor parte del trabajo del sprint. Los aportes en `skycrop-webapp` y `skycrop-website` se indican en la tabla anterior.
 
 **Insights / Pulse**
 
@@ -4213,16 +4439,17 @@ El análisis del historial de ramas y pull requests durante el Sprint 4 refleja 
 - **`skycrop-website` (`release/3.0.0..main`):** **2 pull requests integrados** (**PR #5** `hotfix` → `develop` y **PR #6** `develop` → `main`) publicando los ajustes finales en GitHub Pages.
 
 <div align="center">
-<!-- Insertar captura de GitHub Pulse / Insights de skycrop-platform / skycrop-webapp para el Sprint 4 -->
-<!-- <img src="resources/imgs/chapter_5/Sprint4-insights.png" alt="GitHub Insights - Sprint 4" width="900"> -->
+<img src="resources/imgs/Sprint4-insights.png" alt="GitHub Insights del repositorio skycrop-platform - Sprint 4" width="900">
 </div>
+
+La captura corresponde al repositorio `skycrop-platform`; la actividad de `skycrop-webapp` y `skycrop-website` se resume en los puntos anteriores.
 
 <div style="page-break-after: always;"></div>
 
 
 ## 5.3. Validation Interviews. 
 
-## 5.3.1. Diseño de Entrevistas. 
+### 5.3.1. Diseño de Entrevistas. 
 
 Para llevar a cabo las entrevistas de validación, se mostrarán los artefactos desarrollados durante nuestro proyecto a personas pertenecientes a los segmentos objetivos definidos previamente. Durante la entrevista se mostrará la Landing Page y la Aplicación Web Frontend de SkyCrop, siguiendo varios flujos comunes distintos por segmento y realizando preguntas luego de la demostración:
 
@@ -4274,7 +4501,9 @@ Para llevar a cabo las entrevistas de validación, se mostrarán los artefactos 
 - ¿Qué consideras que se podría mejorar en la aplicación?
 - ¿Comprarías una subscripción para el uso de nuestra aplicación como apoyo en el asesoramiento de parcelas y cultivos? ¿Por qué?
 
-## 5.3.2. Registro de Entrevistas. 
+### 5.3.2. Registro de Entrevistas. 
+
+Los timings indican el minuto de inicio y de fin de cada entrevista dentro del video de su segmento.
 
 *Registro de entrevistas — Segmento 1: Agricultores*
 
@@ -4286,7 +4515,7 @@ Para llevar a cabo las entrevistas de validación, se mostrarán los artefactos 
 | **Edad** | 26 años |
 | **Distrito** | Huancayo |
 | **Duración** | 12:35 min |
-| **Timing** | Pendiente |
+| **Timing** | 00:00 - 12:35 |
 | **Enlace** | [Entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423775_upc_edu_pe/IQAv6ekgiIqjSLblth-icr1aAS6y-3jaw_dPwZHmMoQwaCg?e=Vo7WUJ) |
 
 <div align="center">
@@ -4308,7 +4537,7 @@ Drago, un agricultor de 26 años de Huancayo, evalúa la página principal y la 
 | **Edad** | 25 años |
 | **Departamento** | Apurímac |
 | **Duración** | 11:54 min |
-| **Timing** | Pendiente |
+| **Timing** | 00:00 - 11:54 |
 | **Enlace** | [Entrevista](https://upcedupe-my.sharepoint.com/personal/u202423775_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202423775%5Fupc%5Fedu%5Fpe%2FDocuments%2FEntrevistas%20Aplicaciones%20Web%2FEntrevista%5FSegmento%20Ingeniero%20Agronomo%20%28Yamil%29%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E6cf0c2b2%2Da0bc%2D45de%2Dbb46%2D3041419b99a9&isDarkMode=false) |
 
 <div align="center">
@@ -4326,7 +4555,7 @@ Yamil, un ingeniero agrónomo de 25 años que vive en Apurímac, evalúa la prop
 | **Edad** | 25 años |
 | **Departamento** | Cusco |
 | **Duración** | 8:49 min |
-| **Timing** | [Colocar hora de inicio y fin] |
+| **Timing** | 11:55 - 20:04 |
 | **Enlace** | [Entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423775_upc_edu_pe/IQAILL2qLG0QR7A5mCgDwqmrAfhHBrKPh_odZtmZqfrLpio?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=TalhMa) |
 
 <div align="center">
@@ -4337,27 +4566,237 @@ Yamil, un ingeniero agrónomo de 25 años que vive en Apurímac, evalúa la prop
 Ana Camila Patricio, una ingeniera agrónoma de 25 años que reside en Cusco, evalúa la página principal y la aplicación web de SkyCrop tras una demostración de sus funciones. Destaca que es fácil ubicar los diagnósticos y reportes en el menú, y señala que la sección para agrónomos le ayuda a entender el enfoque de la plataforma, diferenciando bien entre revisar un caso puntual y consultar un informe de periodo. Comenta que poder buscar diagnósticos por parcela, ver su fecha y abrir el detalle con la severidad y ubicación resulta muy útil para decidir qué terreno priorizar cuando tiene varias visitas pendientes. Respecto a los reportes, valora las alertas y el gráfico de NDVI para explicar los resultados, aunque sugiere resumir los cambios importantes en una frase y agregar una vista general que reúna el último diagnóstico de cada parcela para comparar terrenos desde una misma pantalla. Como punto confuso, menciona que al generar un reporte se pide un mínimo de cinco registros de monitoreo pero no se muestra cuántos hay disponibles en el rango elegido, por lo que recomienda mostrar ese conteo antes de generar el informe. Finalmente, indica que consideraría el plan Corporativo para trabajar con una cooperativa por los roles y permisos ofrecidos, revisando previamente que los accesos se ajusten tanto a los agrónomos como a quienes solo consultan información.
 
 
-## 5.3.3. Evaluaciones según heurísticas. 
+### 5.3.3. Evaluaciones según heurísticas. 
+
+**UX Heuristics & Principles Evaluation — Usability · Inclusive Design · Information Architecture**
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Carrera** | Ingeniería de Software |
+| **Curso** | Aplicaciones Web |
+| **Sección** | 8093 |
+| **Profesores** | Todos |
+| **Auditor** | Equipo GreenTech |
+| **Cliente(s)** | Drago Duarte (agricultor), Yamil Tejada y Ana Camila Patricio (ingenieros agrónomos) |
+
+**Sitio o aplicación evaluada:** SkyCrop (Landing Page y Web Application).
+
+**Tareas evaluadas**
+
+El alcance de esta evaluación incluye la revisión de las siguientes tareas, que corresponden a los flujos de las sesiones de validación descritas en 5.3.1:
+
+1. Lectura de la Landing Page y comprensión de la propuesta de solución.
+2. Ingreso a la Web Application desde la Landing Page.
+3. Registro de una parcela agrícola y consulta de sus detalles.
+4. Registro de cultivos y miembros de una parcela.
+5. Registro y consulta de los detalles de los drones.
+6. Configuración de rutas de vuelo y planificación de un vuelo.
+7. Consulta de los diagnósticos de los cultivos.
+8. Consulta de los reportes estacionales.
+9. Consulta de los planes de suscripción.
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Pago de una suscripción mediante PayPal Sandbox.
+2. Invitación de colaboradores y gestión de roles y permisos de una cooperativa.
+3. Conexión con drones físicos.
+
+**Escala de severidad**
+
+| Nivel | Descripción |
+| :---: | :--- |
+| 1 | Problema superficial: puede ser superado fácilmente por el usuario u ocurre con muy poca frecuencia. No necesita corregirse salvo que exista disponibilidad de tiempo. |
+| 2 | Problema menor: ocurre con algo más de frecuencia o es un poco más difícil de superar. Se le asigna una prioridad baja para el siguiente release. |
+| 3 | Problema mayor: ocurre con frecuencia o los usuarios no pueden resolverlo. Es importante corregirlo y se le asigna una prioridad alta. |
+| 4 | Problema muy grave: impide continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
+
+**Tabla resumen**
+
+| # | Problema | Severidad | Heurística o principio violado |
+| :---: | :--- | :---: | :--- |
+| 1 | El gráfico de NDVI del reporte no explica cómo interpretar los valores para el terreno del usuario. | 3 | Inclusive Design: Prioritize content |
+| 2 | Los botones de guardar ruta y planificar vuelo no explican su efecto y no se muestra qué parcela y qué dron quedan asociados antes de confirmar. | 3 | Usability: Visibilidad del estado del sistema |
+| 3 | Al generar un reporte se exige un mínimo de cinco registros de monitoreo, pero no se muestra cuántos hay disponibles en el rango elegido. | 3 | Usability: Visibilidad del estado del sistema |
+| 4 | El diagnóstico muestra la anomalía y su severidad, pero no indica qué acción tomar sobre el cultivo. | 2 | Information Architecture: Is it useful? |
+| 5 | No hay un acceso directo al último diagnóstico desde la ficha de la parcela ni una vista que reúna el último diagnóstico de cada parcela. | 2 | Information Architecture: Is it findable? |
+| 6 | El reporte no indica si faltaron mediciones en algunas fechas. | 2 | Information Architecture: Is it credible? |
+| 7 | La planificación de vuelo no muestra una estimación de duración para compararla con la autonomía del dron. | 2 | Usability: Prevención de errores |
+
+**Descripción de problemas**
+
+**PROBLEMA #1: El gráfico de NDVI no explica cómo interpretar los valores**
+
+- **Severidad:** 3
+- **Heurística violada:** Inclusive Design — Prioritize content
+- **Problema:** El reporte presenta gráficos con las siglas NDVI, pero no explica qué significan los cambios de valores para el terreno del usuario. Un agricultor sin formación técnica puede ver el gráfico sin poder usarlo para decidir. Fue señalado por Drago Duarte (segmento de agricultores).
+- **Recomendación:** Agregar una frase corta debajo del gráfico que oriente cómo interpretar los números y una descripción breve del término NDVI.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-1.png" alt="Evidencia del problema #1 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #2: Los botones de guardar ruta y planificar vuelo no explican su efecto**
+
+- **Severidad:** 3
+- **Heurística violada:** Usability — Visibilidad del estado del sistema
+- **Problema:** Al configurar una ruta de vuelo, los botones de guardar ruta y planificar vuelo generaron dudas al inicio y no se muestra de forma clara qué parcela y qué dron quedan asociados antes de confirmar. Fue señalado por Yamil Tejada (segmento de ingenieros agrónomos).
+- **Recomendación:** Colocar una explicación breve junto a cada botón y mostrar un resumen de la parcela y del dron seleccionados antes de confirmar la acción.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-2.png" alt="Evidencia del problema #2 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #3: No se muestra la cantidad de registros de monitoreo disponibles al generar un reporte**
+
+- **Severidad:** 3
+- **Heurística violada:** Usability — Visibilidad del estado del sistema
+- **Problema:** La generación de un reporte pide un mínimo de cinco registros de monitoreo, pero el usuario no sabe cuántos existen en el rango de fechas elegido, por lo que no puede anticipar si la acción será aceptada. Fue señalado por Ana Camila Patricio (segmento de ingenieros agrónomos).
+- **Recomendación:** Mostrar el conteo de registros disponibles antes de generar el reporte y deshabilitar la acción con un mensaje explicativo cuando no se alcance el mínimo.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-3.png" alt="Evidencia del problema #3 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #4: El diagnóstico no indica qué acción tomar**
+
+- **Severidad:** 2
+- **Heurística violada:** Information Architecture — Is it useful?
+- **Problema:** El diagnóstico permite ubicar la anomalía y su severidad, pero no orienta qué hacer con el cultivo. Fue señalado por Drago Duarte.
+- **Recomendación:** Añadir una indicación breve de acción recomendada en el detalle del diagnóstico.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-4.png" alt="Evidencia del problema #4 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #5: No existe un acceso directo al último diagnóstico de cada parcela**
+
+- **Severidad:** 2
+- **Heurística violada:** Information Architecture — Is it findable?
+- **Problema:** Para consultar el último diagnóstico, el usuario debe ir al módulo de diagnósticos y buscar por parcela. Drago Duarte sugirió un acceso directo desde la ficha de cada parcela y Ana Camila Patricio una vista general que reúna el último diagnóstico de cada parcela para comparar terrenos desde una misma pantalla.
+- **Recomendación:** Incorporar en la ficha de la parcela un enlace al último diagnóstico y una vista consolidada con el último diagnóstico por parcela.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-5.png" alt="Evidencia del problema #5 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #6: El reporte no indica las fechas sin mediciones**
+
+- **Severidad:** 2
+- **Heurística violada:** Information Architecture — Is it credible?
+- **Problema:** La evolución del NDVI no señala si faltaron mediciones en algunas fechas, lo que puede llevar a interpretar una tendencia sin conocer los vacíos de información. Fue señalado por Yamil Tejada.
+- **Recomendación:** Marcar visualmente en el gráfico las fechas sin mediciones.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-6.png" alt="Evidencia del problema #6 de la evaluación heurística" width="800">
+</div>
+
+**PROBLEMA #7: La planificación de vuelo no muestra una estimación de duración**
+
+- **Severidad:** 2
+- **Heurística violada:** Usability — Prevención de errores
+- **Problema:** El usuario no dispone de una estimación previa de la duración del vuelo para compararla con la autonomía del dron antes de planificarlo. Fue señalado por Yamil Tejada.
+- **Recomendación:** Calcular y mostrar la duración estimada a partir de la ruta, la altitud y la velocidad, y advertir cuando supere la autonomía del dron.
+
+<div align="center">
+  <img src="resources/imgs/heuristica-problema-7.png" alt="Evidencia del problema #7 de la evaluación heurística" width="800">
+</div>
+
+**Aspectos valorados por los participantes**
+
+Los tres participantes valoraron la claridad de la Landing Page y del menú de la aplicación, que separa parcelas, drones, diagnósticos y reportes. Drago Duarte consideró sencillo el registro de parcelas en el mapa y el ingreso de datos de siembra. Yamil Tejada y Ana Camila Patricio indicaron que los diagnósticos y los reportes coinciden con la información que esperan consultar al analizar un campo. Estos aspectos se conservan para el siguiente release.
 
 
 ## 5.4. Video About-the-Product. 
+
+El Video About-the-Product tiene orientación promocional. Está dirigido a los visitantes de la Landing Page que desean conocer el modelo de negocio y las características de SkyCrop, y a los usuarios de la aplicación web que realizan tareas de monitoreo de parcelas. Resume la propuesta de valor de la plataforma, las funcionalidades principales (parcelas, cultivos, drones, rutas de vuelo, diagnósticos y reportes), los planes de suscripción y escenas de interacción con la aplicación. Incluye opiniones de usuarios de los segmentos objetivo que participaron en las entrevistas de validación, y su tono es consistente con el definido en las Style Guidelines. La versión publicada en YouTube se incrusta en la Landing Page.
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Nomenclatura** | `upc-pre-202620-1asi0730-8093-greentech-about-the-product-sprint-4` |
+| **Duración (timing)** | 02:17 |
+| **Enlace en Microsoft Stream** | [Video About-the-Product (Microsoft Stream)](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQA42Sh6G4fVTLn0Q786ZWoLAXXak1ByT0zSuimjQX6axHs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=l1B09z) |
+| **Enlace en YouTube (incrustado en la Landing Page)** | [https://www.youtube.com/watch?v=Ze-9J5-Buvo](https://www.youtube.com/watch?v=Ze-9J5-Buvo) |
+
+<div align="center">
+  <img src="resources/imgs/about-the-product-video.png" alt="Captura del Video About-the-Product de SkyCrop" width="700">
+</div>
+
+**Testimonios de usuarios de los segmentos objetivo**
+
+| Segmento | Participante | Testimonio incluido en el video | Timing |
+| :--- | :--- | :--- | :---: |
+| Agricultores | Drago Duarte | «Registrar mis parcelas en el mapa y ver los datos de siembra es muy sencillo. Con los diagnósticos puedo ubicar rápido las anomalías como el estrés hídrico y saber exactamente por dónde empezar a revisar en el campo.» | 01:40 |
+| Ingenieros agrónomos | Yamil Tejada | «La plataforma separa muy bien las parcelas, drones, diagnósticos y reportes. Me permite revisar la ficha del terreno, definir rutas con varios puntos y consultar resultados por parcela para orientar mis asesorías.» | 01:40 |
+| Ingenieros agrónomos | Ana Camila Patricio | «Poder filtrar diagnósticos por parcela y abrir el detalle con la severidad y ubicación me ayuda mucho a priorizar qué terreno visitar cuando tengo varias parcelas pendientes.» | 01:40 |
+
+<div align="center">
+  <img src="resources/imgs/about-the-product-testimonios.png" alt="Testimonios de usuarios en el Video About-the-Product" width="700">
+</div>
+
 
 
 <div style="page-break-after: always;"></div>
 
 # Conclusiones 
 
-Las entrevistas identificaron dificultades relacionadas con el tiempo y esfuerzo necesarios para supervisar parcelas y obtener información del estado de los cultivos. Los registros aportaron sustento a necesidades de planificación de vuelos, visualización mediante mapas, seguimiento histórico y colaboración, así como operación ante conectividad limitada, con distinto respaldo entre participantes. Estos hallazgos permiten relacionar los problemas y supuestos iniciales con las historias de usuario de SkyCrop, sin generalizar los resultados a toda la población agrícola ni considerar validadas las funcionalidades propuestas.
+## Conclusiones y recomendaciones
 
-El refinamiento del dominio distingue Diagnoses Generation y Report Management como contextos core; Agricultural Plot Management, Drone Management, Subscriptions and Payment Management y Profiles and Preferences Management como soporte; y Notification Service e IAM como genéricos. Esta separación distribuye las responsabilidades del modelo de dominio. Los diagramas de clases distinguen raíces de agregado, entidades internas y referencias externas por identificador. Los objetos de valor representan nombres, teléfonos, direcciones, fechas, correos, superficies, ubicaciones y datos meteorológicos. El patrón Money vincula cada importe con su moneda y SubscriptionPeriod delimita la vigencia de una suscripción.
+### Conclusiones
 
-La landing documentada presenta la propuesta de SkyCrop, sus funcionalidades, beneficios y planes con precios ilustrativos. Las evidencias del sprint muestran un avance en la comunicación del producto mediante una página con soporte de idiomas y diseño adaptable. Este avance corresponde a la presentación pública de la solución. La actualización publicada para TB1 incorpora controles de acceso a la aplicación web de Vercel, con trazabilidad al commit c5e9a53 y a su integración en main.
+**Problem Statement.** El problema planteado fue el esfuerzo y el tiempo que demanda el monitoreo manual de parcelas para productores e ingenieros agrónomos. Las entrevistas de investigación y de validación sustentan que este monitoreo se realiza mediante recorridos presenciales y que los participantes valoran consultar parcelas, diagnósticos y reportes desde una sola aplicación. SkyCrop aborda el problema con una plataforma por suscripción que centraliza parcelas, cultivos, drones, rutas de vuelo, diagnósticos y reportes. El criterio de éxito del Problem Statement (conversión del 25 % y uso recurrente) corresponde a un plazo de seis meses posterior a la entrega y no se midió; por ello no se afirma que se haya cumplido.
 
-Durante el Sprint 2 se desarrolló la primera versión de la aplicación web con Vue y Vite y se configuró su publicación en Vercel. Los módulos consumen recursos de la mock API de Azure mediante variables de entorno. Las evidencias de ejecución presentan los listados de parcelas, drones y diagnósticos, el estado vacío del historial de reportes, los formularios de registro de parcelas y drones, los paneles de generación de diagnósticos y reportes y las vistas de detalle de parcela, dron y diagnóstico. La consulta HTTP de las rutas publicadas complementa las capturas con una comprobación de disponibilidad del documento de entrada de la aplicación.
+**Assumptions.** Los supuestos de usuario se contrastaron parcialmente. Los agricultores entrevistados supervisan sus parcelas mediante recorridos presenciales y los ingenieros agrónomos necesitan atender varias parcelas, en coincidencia con los User Assumptions. Los supuestos de negocio (disposición a pagar, escalabilidad con drones comerciales y retención) no pueden confirmarse con tres sesiones de validación. En las sesiones, los tres participantes manifestaron una intención de compra o consideración de un plan de suscripción: Drago Duarte compraría el plan básico como prueba, Yamil Tejada el plan profesional y Ana Camila Patricio consideraría el plan corporativo. Estas manifestaciones son intenciones declaradas y no equivalen a conversiones.
 
-El alcance implementado utiliza registros de una mock API y diagnósticos simulados. El estado de un dron y el registro de un vuelo representan información de la aplicación y no acreditan una conexión física con equipos agrícolas. Estas condiciones delimitan los resultados del sprint y permiten distinguir la implementación de las vistas de la validación operativa y agronómica de SkyCrop.
+**Hypothesis Statements.**
 
-Las hipótesis de conversión a suscripciones, uso recurrente y retención deberán contrastarse mediante un producto funcional y pruebas con usuarios. También será necesario verificar la integración con los drones seleccionados y evaluar la calidad de los diagnósticos. Los resultados de estas validaciones orientarán los ajustes del producto y las prioridades del roadmap, antes de atribuir mejoras de productividad o resultados agronómicos.
+| Hipótesis | Funcionalidad | Resultado en el producto | Evidencia de validación | Estado |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | Planificación automatizada de rutas de vuelo | La aplicación permite crear rutas con puntos de ruta, altitud y velocidad, y planificar vuelos con transiciones de estado en `skycrop-platform`. | Yamil Tejada indicó que le ayuda a planificar recorridos y señaló dudas con los botones de guardar ruta y planificar vuelo (problema #2). | Respaldada parcialmente; la conversión del 25 % no se midió. |
+| 2 | Generación de mapas visuales del terreno | El diagnóstico incluye un mapa georreferenciado de anomalías (`GET /api/v1/diagnoses/{id}/map`). | Drago Duarte indicó que el diagnóstico le permite ubicar la anomalía y su severidad. | Respaldada parcialmente; el uso mensual del 60 % no se midió. |
+| 3 | Análisis avanzado de imágenes | Los diagnósticos se generan mediante escenarios simulados (`HEALTHY`, `WATER_STRESS`, `PEST`); no se procesan imágenes reales. | Los participantes evaluaron la presentación del diagnóstico, no la precisión del análisis. | No contrastada; requiere procesamiento de imágenes reales. |
+| 4 | Historial de cultivos y reportes | Los reportes presentan métricas, evolución del NDVI y desempeño por parcela. | Yamil Tejada y Ana Camila Patricio indicaron que los reportes coinciden con lo que esperan ver; ambos sugirieron mejoras (problemas #1, #3 y #6). | Respaldada parcialmente; la retención del 70 % no se midió. |
+| 5 | Gestión multiparcela y multiusuario | La aplicación incluye gestión de múltiples parcelas y vistas de colaboradores. | Ana Camila Patricio consideraría el plan corporativo por los roles y permisos ofrecidos. | Respaldo limitado a una entrevista. |
+
+**Producto.** El producto final integra la Landing Page (`skycrop-website`), la aplicación web Vue (`skycrop-webapp`) y el servicio RESTful `.NET 10` (`skycrop-platform`), organizado en los Bounded Contexts `IAM`, `Plots`, `Crops`, `Drones`, `Diagnoses`, `Reports` y `Subscriptions`. Incorpora autenticación con JWT Bearer, operaciones CRUD completas, internacionalización en inglés y español, documentación con OpenAPI y Scalar, y la pasarela de pagos PayPal Sandbox como servicio externo de terceros.
+
+**Proceso.** El equipo aplicó GitFlow, Conventional Commits y Semantic Versioning, organizó el trabajo en cuatro sprints y documentó la colaboración mediante los insights de GitHub y la matriz de liderazgo y colaboración de cada sprint.
+
+**Alcance y límites.** Los diagnósticos son simulados, los pagos operan en PayPal Sandbox y el estado de un dron representa información de la aplicación, no una conexión con equipos físicos. La validación comprendió tres entrevistas (una de agricultores y dos de ingenieros agrónomos); sus resultados no se generalizan a toda la población agrícola ni acreditan mejoras de productividad.
+
+### Recomendaciones y roadmap
+
+1. **Corregir los problemas de usabilidad detectados** en 5.3.3, comenzando por los de severidad 3: explicación del NDVI, resumen previo a confirmar rutas y vuelos, y conteo de registros disponibles para generar reportes.
+2. **Procesar imágenes reales** para sustituir los diagnósticos simulados y evaluar la precisión de las anomalías detectadas con ingenieros agrónomos.
+3. **Integrar drones comerciales** para obtener imágenes y ejecutar los vuelos planificados, y validar la autonomía y las rutas en campo.
+4. **Pasar los pagos a producción** con PayPal en modo live, confirmación de pagos y gestión del ciclo de vida de las suscripciones.
+5. **Desplegar el servicio RESTful y la base de datos en un proveedor de nube** con monitoreo y respaldos.
+6. **Ampliar la validación** con más entrevistas por segmento, incluidos agricultores de otras regiones y cooperativas, y medir las métricas de conversión, uso mensual y retención planteadas en las hipótesis.
+7. **Atender la operación con conectividad limitada**, mencionada en las entrevistas de investigación, y completar las notificaciones y la gestión de perfiles previstas en el Product Backlog.
+
+## Video About-the-Team
+
+El Video About-the-Team resume el proceso de trabajo del equipo GreenTech durante el ciclo de vida del proyecto: la investigación con usuarios, el diseño, la implementación de la Landing Page, la aplicación web y el servicio RESTful, y el despliegue. Incluye escenas de sesiones de trabajo del equipo con narración en voz en off, una retrospectiva del grupo y el testimonio ante cámara de cada integrante sobre las actividades realizadas, el logro del outcome y las competencias desarrolladas.
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Nomenclatura** | `upc-pre-202620-1asi0730-8093-greentech-about-the-team-sprint-4` |
+| **Duración total** | 03:37 |
+| **Enlace en Microsoft Stream** | [Video About-the-Team (Microsoft Stream)](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQCsgeO8TIMjSoK9oShsPX7iAZDGv_aWtWmIVgXRuN9n5ck?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=PIQQSe) |
+| **Enlace en YouTube (incrustado en la Landing Page)** | [https://www.youtube.com/watch?v=oVww3F1rIII](https://www.youtube.com/watch?v=oVww3F1rIII) |
+
+<div align="center">
+  <img src="resources/imgs/about-the-team-video.jpeg" alt="Captura del Video About-the-Team de SkyCrop" width="700">
+</div>
+
+**Pauta de secuencias**
+
+| Sección | Timing (hh:mm:ss) |
+| :--- | :---: |
+| Presentación del equipo | 00:00:00 - 00:00:14 |
+| Proceso de trabajo (voz en off y escenas de sesiones de trabajo) | 00:00:14 - 00:00:55 |
+| Testimonio de cada integrante | 00:00:55 - 00:02:36 |
+| Retrospectiva del grupo | 00:02:36 - 00:03:29 |
+| Cierre | 00:03:29 - 00:03:37 |
 
 
 <div style="page-break-after: always;"></div>
@@ -4395,6 +4834,8 @@ Enlace al prototipo de la aplicación realizado en Figma: [https://www.figma.com
 
 Enlace a la landing page publicada en GitHub pages: [https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/](https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/)
 
+Enlace a la documentación del backend (Scalar) desplegado en Azure: [https://skycrop-wa-hvawdudufzggd0d5.westus3-01.azurewebsites.net/scalar/](https://skycrop-wa-hvawdudufzggd0d5.westus3-01.azurewebsites.net/scalar/)
+
 Enlace al frontend web application de SkyCrop desplegado en Vercel: [https://skycrop-website.vercel.app/home](https://skycrop-website.vercel.app/home)  
 **Cuenta de prueba:** Correo: abc@gmail.com, Contraseña: 123456789
 
@@ -4404,9 +4845,17 @@ Enlace al video de prototype navigation: [https://upcedupe-my.sharepoint.com/:v:
 
 Enlace al video de product navigation del Sprint 2: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQDhF1dMbAU1R4u6WSnbjIWYAd2SjkGT6bbca2dyF2NeBkY?e=m6YUYr](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQDhF1dMbAU1R4u6WSnbjIWYAd2SjkGT6bbca2dyF2NeBkY?e=m6YUYr)
 
-Enlace al video About the Product: [https://www.youtube.com/watch?v=Ze-9J5-Buvo](https://www.youtube.com/watch?v=Ze-9J5-Buvo)
+Enlace al video de product navigation del Sprint 4: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQB0ukzymNPxTYyfJXaoqAB7AYzY1HfPFaAa0jA4AXVlORY?e=45WwtC](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQB0ukzymNPxTYyfJXaoqAB7AYzY1HfPFaAa0jA4AXVlORY?e=45WwtC)
 
-Enlace al video About the Team: [https://www.youtube.com/watch?v=oVww3F1rIII](https://www.youtube.com/watch?v=oVww3F1rIII)
+Enlace al video About-the-Product en Microsoft Stream: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQA42Sh6G4fVTLn0Q786ZWoLAXXak1ByT0zSuimjQX6axHs?e=l1B09z](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQA42Sh6G4fVTLn0Q786ZWoLAXXak1ByT0zSuimjQX6axHs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=l1B09z)
+
+Enlace al video About-the-Product en YouTube: [https://www.youtube.com/watch?v=Ze-9J5-Buvo](https://www.youtube.com/watch?v=Ze-9J5-Buvo)
+
+Enlace al video About-the-Team en Microsoft Stream: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQCsgeO8TIMjSoK9oShsPX7iAZDGv_aWtWmIVgXRuN9n5ck?e=PIQQSe](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQCsgeO8TIMjSoK9oShsPX7iAZDGv_aWtWmIVgXRuN9n5ck?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=PIQQSe)
+
+Enlace al video About-the-Team en YouTube: [https://www.youtube.com/watch?v=oVww3F1rIII](https://www.youtube.com/watch?v=oVww3F1rIII)
+
+
 
 <div style="page-break-after: always;"></div>
 
@@ -4417,3 +4866,5 @@ Enlace al video About the Team: [https://www.youtube.com/watch?v=oVww3F1rIII](ht
 Enlace al video de exposición AV1: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQDCsoPNGUqFRprILkG3WFMaAQpymOwlq8gjK6qwOCvKCbo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=5zRtRI](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQDCsoPNGUqFRprILkG3WFMaAQpymOwlq8gjK6qwOCvKCbo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=5zRtRI)
 
 Enlace al video de exposición TB1: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQC7-9lfjgHpQ4bt-_6qzEckAakmUPUCAoJjSVcUw-FifaQ?e=XQGhZZ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423973_upc_edu_pe/IQC7-9lfjgHpQ4bt-_6qzEckAakmUPUCAoJjSVcUw-FifaQ?e=XQGhZZ)
+
+Enlace al video de exposición TB2: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQAt7TfqARSDQr3UrGIQVUIFAY2I8oYI_FcIDJLa-cRrya0?e=Ntdd2y&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312912_upc_edu_pe/IQAt7TfqARSDQr3UrGIQVUIFAY2I8oYI_FcIDJLa-cRrya0?e=Ntdd2y&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
