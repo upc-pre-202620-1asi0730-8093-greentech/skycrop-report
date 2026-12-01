@@ -4026,9 +4026,16 @@ Una vez iniciada la sesión, el usuario accede a `/home` (con carriles rápidos 
 - **Diagnósticos (`Diagnoses`):** permite generar simulaciones autónomas (`HEALTHY`, `WATER_STRESS`, `PEST`) sin requerir referencias externas, actualizar observaciones de diagnósticos `COMPLETED` (`PUT`/`PATCH`) y consultar el mapa georreferenciado (`GET /api/v1/diagnoses/{id}/map`).
 - **Reportes (`Reports`):** permite actualizar metadatos editables (`title`, `owner`) preservando inmutable la fotografía consolidada de métricas, evolución NDVI y desempeño por parcela.
 
+En la siguiente captura se evidencia la pantalla principal (`/home`) de `skycrop-webapp` tras autenticar la sesión del usuario `mathias` mediante token JWT contra `skycrop-platform`, mostrando el selector de idioma `EN`/`ES` en la cabecera, las tarjetas resumen en *Revisa tus parcelas* (`Sector Las Palmas`, `Parcela 2`, `Parcela`) y los accesos directos en *Acciones Rápidas*:
+
 <div align="center">
-<!-- Insertar captura de ejecución de los módulos CRUD integrados -->
-<!-- <img src="resources/imgs/chapter_5/sprint4-vista-02-crud-modules.png" alt="Evidencia de ejecución - Módulos CRUD integrados en SkyCrop" width="900"> -->
+  <img src="resources/imgs/chapter_5/sprint4-vista-01-home-autenticado.png" alt="Evidencia de ejecución Sprint 4 - Vista Home con sesión autenticada en skycrop-webapp" width="900">
+</div>
+
+Asimismo, al navegar hacia el módulo *Mis parcelas* (`/plots`), la aplicación web consulta en tiempo real los registros persistidos en el backend (`/api/v1/plots`), presentando el buscador por nombre o ubicación, el filtro por estado, el botón *Añadir parcela* y el listado completo (`Total: 7`), incluyendo *Sector Las Palmas*, *Parcela 2*, *Parcela* y *Parcela Agrícola Los Olivos*:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-02-parcelas-crud.png" alt="Evidencia de ejecución Sprint 4 - Listado integrado de parcelas agrícolas registradas en skycrop-webapp" width="900">
 </div>
 
 **Actualización de Landing Page (`skycrop-website`)**
@@ -4086,9 +4093,10 @@ Todos los endpoints utilizan el formato estándar **RFC 7807 ProblemDetails** (`
 
 La interfaz de Scalar permite autenticar la sesión ingresando el token Bearer obtenido desde `POST /api/v1/authentication/sign-in` y probar de forma interactiva los recursos de los seis Bounded Contexts implementados.
 
+En la siguiente captura de la documentación desplegada localmente sobre `http://localhost:5231` (`GreenTech.SkyCrop.Platform | v1`, especificación `OAS 3.1.1`) se observa el panel lateral izquierdo con todos los controladores expuestos (`Reports`, `Plots`, `Authentication`, `Users`, `AerialImages`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses`, `Crops` y esquemas `Models`). En particular, el módulo `Reports` aparece desplegado con las operaciones completas del Sprint 4 (`Get report by Id`, `Update report metadata` por `PATCH` y `PUT`, `Delete a report`, `Create a Report` y `Get all reports`), junto con la descarga del esquema OpenAPI, la selección de autenticación (`Auth Type`) y los ejemplos listos en bibliotecas cliente (`Shell`, `Ruby`, `Node.js`, `PHP` y `Python`):
+
 <div align="center">
-<!-- Insertar captura de pantalla de Scalar (/scalar) mostrando los tags Authentication, Users, Plots, Crops, Drones, Diagnoses y Reports -->
-<!-- <img src="resources/imgs/chapter_5/sprint4-swagger-01.png" alt="Interacción con Scalar OpenAPI - Sprint 4" width="900"> -->
+  <img src="resources/imgs/chapter_5/sprint4-scalar-openapi.png" alt="Interacción con Scalar OpenAPI (GreenTech.SkyCrop.Platform v1) - Sprint 4" width="900">
 </div>
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review.
