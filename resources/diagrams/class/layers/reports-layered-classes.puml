@@ -8,113 +8,143 @@ hide empty members
 top to bottom direction
 title SkyCrop - Report Management - Layered Class Design
 package "Interfaces / Presentation" {
-class ReportController <<controller>> {
--service: IReportApplicationService
-+generate(request: GenerateReportRequest): ReportResource
-+getById(id: Long): ReportResource
+class ReportsController <<controller>> {
+-reportCommandService: IReportCommandService
+-reportQueryService: IReportQueryService
++getReportById(reportId: int): IActionResult
++createReport(resource: CreateReportResource): IActionResult
++getAllReports(): IActionResult
 }
-class GenerateReportRequest <<request>> {
--plotId: Long
--diagnosisIds: List<Long>
+class CreateReportResource <<resource>> {
++title: String
++generatedAt: String
++season: String
++year: int
++owner: String
++generatedBy: String
++type: String
++flights: int
++alerts: int
++averageNdvi: float
++areaHectares: float
++ndviEvolution: List<NdviEvolutionItemResource>
++performance: List<ReportPerformanceItemResource>
 }
 class ReportResource <<resource>> {
--id: Long
++id: int
++title: String
++generatedAt: String
++season: String
++year: int
++owner: String
++generatedBy: String
++type: String
++metrics: ReportMetricsResource
++ndviEvolution: List<NdviEvolutionItemResource>
++performance: List<ReportPerformanceItemResource>
 }
-class ReportResourceAssembler <<assembler>> {
-+toResource(entity: Report): ReportResource
+class CreateReportCommandFromResourceAssembler <<assembler>> {
++toCommandFromResource(resource: CreateReportResource): CreateReportCommand
+}
+class ReportResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(entity: Report): ReportResource
 }
 }
 package "Application" {
-class GenerateReportCommand <<command>> {
--plotId: Long
--diagnosisIds: List<Long>
+class CreateReportCommand <<command>> {
++title: String
++generatedAt: String
++season: String
++year: int
++owner: String
++generatedBy: String
++type: String
 }
-interface IReportApplicationService {
-+generate(command: GenerateReportCommand): ReportResource
-+getById(id: Long): ReportResource
+class GetReportByIdQuery <<query>> {
++reportId: ReportId
 }
-class ReportApplicationService <<application service>> {
--repository: IReportRepository
-+generate(command: GenerateReportCommand): ReportResource
-+getById(id: Long): ReportResource
+interface IReportCommandService {
++handle(command: CreateReportCommand): Result<Report>
+}
+interface IReportQueryService {
++handle(query: GetReportByIdQuery): Report?
++handle(query: GetAllReportsQuery): IEnumerable<Report>
+}
+class ReportCommandService <<command service>> {
+-reportRepository: IReportRepository
+-unitOfWork: IUnitOfWork
++handle(command: CreateReportCommand): Result<Report>
+}
+class ReportQueryService <<query service>> {
+-reportRepository: IReportRepository
++handle(query: GetReportByIdQuery): Report?
++handle(query: GetAllReportsQuery): IEnumerable<Report>
 }
 }
 package "Domain" {
 class Report <<aggregate root>> {
--id: Long
--title: Name
--type: ReportType
-+export(): void
++id: ReportId
++title: ReportTitle
++generatedAt: DateTimeOffset
++season: ReportSeason
++year: int
++owner: PersonName
++generatedBy: DroneName
++type: ReportType
++reportMetrics: ReportMetrics
++ndviEvolution: List<NdviEvolutionItem>
++performance: List<ReportPerformanceItem>
+}
+class ReportId <<value object>> {
++value: int {readOnly}
+}
+class ReportTitle <<value object>> {
++value: String {readOnly}
+}
+class ReportMetrics <<value object>> {
++flights: int {readOnly}
++alerts: int {readOnly}
++averageNdvi: float {readOnly}
++areaHectares: float {readOnly}
 }
 interface IReportRepository <<repository contract>> {
-+findById(id: Long): Report [0..1]
-+save(entity: Report): void
++findReportByIdAsync(reportId: ReportId): Report?
++findReportByIdAsNoTrackingAsync(reportId: ReportId): Report?
 }
 }
 package "Infrastructure" {
 class ReportRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): Report [0..1]
-+save(entity: Report): void
+-context: AppDbContext
++findReportByIdAsync(reportId: ReportId): Report?
++findReportByIdAsNoTrackingAsync(reportId: ReportId): Report?
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-ReportController --> IReportApplicationService : delegates
-ReportController ..> GenerateReportRequest : receives
-ReportController ..> GenerateReportCommand : builds
-ReportController ..> ReportResource : responds
-ReportApplicationService ..|> IReportApplicationService
-IReportApplicationService ..> GenerateReportCommand : receives
-ReportApplicationService --> IReportRepository : queries and persists
-ReportApplicationService ..> Report : executes operations
-ReportApplicationService ..> ReportResourceAssembler : transforms
-ReportResourceAssembler ..> Report : reads
-ReportResourceAssembler ..> ReportResource : produces
+ReportsController --> IReportCommandService : delegates commands
+ReportsController --> IReportQueryService : delegates queries
+ReportsController ..> CreateReportResource : receives
+ReportsController ..> CreateReportCommandFromResourceAssembler : transforms
+ReportsController ..> ReportResourceFromEntityAssembler : transforms
+ReportsController ..> ReportResource : responds
+CreateReportCommandFromResourceAssembler ..> CreateReportCommand : produces
+ReportCommandService ..|> IReportCommandService
+ReportQueryService ..|> IReportQueryService
+ReportCommandService --> IReportRepository : persists
+ReportQueryService --> IReportRepository : queries
+ReportCommandService ..> Report : creates
+ReportResourceFromEntityAssembler ..> Report : reads
+ReportResourceFromEntityAssembler ..> ReportResource : produces
 ReportRepository ..|> IReportRepository
-IReportRepository ..> Report : persistence contract
-ReportRepository --> SkyCropDbContext : data access
-package "Application" {
-interface IReportStorage <<integration contract>> {
-+save(reportId: Long, content: String): ResourceUrl
-}
-}
-package "Infrastructure" {
-class CloudReportStorage <<adapter>> {
-+save(reportId: Long, content: String): ResourceUrl
-}
-}
-ReportApplicationService --> IReportStorage : requests an operation
-CloudReportStorage ..|> IReportStorage
-note bottom of CloudReportStorage
-Stores the report file and returns its location.
-end note
-ReportController -[hidden]down-> ReportApplicationService
-ReportApplicationService -[hidden]down-> Report
+ReportRepository --> AppDbContext : data access
+Report "1" *-- "1" ReportId : id
+Report "1" *-- "1" ReportTitle : title
+Report "1" *-- "1" ReportMetrics : reportMetrics
+ReportsController -[hidden]down-> ReportCommandService
+ReportCommandService -[hidden]down-> Report
 Report -[hidden]down-> ReportRepository
 legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
+Implemented layered class architecture in GreenTech.SkyCrop.Platform.Reports.
 endlegend
-package "Domain" {
-class ResourceUrl <<value object>> {
--value: String {readOnly}
-}
-note right of ResourceUrl
-Absolute HTTP or HTTPS URL with a host.
-Equality uses the complete stored URL, including path and query.
-A valid URL does not guarantee availability or access permission.
-end note
-class Name <<value object>> {
--value: String {readOnly}
-}
-note right of Name
-Non-empty text after trimming outer whitespace.
-Equality compares the resulting text; original case is preserved.
-end note
-}
-Report "1" *-- "1" Name : title
 @enduml

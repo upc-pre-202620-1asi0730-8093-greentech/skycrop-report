@@ -8,114 +8,160 @@ hide empty members
 left to right direction
 title SkyCrop - Diagnoses Generation - Layered Class Design
 package "Interfaces / Presentation" as interfacesLayer {
-class DiagnosisController <<controller>> {
--service: IDiagnosisApplicationService
-+generate(request: GenerateDiagnosisRequest): DiagnosisResource
-+getById(id: Long): DiagnosisResource
+class DiagnosesController <<controller>> {
+-commands: IDiagnosisCommandService
+-queries: IDiagnosisQueryService
++getAll(plotId: int?): IActionResult
++getById(id: int): IActionResult
++getMap(id: int): IActionResult
++generate(resource: GenerateDiagnosisResource): IActionResult
 }
-class GenerateDiagnosisRequest <<request>> {
--plotId: Long
--imageIds: List<Long>
+class GenerateDiagnosisResource <<resource>> {
++scenario: String?
 }
 class DiagnosisResource <<resource>> {
--id: Long
++id: int
++plotId: int?
++flightId: int?
++imageIds: List<int>
++status: String
++scenario: String
++source: String
++monitoredAt: DateTimeOffset
++requestedAt: DateTimeOffset
++generatedAt: DateTimeOffset?
++observations: String
++averageNdvi: Double?
++failureReason: String?
++anomalies: List<AnomalyResource>
 }
-class DiagnosisResourceAssembler <<assembler>> {
-+toResource(entity: Diagnosis): DiagnosisResource
+class DiagnosisMapResource <<resource>> {
++diagnosisId: int
++status: String
++points: List<AnomalyResource>
+}
+class DiagnosisResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(diagnosis: Diagnosis): DiagnosisResource
+}
+class DiagnosisMapResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(diagnosis: Diagnosis): DiagnosisMapResource
 }
 }
 package "Application" as applicationLayer {
 class GenerateDiagnosisCommand <<command>> {
--plotId: Long
--imageIds: List<Long>
++scenario: String
 }
-interface IDiagnosisApplicationService {
-+generate(command: GenerateDiagnosisCommand): DiagnosisResource
-+getById(id: Long): DiagnosisResource
+class GetDiagnosisByIdQuery <<query>> {
++diagnosisId: int
 }
-class DiagnosisApplicationService <<application service>> {
+interface IDiagnosisCommandService {
++handle(command: GenerateDiagnosisCommand): Result<Diagnosis>
+}
+interface IDiagnosisQueryService {
++handle(query: GetDiagnosisByIdQuery): Result<Diagnosis>
++handle(query: GetDiagnosesByPlotIdQuery): Result<IEnumerable<Diagnosis>>
++handle(query: GetAllDiagnosesQuery): Result<IEnumerable<Diagnosis>>
+}
+class DiagnosisCommandService <<command service>> {
 -repository: IDiagnosisRepository
-+generate(command: GenerateDiagnosisCommand): DiagnosisResource
-+getById(id: Long): DiagnosisResource
+-unitOfWork: IUnitOfWork
+-analysis: IImageAnalysis
++handle(command: GenerateDiagnosisCommand): Result<Diagnosis>
+}
+class DiagnosisQueryService <<query service>> {
+-repository: IDiagnosisRepository
++handle(query: GetDiagnosisByIdQuery): Result<Diagnosis>
+}
+interface IImageAnalysis <<integration contract>> {
++analyzeAsync(input: ImageAnalysisInput): ImageAnalysisResult
+}
+interface IMonitoringDataSource <<integration contract>> {
++getAsync(plotId: int, flightId: int, imageIds: List<int>): Result<MonitoringData>
+}
+interface IPlotAccessService <<integration contract>> {
++checkAccessAsync(plotId: int): Result
++getAccessiblePlotIdsAsync(): Result<Collection<int>>
 }
 }
 package "Domain" as domainLayer {
 class Diagnosis <<aggregate root>> {
--id: Long
--generatedAt: Timestamp
--status: DiagnosisStatus
-+generate(): void
+-id: int
+-plotId: int?
+-flightId: int?
+-status: EDiagnosisStatus
+-scenario: String
+-source: String
+-averageNdvi: Ndvi?
+-observations: String
++startProcessing(): void
++completeSimulated(...): void
++fail(reason: String): void
+}
+class Anomaly <<entity>> {
+-id: int
+-diagnosisId: int
+-type: String
+-severity: String
+-description: String
+-location: String
+-latitude: Double?
+-longitude: Double?
+}
+class Ndvi <<value object>> {
++value: Double {readOnly}
 }
 interface IDiagnosisRepository <<repository contract>> {
-+findById(id: Long): Diagnosis [0..1]
-+save(entity: Diagnosis): void
++findAllAsNoTrackingAsync(): IEnumerable<Diagnosis>
++findByPlotIdAsync(plotId: int): IEnumerable<Diagnosis>
++findByPlotIdsAsync(plotIds: Collection<int>): IEnumerable<Diagnosis>
 }
 }
 package "Infrastructure" as infrastructureLayer {
 class DiagnosisRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): Diagnosis [0..1]
-+save(entity: Diagnosis): void
+-context: AppDbContext
++findAllAsNoTrackingAsync(): IEnumerable<Diagnosis>
++findByPlotIdAsync(plotId: int): IEnumerable<Diagnosis>
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class SimulatedImageAnalysis <<adapter>> {
++analyzeAsync(input: ImageAnalysisInput): ImageAnalysisResult
+}
+class MonitoringDataSource <<adapter>> {
++getAsync(plotId: int, flightId: int, imageIds: List<int>): Result<MonitoringData>
+}
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-DiagnosisController --> IDiagnosisApplicationService : delegates
-DiagnosisController ..> GenerateDiagnosisRequest : receives
-DiagnosisController ..> GenerateDiagnosisCommand : builds
-DiagnosisController ..> DiagnosisResource : responds
-DiagnosisApplicationService ..|> IDiagnosisApplicationService
-IDiagnosisApplicationService ..> GenerateDiagnosisCommand : receives
-DiagnosisApplicationService --> IDiagnosisRepository : queries and persists
-DiagnosisApplicationService ..> Diagnosis : executes operations
-DiagnosisApplicationService ..> DiagnosisResourceAssembler : transforms
-DiagnosisResourceAssembler ..> Diagnosis : reads
-DiagnosisResourceAssembler ..> DiagnosisResource : produces
+DiagnosesController --> IDiagnosisCommandService : delegates commands
+DiagnosesController --> IDiagnosisQueryService : delegates queries
+DiagnosesController ..> GenerateDiagnosisResource : receives
+DiagnosesController ..> GenerateDiagnosisCommand : builds
+DiagnosesController ..> GetDiagnosisByIdQuery : builds
+DiagnosesController ..> DiagnosisResourceFromEntityAssembler : transforms
+DiagnosesController ..> DiagnosisMapResourceFromEntityAssembler : transforms
+DiagnosesController ..> DiagnosisResource : responds
+DiagnosesController ..> DiagnosisMapResource : responds
+DiagnosisCommandService ..|> IDiagnosisCommandService
+DiagnosisQueryService ..|> IDiagnosisQueryService
+DiagnosisCommandService --> IDiagnosisRepository : persists
+DiagnosisCommandService --> IImageAnalysis : analyzes
+DiagnosisCommandService ..> Diagnosis : executes operations
+DiagnosisQueryService --> IDiagnosisRepository : queries
+DiagnosisResourceFromEntityAssembler ..> Diagnosis : reads
+DiagnosisResourceFromEntityAssembler ..> DiagnosisResource : produces
+DiagnosisMapResourceFromEntityAssembler ..> Diagnosis : reads
+DiagnosisMapResourceFromEntityAssembler ..> DiagnosisMapResource : produces
 DiagnosisRepository ..|> IDiagnosisRepository
-IDiagnosisRepository ..> Diagnosis : persistence contract
-DiagnosisRepository --> SkyCropDbContext : data access
-package "Application" as applicationLayer {
-interface IImageAnalysis <<integration contract>> {
-+analyze(imageIds: List<Long>): String
-}
-}
-package "Infrastructure" as infrastructureLayer {
-class ImageAnalysisAdapter <<adapter>> {
-+analyze(imageIds: List<Long>): String
-}
-}
-DiagnosisApplicationService --> IImageAnalysis : requests an operation
-ImageAnalysisAdapter ..|> IImageAnalysis
-note bottom of ImageAnalysisAdapter
-Analyzes the referenced images and returns results.
-end note
-DiagnosisController -[hidden]down-> DiagnosisApplicationService
-DiagnosisApplicationService -[hidden]down-> Diagnosis
-Diagnosis -[hidden]down-> DiagnosisRepository
-legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
-endlegend
-package "Domain" as domainLayer {
-class TerrainData <<entity>> {
--id: Long
--pH: PhLevel
-}
-class PhLevel <<value object>> {
--value: Decimal {readOnly}
-}
-note right of PhLevel
-Finite dimensionless value in [0, 14] for the soil model.
-Equality compares the numeric value; updates create a new value.
-Crop-specific thresholds belong to AgronomicRule.
-end note
-}
-Diagnosis "1" *-- "0..1" TerrainData : analyzed
-TerrainData "1" *-- "1" PhLevel : pH
+DiagnosisRepository --> AppDbContext : data access
+SimulatedImageAnalysis ..|> IImageAnalysis
+MonitoringDataSource ..|> IMonitoringDataSource
+MonitoringDataSource --> AppDbContext : reads plots/flights/images
+Diagnosis "1" *-- "0..*" Anomaly : anomalies
+Diagnosis "1" *-- "0..1" Ndvi : averageNdvi
 interfacesLayer -[hidden]down-> applicationLayer
 applicationLayer -[hidden]down-> domainLayer
 domainLayer -[hidden]down-> infrastructureLayer
+legend bottom
+Implemented layered class architecture in GreenTech.SkyCrop.Platform.Diagnoses.
+endlegend
 @enduml

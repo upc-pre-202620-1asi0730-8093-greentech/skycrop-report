@@ -42,20 +42,6 @@ Proyecto
 </tr>
 
 <tr>
-<td style="border: none;">U202423973
-</td>
-<td style="border: none;">Landa Sánchez, Sunio Danilo
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202423775
-</td>
-<td style="border: none;">Cano Gomez, Yam Antony
-</td>
-</tr>
-
-<tr>
 <td style="border: none;">U202312912
 </td>
 <td style="border: none;">Jonseck Choque, Oliver
@@ -63,16 +49,9 @@ Proyecto
 </tr>
 
 <tr>
-<td style="border: none;">U202310349
+<td style="border: none;">U202410783
 </td>
-<td style="border: none;">Rubio Ortiz, Luis Sebastián
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202219266
-</td>
-<td style="border: none;">Pumahualcca Garcia, Diego Rodrigo
+<td style="border: none;">Castillo Guevara, Mathias Alejandro
 </td>
 </tr>
 </table>
@@ -124,6 +103,8 @@ El registro reúne las modificaciones principales del informe. La autoría del d
 | 30 | 2026-10-19 | Sebastián Rubio  | Correcciones a las observaciones registradas en el TB1 |
 | 31 | 2026-10-26 | Sunio Landa      | Registro del Sprint planning 3 y la matriz de liderazgo y colaboración |
 | 32 | 2026-11-11 | Sunio Landa      | Diseño de las entrevistas de validación |
+| 33 | 2026-11-30 | Equipo GreenTech | Documentación completa del Sprint 4 (sección 5.2.4) con evidencias de desarrollo, servicios OpenAPI/Scalar, despliegue y colaboración de `skycrop-platform`, `skycrop-webapp` y `skycrop-website`. |
+| 34 | 2026-12-01 | Equipo GreenTech | Incorporación del Bounded Context `Subscriptions` y pasarela de pagos PayPal Sandbox en Sprint 4 (secciones 5.2.4.1 a 5.2.4.8), evidencias visuales de ejecución/OpenAPI y actualización de Student Outcome TB2. |
 
 <div style="page-break-after: always;"></div>
 
@@ -286,6 +267,15 @@ Las evidencias muestran participación de las cinco cuentas y actividad de integ
       - [5.2.3.6. Services Documentation Evidence for Sprint Review.](#5236-services-documentation-evidence-for-sprint-review)
       - [5.2.3.7. Software Deployment Evidence for Sprint Review.](#5237-software-deployment-evidence-for-sprint-review)
       - [5.2.3.8. Team Collaboration Insights during Sprint.](#5238-team-collaboration-insights-during-sprint)
+    - [5.2.4. Sprint 4](#524-sprint-4)
+      - [5.2.4.1. Sprint Planning 4.](#5241-sprint-planning-4)
+      - [5.2.4.2. Aspect Leaders and Collaborators.](#5242-aspect-leaders-and-collaborators)
+      - [5.2.4.3. Sprint Backlog 4.](#5243-sprint-backlog-4)
+      - [5.2.4.4. Development Evidence for Sprint Review.](#5244-development-evidence-for-sprint-review)
+      - [5.2.4.5. Execution Evidence for Sprint Review.](#5245-execution-evidence-for-sprint-review)
+      - [5.2.4.6. Services Documentation Evidence for Sprint Review.](#5246-services-documentation-evidence-for-sprint-review)
+      - [5.2.4.7. Software Deployment Evidence for Sprint Review.](#5247-software-deployment-evidence-for-sprint-review)
+      - [5.2.4.8. Team Collaboration Insights during Sprint.](#5248-team-collaboration-insights-during-sprint)
   - [5.3. Validation Interviews.](#53-validation-interviews)
   - [5.3.1. Diseño de Entrevistas.](#531-diseño-de-entrevistas)
   - [5.3.2. Registro de Entrevistas.](#532-registro-de-entrevistas)
@@ -351,6 +341,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Asumió el módulo de reportes, con listado y vistas de detalle, como parte de la implementación conjunta de las funcionalidades del sprint.
   <br>AV2:<br>
   Asumió el desarrollo del backend de IAM y notificaciones, aportando al trabajo conjunto en la gestión de identidad y acceso y en las notificaciones del sistema.<br>
+  TB2:<br>
+  Lideró la expansión integral de operaciones CRUD (<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>) en los controladores REST de <code>Plots</code>, <code>Crops</code>, <code>Drones</code>, <code>FlightRoutes</code>, <code>Flights</code>, <code>Diagnoses</code> y <code>Reports</code> del backend <code>skycrop-platform</code>, además de las actualizaciones finales de la landing page <code>skycrop-website</code> y la consolidación de la entrega TB2.<br>
 
   <strong>Luis Sebastián Rubio Ortiz</strong><br>
   AV1:<br>
@@ -359,6 +351,10 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Asumió el registro de parcelas y sus vistas de detalle. Complementó este trabajo con la integración de la mock API, la configuración de despliegue y la actualización del informe.
   <br>AV2:<br>
   Asumió el desarrollo del backend de drones, notificaciones, rutas y vuelos. Su participación complementó la distribución de módulos del equipo e incluyó el área de notificaciones, también asignada a Oliver.<br>
+
+  <strong>Castillo Guevara, Mathias Alejandro</strong><br>
+  TB2:<br>
+  Asumió el liderazgo técnico en el diseño e implementación de los Bounded Contexts <code>IAM</code> (agregado <code>User</code>, hashing BCrypt, emisión/validación de JWT Bearer, <code>AuthenticationController</code>, <code>UsersController</code>, <code>IamContextFacade</code> y documentación OpenAPI/Scalar) y <code>Subscriptions</code> (agregados <code>SubscriptionPlan</code>, <code>Subscription</code>, <code>Payment</code>, semilla USD, cliente <code>PayPalGateway</code> REST API v2 y controladores <code>SubscriptionPlansController</code>, <code>SubscriptionsController</code> y <code>PaymentsController</code>) en <code>skycrop-platform</code>, liderando su integración completa en <code>skycrop-webapp</code> (cliente <code>IamApi</code>, <code>token-storage.js</code>, interceptor Bearer en <code>BaseApi</code>, <code>session.store.js</code>, SDK <code>@paypal/paypal-js</code> en <code>subscriptions.vue</code> e i18n EN/ES), además de actualizar los tableros en Trello y el informe final.<br>
   </td>
 
   <td>
@@ -368,6 +364,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   La distribución de módulos permitió organizar el trabajo conjunto en parcelas, cultivos, drones, diagnósticos y reportes. Las contribuciones se relacionan con el objetivo compartido de presentar una primera versión del frontend y con las evidencias de desarrollo y ejecución del Sprint 2.
   <br><br> AV2: <br>
   En AV2, la distribución de responsabilidades permitió que cada integrante aportara al desarrollo del backend: diagnósticos, parcelas, IAM, notificaciones, reportes, drones, rutas y vuelos. Sunio Danilo Landa Sánchez figura como Team Leader. Estas responsabilidades técnicas y el rol de liderazgo sustentan la contribución individual al trabajo conjunto.
+  <br><br> TB2: <br>
+  Para la entrega final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro ejercieron un liderazgo compartido y complementario entre la consolidación CRUD del backend y la landing page (Oliver) y la seguridad IAM con autenticación JWT Bearer, suscripciones y pasarela de pagos PayPal Sandbox integradas con el frontend Vue (Mathias), logrando un ecosistema coherente y operativo entre <code>skycrop-platform</code>, <code>skycrop-webapp</code>, <code>skycrop-website</code> y <code>skycrop-report</code>.
   </td>
   </tr>
 
@@ -406,6 +404,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Trabajó en el listado y los detalles de reportes, completando su módulo dentro del conjunto de vistas seleccionado para el avance.
   <br>AV2:<br>
   Desarrolló el backend de IAM y notificaciones dentro del alcance asignado. El registro de desempeño señala que cumplió a tiempo; la responsabilidad de notificaciones aparece compartida con Luis Sebastián dentro de la distribución del equipo.<br>
+  TB2:<br>
+  Planificó y ejecutó las tareas del Sprint Backlog 4 asociadas a los contextos de negocio (<code>UT-09</code> a <code>UT-15</code>, <code>TG-01</code> y <code>TG-03</code>), integrando los cambios mediante Pull Requests en GitFlow y coordinando el cierre técnico del release.<br>
 
   <strong>Luis Sebastián Rubio Ortiz</strong><br>
   AV1:<br>
@@ -414,6 +414,10 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Organizó los cambios de parcelas y las correcciones del informe en ramas y commits. Incorporó las capturas de ejecución y la documentación de los servicios y del despliegue para relacionar el avance con sus evidencias.
   <br>AV2:<br>
   Desarrolló el backend de drones, notificaciones, rutas y vuelos conforme a las responsabilidades registradas para AV2. El registro de desempeño señala que cumplió a tiempo, aportando los módulos asignados a la entrega del equipo.<br>
+
+  <strong>Castillo Guevara, Mathias Alejandro</strong><br>
+  TB2:<br>
+  Planificó y cumplió a tiempo las tareas de autenticación, suscripciones, pasarela PayPal Sandbox e integración del Sprint Backlog 4 (<code>UT-01</code> a <code>UT-08</code>, <code>UT-16</code> a <code>UT-19</code> y <code>TG-02</code>), manteniendo comunicación directa para validar compilación y contratos REST, actualizando el seguimiento en Trello (Product Backlog y Sprint Backlog 3) y documentando las evidencias finales en <code>skycrop-report</code>.<br>
   </td>
 
   <td>
@@ -423,6 +427,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   La planificación, el backlog y las evidencias de implementación vinculan las metas del sprint con entregables verificables. La publicación del frontend permite acceder a la primera versión de la aplicación. Las capturas documentan los estados visibles de las vistas y complementan el historial de desarrollo para evaluar el alcance presentado.
   <br><br> AV2: <br>
   El Participant Performance Report de AV2 identifica las tareas de los cinco integrantes y registra que todos cumplieron a tiempo. La asignación explícita de módulos y el cumplimiento del plazo respaldan la organización del trabajo y el logro de los objetivos de la entrega. Este registro aporta evidencia de responsabilidades y cumplimiento; la participación inclusiva se valora junto con las demás evidencias de colaboración del equipo.
+  <br><br> TB2: <br>
+  En la etapa final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro mantuvieron un entorno colaborativo e inclusivo mediante GitFlow, Conventional Commits y seguimiento en Trello, completando las 23 tareas planificadas del Sprint 4 (87 horas-persona estimadas), verificando los despliegues en GitHub Pages y Vercel, y cerrando el proyecto con trazabilidad completa entre código, diagramas e informe.
   </td>
   </tr>
 </table>
@@ -450,49 +456,21 @@ Consolidarse como una empresa *AgTech* líder y referente en Latinoamérica, emp
 
 ### 1.1.2. Perfiles de integrantes del equipo 
 
-| **Integrante** |Pumahualcca Garcia, Diego Rodrigo|
-| :--- | :--- |
-| **Código del Estudiante** |u202219266|
-| **Carrera** |Ingeniería de software|
-| **Descripción** | Tiene 21 años e interés en la tecnología y la programación. Busca especializarse en ciberseguridad y desarrollar videojuegos en su tiempo libre. |
-| **Foto** | <img src="resources/imgs/IntegranteDiego.jpeg" alt="Diego" width="200" height="240">  |
-
---------------
-
-
-| **Integrante** | Cano Gomez Yam Antony Gabriel |
-| :--- | :--- |
-| **Código del Estudiante** | U202423775 |
-| **Carrera** | Ingeniería de Software |
-| **Descripción** | Estudia Ingeniería de Software y tiene 20 años. Cuenta con habilidades analíticas y lógicas aplicadas a la programación. Busca oportunidades para ampliar sus conocimientos y aplicarlos en proyectos académicos y personales. |
-| **Foto** | <img src="resources/imgs/chapter_2/Yam.png" alt="Yam" width="200" height="240">  |
-
-----------------------
-
-| **Integrante** | Jonseck Choque Oliver |
+| **Integrante** | Jonseck Choque, Oliver |
 | :--- | :--- |
 | **Código del Estudiante** | U202312912 |
 | **Carrera** | Ingeniería de Software |
 | **Descripción** | Tiene 21 años y desarrolla proyectos personales de programación desde su ingreso a la universidad. Realiza trabajos independientes de forma ocasional. |
-| **Foto** | <img src="resources/imgs/Integrante Oliver.jpeg" alt="Integrante Oliver"> |
+| **Foto** | <img src="resources/imgs/Integrante Oliver.jpeg" alt="Integrante Oliver" width="200"> |
 
 ---------------------
 
-| **Integrante** | Sunio Danilo Landa Sánchez |
+| **Integrante** | Castillo Guevara, Mathias Alejandro |
 | :--- | :--- |
-| **Código del Estudiante** | U202423973 |
-| **Carrera** |Ingeniería de Software|
-| **Descripción** | Tiene 20 años, facilidad para aprender y disposición para colaborar con su equipo. |
-| **Foto** | <img src="resources/imgs/foto-landa.jpeg" alt="Sunio" width="200" height="240"> |
-
----------------------
-
-| **Integrante** | Luis Sebastián Rubio Ortiz |
-| :--- | :--- |
-| **Código del Estudiante** | U202310349 |
+| **Código del Estudiante** | U202410783 |
 | **Carrera** | Ingeniería de Software |
-| **Descripción** | Estudia Ingeniería de Software y tiene 20 años. Se interesa por aprender tecnologías de programación y colaborar en proyectos de equipo. Cuenta con conocimientos de C#, C++, JavaScript, Python y TypeScript. |
-| **Foto** | <img src="resources/imgs/foto-sebastian.jpeg" alt="Luis Sebastián Rubio Ortiz" width="200"> |
+| **Descripción** | Tiene 19 años, estudia Ingeniería de Software, le gusta la programación y le apasiona aprender nuevas tecnologías. |
+| **Foto** | <img src="resources/imgs/foto-mathias.png" alt="Castillo Guevara, Mathias Alejandro" width="200"> |
 
 ## 1.2. Solution Profile 
 
@@ -1464,7 +1442,7 @@ Los Story Points utilizan la escala de Fibonacci y representan una estimación r
 
 **Product backlog desarrollado en Trello**
 <div align="center">
-<img src="resources/imgs/product-backlog-greentech.jpg" alt="IMSeg2" width="600">
+<img src="resources/imgs/product-backlog-greentech.png" alt="Product Backlog - Trello" width="700">
 </div>
 
 Enlace al tablero: [Product Backlog en Trello](https://trello.com/b/L5lihF6B)
@@ -2255,89 +2233,67 @@ Backend:
 
 ### 4.7.1. Class Diagrams. 
 
-El diseño de clases representa las entidades, los objetos de valor y los servicios del dominio de SkyCrop. Las raíces de agregado se identifican mediante `<<aggregate root>>` y las referencias a objetos de otros contextos mediante `<<external reference>>`. Los objetos de valor (`<<value object>>`) carecen de identificador y son inmutables. La notación `{readOnly}` indica atributos de solo lectura; la composición representa pertenencia al agregado o a la entidad y las dependencias expresan el uso de valores, servicios o referencias por identificador.
+El diseño de clases representa las entidades, los objetos de valor y los servicios del dominio de SkyCrop alineados con la implementación real del backend (`GreenTech.SkyCrop.Platform` en la rama `develop`) y las propuestas pendientes para los contextos aún no implementados. Las raíces de agregado se identifican mediante `<<aggregate root>>` y las referencias a objetos de otros contextos mediante `<<external reference>>`. Los objetos de valor (`<<value object>>`) carecen de identificador propio o encapsulan validaciones e igualdad estructural; la composición representa pertenencia al agregado o entidad y las dependencias expresan relaciones por identificador o uso de contratos de dominio.
 
-En la gestión de pagos, el patrón `Money` agrupa el importe decimal y la moneda. Dos valores monetarios son iguales cuando coinciden ambos atributos; las operaciones de suma y resta requieren la misma moneda y generan un nuevo valor. `EmailAddress` representa el correo electrónico, `Area` expresa la superficie en hectáreas y `Location` encapsula la ubicación textual. `WeatherData` representa una instantánea meteorológica cuya igualdad considera la temperatura, la humedad, la precipitación y la fecha de registro.
+En el backend implementado en .NET, los contextos delimitados activos son `IAM`, `Plots`, `Crops` (desacoplado como contexto independiente), `Drones`, `Diagnoses` y `Reports`, mientras que `Subscriptions and Payment Management`, `Profiles and Preferences Management` y `Notification Service` permanecen como diseño propuesto alineado con las convenciones del proyecto (identificadores `int`, servicios CQRS y `AppDbContext`).
 
-Los nombres, teléfonos, direcciones y fechas se representan mediante objetos de valor. Cada tipo agrupa su información y sus reglas de validación dentro del modelo de dominio.
-
-| Value Object | Uso | Invariantes e igualdad |
+| Value Object | Contexto / Uso | Invariantes e igualdad |
 |---|---|---|
-| `Name` | Nombres de usuarios, parcelas, cultivos, planes de vuelo y reglas agronómicas. | Texto no vacío después de quitar espacios externos. Conserva la escritura y no exige un número de palabras. Igualdad por el texto resultante. |
-| `PhoneNumber` | Teléfono opcional de `UserProfile`. | Formato internacional con `+` y hasta 15 dígitos, sin separadores. Igualdad por esa representación. La validación del formato no prueba titularidad. |
-| `PostalAddress` | Dirección opcional de `UserProfile`. | Texto no vacío después de quitar espacios externos. Igualdad por el texto resultante; no se impone código postal ni una distribución de campos no especificada. |
-| `CalendarDate` | Fecha de registro del cultivo y límites del período de suscripción. | Fecha de calendario válida, sin hora ni zona horaria. Igualdad por año, mes y día. |
-| `Timestamp` | Instantes de creación, pago, verificación, vencimiento, vuelo, captura, generación y registro meteorológico. | Fecha y hora válidas con desplazamiento horario explícito. Igualdad y comparación por el instante UTC, independientemente del desplazamiento original. |
-| `SubscriptionPeriod` | Vigencia de una suscripción. | Fechas válidas con fin posterior al inicio. Intervalo con inicio incluido y fin excluido. Igualdad por ambos límites; renovar sustituye el objeto completo. |
+| `EmailAddress` | Validación de correo en `User` (`IAM`). | Dirección de correo válida normalizada en minúsculas (máximo 254 caracteres). |
+| `CropId` | Identificador fuertemente tipado de `Crop` (`Crops`). | Entero positivo (`int`) que encapsula la clave del cultivo. |
+| `DroneSerialNumber` | Número de serie de `Drone` (`Drones`). | Texto no vacío (`Value`) con clave normalizada (`Key`) para validar unicidad. |
+| `BatteryLevel` | Nivel de batería de `Drone` (`Drones`). | Valor decimal en porcentaje (`0` a `100`). |
+| `FlightParameters` | Parámetros operativos de `FlightRoute` (`Drones`). | Altitud (`AltitudeMeters`) y velocidad (`SpeedMetersPerSecond`) positivas en formato decimal. |
+| `Ndvi` | Índice de vegetación promedio en `Diagnosis` (`Diagnoses`). | Valor numérico acotado al rango válido de NDVI (`-1.0` a `1.0`). |
+| `ReportId`, `ReportTitle`, `PersonName`, `DroneName` | Identidad y metadatos de `Report` (`Reports`). | Tipos de valor con validación de rango (`int > 0`) y longitudes máximas (`100` / `150` caracteres). |
+| `ReportMetrics`, `NdviEvolutionItem`, `ReportPerformanceItem` | Métricas consolidadas y series de `Report` (`Reports`). | Métricas agregadas (`flights`, `alerts`, `averageNdvi`, `areaHectares`) y colecciones propiedad del agregado. |
+| `DateOnly` / `DateTimeOffset` | Fechas e instantes en los contextos implementados. | Fechas de siembra/cosecha (`DateOnly`) y marcas de tiempo UTC (`DateTimeOffset`). |
 
-La revisión incorpora tipos para medidas, identificación de drones y recursos digitales. Sus unidades forman parte del contrato del dominio; los límites operativos específicos del dron o de las reglas agronómicas se validan por separado.
+Para los contextos planificados (`Profiles`, `Subscriptions` y `Notifications`) se mantienen los objetos de valor propuestos compatibles con el diseño general:
 
-| Value Object | Uso | Invariantes e igualdad |
+| Value Object (propuesto) | Uso previsto | Invariantes e igualdad |
 |---|---|---|
-| `Altitude` | Altura de `FlightPlan`. | Altura no negativa en metros respecto de la referencia del vuelo. Igualdad por metros; los límites operativos se validan al planificar el vuelo. |
-| `Speed` | Velocidad de `FlightPlan`. | Valor positivo en metros por segundo. Igualdad por el valor en esa unidad; los límites del dispositivo se validan por separado. |
-| `Percentage` | Solapamiento de imágenes, batería del dron y humedad del terreno o del clima. | Valor entre 0 y 100, incluidos ambos extremos. Igualdad numérica; no confunde porcentaje con una fracción entre 0 y 1. Las políticas de batería mínima y solapamiento se aplican según el caso de uso. |
-| `Distance` | Alcance de `Drone`. | Distancia no negativa en metros. Igualdad por metros. |
-| `DroneSerialNumber` | Número de serie de `Drone`. | Texto no vacío después de quitar espacios externos; conserva mayúsculas y minúsculas. Igualdad por el texto resultante. La unicidad se comprueba al registrar el dron. |
-| `ImageResolution` | Resolución de `AerialImage` y `TerrainMap`. | Ancho y alto enteros positivos, expresados en píxeles. Igualdad por ambas dimensiones en ese orden. |
-| `ResourceUrl` | Ubicación de mapas, imágenes y archivos devueltos por almacenamiento. | URL absoluta HTTP o HTTPS con host. Igualdad por la URL completa almacenada, incluidos ruta y parámetros. La validez del formato no acredita disponibilidad ni autorización de acceso. |
-| `Temperature` | Temperatura de `TerrainData` y `WeatherData`. | Valor expresado en grados Celsius; admite valores negativos. Igualdad por el valor en esa unidad. Los umbrales agronómicos corresponden a la regla aplicable. |
-| `Precipitation` | Precipitación de `WeatherData`. | Acumulado no negativo en milímetros para el intervalo informado por el proveedor meteorológico. Igualdad por milímetros; las comparaciones requieren intervalos compatibles. |
+| `Money` | Importe y moneda de `Payment`. | Importe decimal y código de moneda; suma y resta requieren la misma moneda. |
+| `PhoneNumber` | Teléfono opcional de `UserProfile`. | Formato internacional con `+` y hasta 15 dígitos sin separadores. |
+| `PostalAddress` | Dirección opcional de `UserProfile`. | Texto no vacío después de quitar espacios externos. |
+| `CalendarDate` | Límites de vigencia en `SubscriptionPeriod`. | Fecha de calendario válida sin hora ni zona horaria. |
+| `SubscriptionPeriod` | Vigencia de `Subscription`. | Fechas válidas con fin posterior al inicio; renovar sustituye el objeto completo. |
 
+Los agregados delimitan las entidades cuya consistencia se mantiene a través de una raíz. La composición indica pertenencia al mismo agregado; las relaciones entre agregados y entre Bounded Contexts se expresan mediante identificadores (`int` o Value Objects de ID como `CropId` y `ReportId`).
 
-La revisión de los atributos del dominio también incorpora los siguientes valores. Esta propuesta no supone que todos ellos estén implementados en el backend actual.
+| Contexto | Estado | Raíces de agregado y entidades internas | Referencias por identificador |
+|---|---|---|---|
+| Diagnoses Generation | Implementado | `Diagnosis` contiene la colección de `Anomaly` y el valor `Ndvi`. | `plotId`, `flightId` e `imageIds`. |
+| Report Management | Implementado | `Report` contiene `ReportMetrics`, `NdviEvolutionItem` y `ReportPerformanceItem`. | `ReportPerformanceItem.plotId`. |
+| Agricultural Plot Management | Implementado | `AgriculturalPlot` (agregado independiente de parcelas). | — |
+| Crop Management | Implementado | `Crop` encapsula `CropId` y `CropStatus` (`Active`, `In_Progress`, `Completed`). | — (contexto independiente en el backend actual). |
+| Drone Management | Implementado | `Drone`, `FlightRoute` (con `FlightParameters` y `RouteWaypoint`), `Flight` y `AerialImage`. | `FlightRoute.plotId`, `Flight.droneId`, `Flight.flightRouteId`, `Flight.plotId`, `Flight.activeDroneId` y `AerialImage.flightId`. |
+| IAM | Implementado | `User` (validado mediante `EmailAddress`). | — |
+| Subscriptions and Payment Management | Propuesto | `Subscription` y `Payment`. | `Subscription.userId` y `Payment.subscriptionId`. |
+| Profiles and Preferences Management | Propuesto | `UserProfile`. | `UserProfile.userId`. |
+| Notification Service | Propuesto | `Notification`. | `recipientId`, `diagnosisId` y `anomalyId`. |
 
-| Value Object | Uso | Invariantes e igualdad |
-|---|---|---|
-| `Username` | Identificación de la cuenta en IAM. | Texto no vacío después de quitar espacios externos; conserva mayúsculas y minúsculas. Igualdad por el texto almacenado. La unicidad corresponde a la política de identidad. |
-| `PasswordHash` | Credencial almacenada de `Account`. | Representación codificada no vacía producida por el servicio de hash, con los parámetros necesarios para verificarla. No contiene la contraseña en texto plano ni se devuelve en respuestas HTTP. Igualdad por la representación codificada. |
-| `PhLevel` | pH de `TerrainData`. | Valor numérico finito entre 0 y 14 para este modelo de suelo, sin unidad. Igualdad numérica; los umbrales por cultivo corresponden a `AgronomicRule`. |
-| `FlightParameters` | Parámetros de vuelo de `DroneConfiguration`. | Altura y velocidad positivas, expresadas mediante `Altitude` y `Speed`. Igualdad por ambos valores; los límites del dispositivo se validan por separado. |
-| `ConnectionSettings` | Conexión del dron. | Endpoint absoluto no vacío y protocolo admitido por el adaptador, compatibles entre sí. Igualdad por ambos valores; no incorpora credenciales en el endpoint. |
-| `SecuritySettings` | Requisitos de seguridad de la conexión del dron. | Requisitos explícitos de autenticación y transporte cifrado, cuya combinación debe ser compatible con el dispositivo. Igualdad por ambos indicadores; no almacena secretos. |
-
-`Drone.model` reutiliza `Name` para exigir un texto no vacío, sin añadir otro tipo con las mismas reglas. Los tipos primitivos permanecen como representación interna de los objetos de valor y en los contratos HTTP. Los indicadores booleanos, los identificadores y los textos libres, como observaciones o contenido del reporte, se conservan cuando no existe una regla de dominio adicional que justifique otro objeto. Las vistas por capas de IAM, Drone Management y Diagnoses Generation reflejan los mismos tipos y relaciones de composición de las vistas generales.
-
-El título de `Report` utiliza `Name`, que ya representa texto no vacío. Las vistas que repiten un objeto de valor conservan su nombre, estructura y reglas. Los identificadores de agregados siguen representados mediante `Long`; no se añaden tipos sin comportamiento propio para cada identificador.
-
-Todos estos valores se validan al construirlos y se sustituyen completos al cambiar; no tienen setters ni identificadores. Un teléfono o una dirección no proporcionados se representan por ausencia del objeto, en lugar de crear valores vacíos. `verifiedAt` permanece ausente antes de verificar el segundo factor. En un vuelo, el inicio y el fin permanecen ausentes hasta sus respectivos eventos y, cuando ambos existen, el fin no puede preceder al inicio. Un código de recuperación deja de ser válido al alcanzar su instante de vencimiento.
-
-Los agregados delimitan las entidades cuya consistencia se mantiene a través de una raíz. La composición indica pertenencia al mismo agregado; las relaciones entre agregados se expresan mediante identificadores. Los servicios consultan los datos asociados a estos identificadores sin incorporar las entidades de otros contextos al estado del agregado.
-
-| Contexto | Raíces de agregado y entidades internas | Referencias por identificador |
-|---|---|---|
-| Diagnoses Generation | `Diagnosis` contiene `TerrainData`, `Anomaly`, `TerrainMap` y su entrada de `DiagnosticHistory`; `AgronomicRule` conserva una regla de análisis. | `plotId`, `imageIds`, `cropIds` y `ruleIds`. |
-| Report Management | `Report` conserva el contenido y los diagnósticos utilizados. | `plotId`, `createdById` y `diagnosisIds`. |
-| Agricultural Plot Management | `AgriculturalPlot` contiene `Crop` y `PlotMap`. | `ownerId` y `memberIds` identifican a los usuarios autorizados. |
-| Drone Management | `Drone` contiene `DroneConfiguration`; `FlightPlan` conserva la configuración de la ruta; `Flight` contiene sus `AerialImage`. | `Drone.ownerId`, `FlightPlan.plotId`, `Flight.flightPlanId` y `Flight.droneId`. |
-| Subscriptions and Payment Management | `Subscription` controla la vigencia; `Payment` mantiene el estado de una transacción. | `Subscription.userId` y `Payment.subscriptionId`. |
-| Profiles and Preferences Management | `UserProfile` administra los datos del perfil. | `userId` relaciona el perfil con la identidad. |
-| Notification Service | `Notification` administra el aviso y su estado de envío o lectura. | `recipientId` y, para avisos de anomalías, `diagnosisId` y `anomalyId`. |
-| IAM | `User` identifica al usuario; `Account` administra credenciales, `TwoFactorAuthentication` y `RecoveryCode`. | `Account.userId` identifica al usuario. |
-
-Los identificadores se representan mediante `Long`, sin añadir comportamiento de negocio al identificador. Las clases marcadas como `external reference` muestran únicamente la identidad del objeto referenciado. Una anomalía se identifica junto con el diagnóstico al que pertenece, ya que forma parte de ese agregado. Un vuelo puede contener cero imágenes antes de la captura y un diagnóstico puede carecer de resultados mientras se encuentra en procesamiento.
-
-Las tres vistas generales siguientes agrupan varios contextos para mostrar sus relaciones. La primera combina diagnósticos y reportes (core) con notificaciones (genérico). Las vistas individuales de «Diseño de clases por capas» presentan cada contexto en el orden del catálogo: core, soporte y genéricos.
+Las tres vistas generales siguientes agrupan los contextos para mostrar sus relaciones. La primera combina diagnósticos y reportes (core) con notificaciones (genérico propuesto). Las vistas individuales de «Diseño de clases por capas» presentan cada contexto siguiendo el catálogo arquitectónico.
 
 **Diagnoses Generation, Report Management y Notification Service**
 
-Esta vista muestra a `Diagnosis` como raíz del agregado que contiene los resultados del análisis, las anomalías, el mapa y la entrada del historial. `AgronomicRule` mantiene las reglas utilizadas durante el análisis. `Report` conserva las referencias a los diagnósticos incluidos mediante `diagnosisIds`, mientras que `Notification` identifica al destinatario mediante `recipientId` y relaciona los avisos de anomalías con `diagnosisId` y `anomalyId`.
+Esta vista muestra a `Diagnosis` como raíz del agregado que contiene las anomalías (`Anomaly`) y el índice promedio `Ndvi`, utilizando los contratos `IImageAnalysis`, `IMonitoringDataSource` e `IPlotAccessService`. `Report` consolida las métricas (`ReportMetrics`), la evolución NDVI (`NdviEvolutionItem`) y el rendimiento por parcela (`ReportPerformanceItem`). `Notification` (diseño propuesto) relaciona los avisos con `recipientId`, `diagnosisId` y `anomalyId`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/ClassDiagram3-updated.png" alt="Agregados de diagnósticos, reportes y notificaciones" width="1200">
 </div>
 
-**Agricultural Plot Management y Drone Management**
+**Agricultural Plot Management, Crop Management y Drone Management**
 
-`AgriculturalPlot` contiene los cultivos y el mapa de la parcela, y relaciona a los usuarios autorizados mediante `ownerId` y `memberIds`. `Drone` contiene su configuración. `FlightPlan` referencia la parcela mediante `plotId`, y `Flight` relaciona el plan y el dron mediante `flightPlanId` y `droneId`. Las imágenes capturadas pertenecen al agregado del vuelo.
+`AgriculturalPlot` y `Crop` se representan como agregados independientes en sus respectivos Bounded Contexts (`Plots` y `Crops`), reflejando la separación implementada en el backend. `Drone` encapsula `DroneSerialNumber` y `BatteryLevel`; `FlightRoute` referencia la parcela mediante `plotId` y posee `FlightParameters` y `RouteWaypoint`; `Flight` vincula `droneId`, `flightRouteId` y `plotId`; y `AerialImage` referencia el vuelo mediante `flightId`.
 
 <div align="center">
-<img src="resources/imgs/Diagrams/ClassDiagram2-updated.png" alt="Agregados de parcelas y drones" width="1200">
+<img src="resources/imgs/Diagrams/ClassDiagram2-updated.png" alt="Agregados de parcelas, cultivos y drones" width="1200">
 </div>
 
 **Subscriptions and Payment Management, Profiles and Preferences Management e IAM**
 
-`Subscription` administra la vigencia y el estado de la suscripción. Cada `Payment` conserva su propio estado y referencia la suscripción mediante `subscriptionId`. `UserProfile` relaciona los datos del perfil con `userId`. En IAM, `User` representa la identidad del usuario y `Account` administra las credenciales, la autenticación de dos factores y los códigos de recuperación. `Account.userId` relaciona ambos agregados.
+En `IAM`, el agregado implementado es `User` junto con el objeto de valor `EmailAddress` y los contratos `IHashingService` e `ITokenService`. `UserProfile`, `Subscription` y `Payment` permanecen como diseño propuesto alineado con identificadores `int` vinculados mediante `userId` y `subscriptionId`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/ClassDiagram1-updated.png" alt="Agregados de suscripciones, perfiles e IAM" width="1200">
@@ -2345,22 +2301,20 @@ Esta vista muestra a `Diagnosis` como raíz del agregado que contiene los result
 
 **Diseño de clases por capas**
 
-Las siguientes vistas representan el diseño propuesto para el backend RESTful API en ASP.NET Core. Cada diagrama presenta un caso de uso de su Bounded Context y complementa el detalle de entidades y objetos de valor de los diagramas de dominio. Las clases de infraestructura implementan los contratos de repositorio y de integración; el dominio mantiene sus reglas sin depender de Entity Framework Core ni de proveedores externos.
+Las siguientes vistas reflejan la arquitectura por capas del backend RESTful API en ASP.NET Core bajo un enfoque CQRS (`CommandService` / `QueryService`) y persistencia con `AppDbContext` sobre Entity Framework Core.
 
 | Capa | Responsabilidad | Clases y contratos |
 |---|---|---|
-| Interfaces / Presentation | Recibir solicitudes HTTP, construir comandos y devolver recursos. | Controladores, requests, resources y assemblers. |
-| Application | Coordinar el caso de uso, las consultas y las integraciones necesarias. | Servicios de aplicación, comandos y contratos de integración. |
-| Domain | Mantener el estado y las reglas del agregado y definir su contrato de persistencia. | Raíces de agregado, entidades, objetos de valor e interfaces de repositorio. |
-| Infrastructure | Implementar persistencia y comunicación con proveedores. | Repositorios, DbContext y adaptadores. |
+| Interfaces / Presentation | Recibir solicitudes HTTP, validar recursos DTO y devolver respuestas JSON. | Controladores REST (`*Controller`), recursos (`*Resource`) y assemblers (`*Assembler`). |
+| Application | Orquestar casos de uso de escritura/lectura, transacciones y fachadas ACL. | Servicios CQRS (`I*CommandService`, `I*QueryService`), comandos, queries, fachadas y contratos de integración. |
+| Domain | Mantener el estado y las reglas de negocio del agregado y definir repositorios. | Raíces de agregado, entidades, objetos de valor, enumeraciones e interfaces `I*Repository`. |
+| Infrastructure | Implementar persistencia en MySQL y adaptadores hacia servicios/simulación. | Repositorios concretos, `AppDbContext`, `UnitOfWork`, servicios de seguridad y adaptadores. |
 
-Los requests y comandos pueden conservar primitivas para representar los datos de entrada. Antes de modificar el agregado, el servicio de aplicación construye los objetos de valor correspondientes; una entrada no válida no debe persistirse. Por ejemplo, el registro de drones recibe el número de serie como texto y lo convierte en `DroneSerialNumber`. Los contratos de mapas y almacenamiento devuelven `ResourceUrl` en lugar de una cadena sin significado explícito.
-
-Los requests contienen los datos recibidos por el API; los comandos expresan la operación solicitada. Los servicios de aplicación acceden al agregado a través de su repositorio y construyen la respuesta mediante un assembler. Los recursos devueltos contienen los datos del contrato HTTP y no exponen las entidades de persistencia. En IAM, la respuesta de autenticación se obtiene mediante `AccessTokenIssuer`, sin incluir la contraseña ni su hash.
+Los controladores reciben objetos `*Resource`, los transforman en comandos o consultas mediante assemblers y delegan la ejecución a los servicios de aplicación, los cuales devuelven resultados (`Result<T>`) o colecciones de entidades antes de proyectarlas nuevamente a recursos HTTP.
 
 **Diagnoses Generation**
 
-La generación de un diagnóstico recibe el identificador de la parcela y los de las imágenes. El servicio de aplicación solicita el análisis mediante `IImageAnalysis`, coordina el agregado `Diagnosis` y utiliza `IDiagnosisRepository` para su persistencia.
+`DiagnosesController` expone el listado, consulta por ID, mapa de anomalías (`/map`) y generación de diagnósticos (`GenerateDiagnosisResource`). `DiagnosisCommandService` coordina el agregado `Diagnosis` usando `IImageAnalysis` (implementado por `SimulatedImageAnalysis`) e `IDiagnosisRepository`, junto con los contratos `IMonitoringDataSource` e `IPlotAccessService`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/diagnoses-layered-classes.png" alt="Diseño de clases por capas de Diagnoses Generation" width="1200">
@@ -2368,7 +2322,7 @@ La generación de un diagnóstico recibe el identificador de la parcela y los de
 
 **Report Management**
 
-La generación de un reporte utiliza referencias a la parcela y a sus diagnósticos. `ReportApplicationService` coordina el agregado y el almacenamiento del documento mediante `IReportStorage`.
+`ReportsController` delega las operaciones en `ReportCommandService` y `ReportQueryService`, utilizando `IReportRepository` y `AppDbContext` para persistir reportes con sus métricas, evolución NDVI y rendimiento por parcela.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/reports-layered-classes.png" alt="Diseño de clases por capas de Report Management" width="700">
@@ -2376,7 +2330,7 @@ La generación de un reporte utiliza referencias a la parcela y a sus diagnósti
 
 **Agricultural Plot Management**
 
-El registro de una parcela recibe nombre, superficie, ubicación e identificador del propietario. `AgriculturalPlotApplicationService` coordina el registro y utiliza `IPlotMapProvider` para obtener su representación geográfica.
+`PlotsController` coordina el registro y consulta de parcelas mediante `AgriculturalPlotCommandService` y `AgriculturalPlotQueryService`, exponiendo `PlotsContextFacade` como fachada ACL hacia otros contextos y persistiendo con `IAgriculturalPlotRepository`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/plots-layered-classes.png" alt="Diseño de clases por capas de Agricultural Plot Management" width="700">
@@ -2384,7 +2338,7 @@ El registro de una parcela recibe nombre, superficie, ubicación e identificador
 
 **Drone Management**
 
-El registro de un dron relaciona el dispositivo con su propietario. `DroneApplicationService` utiliza `IDroneRepository` para conservar sus datos e `IDroneGateway` para encapsular la conexión con el dispositivo.
+Los controladores `DronesController`, `FlightRoutesController`, `FlightsController` y `AerialImagesController` delegan en `IDroneCommandService` e `IDroneQueryService`, coordinando los agregados `Drone`, `FlightRoute`, `Flight` y la entidad `AerialImage` mediante sus cuatro repositorios y `DroneUnitOfWork`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/drones-layered-classes.png" alt="Diseño de clases por capas de Drone Management" width="1200">
@@ -2392,7 +2346,7 @@ El registro de un dron relaciona el dispositivo con su propietario. `DroneApplic
 
 **Subscriptions and Payment Management**
 
-La adquisición de una suscripción recibe el usuario y el tipo de plan. `SubscriptionApplicationService` coordina la vigencia y solicita la autorización de pago mediante `IPaymentGateway`.
+Diseño por capas propuesto (pendiente de implementación en el backend) alineado con las convenciones CQRS del proyecto: `SubscriptionsController` delega en `ISubscriptionCommandService` / `ISubscriptionQueryService` y utiliza `IPaymentGateway` para autorización de pagos.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/subscriptions-layered-classes.png" alt="Diseño de clases por capas de Subscriptions and Payment Management" width="700">
@@ -2400,7 +2354,7 @@ La adquisición de una suscripción recibe el usuario y el tipo de plan. `Subscr
 
 **Profiles and Preferences Management**
 
-La actualización de un perfil recibe el identificador del usuario, el teléfono y la dirección. `UserProfileApplicationService` coordina la modificación del agregado y su persistencia, sin administrar credenciales ni transacciones.
+Diseño por capas propuesto (pendiente de implementación en el backend): `UserProfilesController` delega en `IUserProfileCommandService` / `IUserProfileQueryService` para administrar datos complementarios de perfil sin gestionar credenciales.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/profiles-layered-classes.png" alt="Diseño de clases por capas de Profiles and Preferences Management" width="700">
@@ -2408,7 +2362,7 @@ La actualización de un perfil recibe el identificador del usuario, el teléfono
 
 **Notification Service**
 
-El envío de una notificación recibe el destinatario, el mensaje y las referencias al diagnóstico y a la anomalía cuando corresponden. `NotificationApplicationService` coordina el estado del aviso y utiliza `INotificationDelivery` para su entrega.
+Diseño por capas propuesto (pendiente de implementación en el backend): `NotificationsController` delega en `INotificationCommandService` / `INotificationQueryService` e interactúa con `INotificationDelivery` para el envío de avisos.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/notifications-layered-classes.png" alt="Diseño de clases por capas de Notification Service" width="700">
@@ -2416,7 +2370,7 @@ El envío de una notificación recibe el destinatario, el mensaje y las referenc
 
 **IAM — Identity and Access Management**
 
-La autenticación consulta la cuenta mediante el nombre de usuario. `ICredentialVerifier` verifica la contraseña contra el hash almacenado y `AccessTokenIssuer` produce el recurso de acceso. El repositorio mantiene separada la consulta de credenciales de la respuesta HTTP.
+`AuthenticationController` (`sign-up`, `sign-in`) y `UsersController` (`GetAll`, `GetById`, `GetCurrentUser`) delegan en `UserCommandService` y `UserQueryService`, utilizando `HashingService` (`IHashingService`), `TokenService` (`ITokenService`), `JwtAuthenticationHandler` e `IamContextFacade` sobre `UserRepository` y `AppDbContext`.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/iam-layered-classes.png" alt="Diseño de clases por capas de IAM — Identity and Access Management" width="1200">
@@ -2424,11 +2378,9 @@ La autenticación consulta la cuenta mediante el nombre de usuario. `ICredential
 
 ## 4.8. Database Design.
 
-El diseño de base de datos de SkyCrop tiene como objetivo definir la estructura necesaria para almacenar de manera persistente la información generada por los diferentes bounded contexts de la plataforma. El modelo considera la gestión de usuarios y suscripciones, parcelas agrícolas, cultivos, drones y vuelos de monitoreo, así como los diagnósticos, anomalías, reportes y notificaciones generados a partir de la información recolectada.
+El diseño de base de datos de SkyCrop define el esquema relacional en MySQL gestionado por Entity Framework Core mediante `AppDbContext` (`AppDbContextModelSnapshot`). Cada Bounded Context mantiene sus tablas con claves primarias enteras (`INT`), restricciones de unicidad (`users.email`, `drones.serial_number_key`, `flights.active_drone_id`), columnas de auditoría y tipos temporales adecuados (`DATE`, `DATETIME`, `DATETIME(6)`).
 
-Se utiliza un modelo de base de datos relacional, representando las entidades principales mediante tablas relacionadas a través de claves primarias y claves foráneas. Asimismo, se utilizan restricciones de unicidad, obligatoriedad e integridad referencial para mantener la consistencia de los datos. En las relaciones de muchos a muchos se utilizan tablas asociativas que permiten representar correctamente la participación de usuarios en parcelas y otros elementos compartidos de la plataforma.
-
-Los Database Diagrams agrupan las tablas en tres vistas de lectura que reúnen responsabilidades de distintos Bounded Contexts. La distribución del dominio se establece en el catálogo de la sección 4.6.1. Las claves foráneas y las tablas asociativas representan relaciones de persistencia; en el modelo de dominio, la comunicación entre agregados se expresa mediante identificadores.
+Las relaciones dentro de un mismo contexto utilizan claves foráneas físicas cuando corresponde (`diagnosis_anomalies`, `flight_route_waypoints`, `flights`, `aerial_images`, `ndvi_evolution_items`, `report_performance_items`), mientras que las referencias entre contextos distintos (como `plot_id` en `flight_routes`, `flights` o `diagnoses`) se modelan como referencias lógicas por identificador para preservar el desacoplamiento entre agregados.
 
 ### 4.8.1. Database Diagrams. 
 
@@ -2438,18 +2390,15 @@ Los Database Diagrams agrupan las tablas en tres vistas de lectura que reúnen r
 <img src="resources/imgs/Diagrams/DataBaseDiagram3.png" alt="DataBaseDiagram3" width="600">
 </div>
 
-Esta vista reúne Diagnoses Generation, Report Management y Notification Service. El primero conserva resultados del análisis; el segundo consolida documentos a partir de esos resultados; el tercero registra avisos derivados de eventos. Sus responsabilidades permanecen separadas. Cada sesión de monitoreo puede producir uno o más diagnósticos, los cuales contienen información sobre el estado del cultivo y pueden identificar diferentes anomalías.
-Las anomalías almacenan el tipo de problema detectado, su severidad y ubicación dentro de la parcela. Los diagnósticos también pueden producir mapas visuales, cuya ubicación en el almacenamiento externo se registra mediante terrain_maps.
-Los reportes permiten consolidar diferentes diagnósticos mediante la tabla asociativa report_diagnoses, posibilitando la generación de reportes históricos y estacionales. Finalmente, notifications registra los avisos enviados a los usuarios como consecuencia de anomalías detectadas u otros eventos relevantes de la plataforma.
+Esta vista reúne las tablas implementadas de Diagnoses Generation y Report Management junto con la tabla propuesta para Notification Service. En `diagnoses` se registran el escenario, origen, fechas de monitoreo/generación, observaciones, `average_ndvi` y la lista serializada `image_ids`, poseyendo sus anomalías en `diagnosis_anomalies`. Por su parte, `reports` almacena los metadatos y métricas globales del reporte (`flights`, `alerts`, `average_ndvi`, `area_hectares`), y posee las tablas de detalle `ndvi_evolution_items` y `report_performance_items`. La tabla `notifications` permanece planificada para avisos asociados a diagnósticos y anomalías.
 
-**Agricultural Plot Management y Drone Management**
+**Agricultural Plot Management, Crop Management y Drone Management**
 
 <div align="center">
 <img src="resources/imgs/Diagrams/DataBaseDiagram2.png" alt="DataBaseDiagram2" width="600">
 </div>
 
-Esta vista reúne Agricultural Plot Management y Drone Management. El primero persiste parcelas, cultivos y colaboración; el segundo conserva drones, configuraciones, rutas, vuelos e imágenes capturadas. Son contextos separados que se relacionan mediante referencias a la parcela. La relación entre usuarios y parcelas se representa mediante la tabla asociativa plot_users, permitiendo que una parcela pueda ser administrada colaborativamente por diferentes agricultores o agrónomos.
-Asimismo, cada dron puede almacenar una configuración asociada y ejecutar diferentes vuelos utilizando rutas previamente definidas para una parcela. Cada ejecución se registra mediante flights, permitiendo conservar su estado y tiempos de ejecución. Finalmente, las imágenes capturadas durante cada vuelo son registradas mediante aerial_images, almacenando además la referencia hacia el archivo correspondiente en el almacenamiento externo.
+Esta vista muestra el esquema implementado para `Plots`, `Crops` y `Drones`. `agricultural_plots` y `crops` residen como tablas independientes en sus respectivos contextos. En el módulo de drones, `drones` conserva las unidades y su número de serie único (`serial_number_key`), `flight_routes` almacena los parámetros de vuelo y posee sus puntos geográficos en `flight_route_waypoints`, `flights` relaciona `drone_id` y `flight_route_id` con `plot_id` (lógico) y `active_drone_id`, y `aerial_images` registra las capturas asociadas a cada vuelo.
 
 **Subscriptions and Payment Management, Profiles and Preferences Management e IAM**
 
@@ -2457,7 +2406,8 @@ Asimismo, cada dron puede almacenar una configuración asociada y ejecutar difer
 <img src="resources/imgs/Diagrams/DataBaseDiagram1.png" alt="DataBaseDiagram1" width="600">
 </div>
 
-Esta vista reúne persistencia de tres contextos distintos: IAM administra identidades y recuperación de acceso; Profiles and Preferences Management mantiene perfiles; Subscriptions and Payment Management administra planes, suscripciones y pagos. Las referencias al usuario relacionan estos contextos sin fusionar sus responsabilidades. La tabla users constituye la entidad principal, mientras que user_profiles permite separar los datos adicionales del perfil. Las suscripciones se relacionan con subscription_plans, permitiendo mantener los diferentes planes disponibles sin duplicar sus características en cada suscripción. Finalmente, payments conserva las transacciones relacionadas con cada suscripción y recovery_codes permite soportar el proceso de recuperación de cuenta.
+Esta vista reúne la tabla `users` implementada en `IAM` (`id`, `name`, `email`, `password_hash`, `created_at`, `updated_at`) junto con las tablas propuestas pendientes de implementación para perfiles (`user_profiles`) y suscripciones/pagos (`subscription_plans`, `subscriptions`, `payments`), todas estandarizadas con claves `INT` para mantener compatibilidad referencial con `users`.
+
 
 <div style="page-break-after: always;"></div>
 
@@ -2528,6 +2478,7 @@ En esta sección, el equipo establece los medios y esquemas de organización par
 *   **Informe (skycrop-report):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-report
 *   **Landing Page (skycrop-website):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website
 *   **Aplicación web (skycrop-webapp):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp
+*   **Backend RESTful API (skycrop-platform):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform
 *   **Mock API (skycrop-mock-api):** https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-mock-api
 
 **Flujo de Trabajo (Workflow): GitFlow**
@@ -3626,6 +3577,10 @@ El sprint backlog 3 muestra las tareas que el equipo va a realizar para el desar
 
 Enlace al tablero en Trello del Sprint Backlog 3: [https://trello.com/b/VkrnAQuf](https://trello.com/b/VkrnAQuf)
 
+<div align="center">
+<img src="resources/imgs/chapter_5/sprint-3-backlog-trello.png" alt="Sprint 3 Backlog - Trello" width="700">
+</div>
+
 A continuación se presenta la tabla del sprint backlog 3 con cada tarea relacionada a las technical stories.
 
 <div align="center">
@@ -3730,6 +3685,540 @@ Asimismo, mediante la sección **Insights**, se analizó la actividad general de
 </div>
 
 En conclusión, las herramientas de GitHub facilitaron el monitoreo de las contribuciones y la evolución del proyecto durante el Sprint 3, proporcionando información relevante sobre la participación del equipo y el avance de las actividades de desarrollo.
+
+<div style="page-break-after: always;"></div>
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4.
+
+El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (Release Review), incorporando el Bounded Context de **IAM** con autenticación JWT Bearer en el backend `.NET 10`, el Bounded Context de **Subscriptions** con pasarela de pagos **PayPal Sandbox REST API v2**, su integración en la aplicación web Vue (`skycrop-webapp`) mediante `@paypal/paypal-js`, la expansión completa de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y reglas de transición de estado en todos los contextos implementados de `skycrop-platform`, el soporte de diagnósticos simulados autónomos y la preparación del despliegue contenedorizado con documentación OpenAPI / Scalar.
+
+| **Sprint #** | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| **Date** | 2026-11-16 |
+| **Time** | 14:00 PM |
+| **Location** | Reunión virtual mediante Discord |
+| **Prepared By** | Jonseck Choque, Oliver |
+| **Attendees (to planning meeting)** | Jonseck Choque, Oliver / Castillo Guevara, Mathias Alejandro |
+| **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, la gestión real de suscripciones y pasarela de pagos, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
+| **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` y el módulo transaccional de `Subscriptions` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
+| **Sprint Goal & User Stories** | |
+| **Sprint 4 Goal** | **Nuestro enfoque está en** implementar los contextos `IAM` (JWT Bearer) y `Subscriptions` (planes, suscripciones y pasarela de pagos PayPal Sandbox) en el backend, integrarlos con la aplicación web Vue, completar las operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y diagnósticos autónomos en todos los contextos implementados del API RESTful, y preparar el despliegue contenedorizado con documentación OpenAPI/Scalar.<br>**Creemos que esto entrega** una solución segura, completa, comercializable y consistente para agricultores, ingenieros agrónomos y desarrolladores que consumen los servicios de SkyCrop.<br>**Esto será confirmado cuando** los usuarios puedan registrarse e iniciar sesión obteniendo un token JWT consumido automáticamente por `skycrop-webapp`, gestionar sus suscripciones y pagos mediante PayPal Sandbox, y todos los controladores REST (`Authentication`, `Users`, `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `AerialImages`, `Diagnoses`, `Reports`, `Subscription Plans`, `Subscriptions` y `Payments`) respondan conforme a sus contratos OpenAPI/Scalar y validaciones de dominio. |
+| **Sprint 4 Velocity** | 24 Story Points (referencia del Sprint 3) |
+| **Sum of Story Points** | 40 Story Points |
+
+La selección del Sprint 4 comprende diez historias del Product Backlog (Sección 3.3): `US-01` (2), `US-02` (2), `US-06` (3), `US-07` (5), `TS-07` (3), `TS-01` (5), `TS-02` (5), `TS-04` (5), `TS-05` (5) y `TS-03` (5), que totalizan **40 Story Points**. El valor de **24 Story Points** registrado como *Sprint 4 Velocity* corresponde a la referencia de capacidad proveniente del Sprint 3; el alcance seleccionado supera dicha referencia debido al cierre integral de operaciones CRUD, autenticación JWT y pasarela de pagos requeridas para la entrega final.
+
+**Resumen de estimaciones del Sprint 4**
+
+| Concepto | Valor | Interpretación |
+| :--- | :--- | :--- |
+| Capacidad de referencia | 24 Story Points | Referencia heredada de la planificación del Sprint 3. |
+| Historias seleccionadas | 10 (`US-01`, `US-02`, `US-06`, `US-07`, `TS-01` a `TS-05`, `TS-07`) | Cobertura de autenticación JWT, usuarios, suscripciones/pagos PayPal y contratos CRUD completos del API. |
+| Suma del alcance seleccionado | 40 Story Points | 2 + 2 + 3 + 5 + 3 + 5 + 5 + 5 + 5 + 5. |
+| Tareas planificadas | 23 (`UT-01` a `UT-19` y `TG-01` a `TG-04`) | 19 tareas vinculadas a historias y 4 tareas transversales de despliegue, landing y documentación. |
+| Esfuerzo estimado | 87 horas-persona | 75 horas-persona en historias y 12 en tareas generales; no equivale a tiempo cronometrado. |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators.
+
+A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para los aspectos clave abordados durante el Sprint 4.
+
+| Team Member (Last Name, First Name) | GitHub Username | Frontend (Vue)<br>Leader (L) / Collaborator (C) | Backend (.NET RESTful API)<br>Leader (L) / Collaborator (C) | Integración & Pruebas<br>Leader (L) / Collaborator (C) | Project Documentation<br>Leader (L) / Collaborator (C) | Software Deployment<br>Leader (L) / Collaborator (C) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Jonseck Choque, Oliver | Olizzy-upc | C | L | L | L | L |
+| Castillo Guevara, Mathias Alejandro | mathias9939 | L | L | L | C | C |
+
+#### 5.2.4.3. Sprint Backlog 4.
+
+El Sprint Backlog 4 descompone las User Stories y Technical Stories seleccionadas en tareas técnicas concretas que trazan directamente los cambios implementados en `skycrop-platform`, `skycrop-webapp`, `skycrop-website` y `skycrop-report`.
+
+**Enlace al tablero general del Product Backlog en Trello:** [https://trello.com/b/L5lihF6B](https://trello.com/b/L5lihF6B)
+
+<!-- Si el equipo creó un tablero específico para el Sprint 4 en Trello, reemplazar el enlace anterior y habilitar la captura siguiente:
+<div align="center">
+<img src="resources/imgs/chapter_5/sprint-4-backlog-trello.png" alt="Sprint 4 Backlog - Trello" width="700">
+</div>
+-->
+
+A continuación, se presenta la tabla de control de estado del Sprint Backlog 4. La suma del esfuerzo estimado asciende a **87 horas-persona** (75 horas-persona en tareas `UT-01` a `UT-19` y 12 horas-persona en tareas generales `TG-01` a `TG-04`). El estado `Done` remite a los entregables verificables en los repositorios documentados en las secciones 5.2.4.4 a 5.2.4.7.
+
+<div align="center">
+<table border="1">
+  <tr>
+    <th>Sprint #</th>
+    <th colspan="7">Sprint 4</th>
+  </tr>
+
+  <tr>
+    <th colspan="2">User Story</th>
+    <th colspan="6">Work Item / Task</th>
+  </tr>
+
+  <tr>
+    <th>Story ID</th>
+    <th>Story Title</th>
+    <th>Task ID</th>
+    <th>Task Title</th>
+    <th>Task Description</th>
+    <th>Estimation (hours)</th>
+    <th>Assigned To</th>
+    <th>Status</th>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-01</td>
+    <td rowspan="2">Registro de cuenta de usuario</td>
+    <td>UT-01</td>
+    <td>Implementar dominio y comando de registro IAM</td>
+    <td>Crear agregado <code>User</code>, objeto de valor <code>EmailAddress</code>, evento <code>UserRegisteredEvent</code>, catálogo <code>IamErrors</code>, comando <code>SignUpCommand</code>, servicio de hashing BCrypt y lógica de registro en <code>UserCommandService</code>.</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-02</td>
+    <td>Integrar registro de usuario con la API en la webapp</td>
+    <td>Conectar <code>session.store.js</code> con <code>IamApi.signUp</code> hacia <code>POST /api/v1/authentication/sign-up</code>, guardando el token JWT y mapeando errores HTTP 400 y 409.</td>
+    <td>3</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-02</td>
+    <td rowspan="2">Inicio de sesión</td>
+    <td>UT-03</td>
+    <td>Implementar comando de inicio de sesión y emisión de JWT</td>
+    <td>Implementar <code>SignInCommand</code>, servicio <code>TokenService</code> para firma y validación de JWT, y controlador <code>AuthenticationController</code> (<code>POST /sign-up</code> y <code>POST /sign-in</code>).</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-04</td>
+    <td>Implementar sesión con token Bearer e i18n en la webapp</td>
+    <td>Crear <code>token-storage.js</code>, adjuntar automáticamente el encabezado <code>Authorization: Bearer</code> en <code>BaseApi</code>, gestionar expiración de sesión (8 h) en <code>session.store.js</code> y añadir mensajes EN/ES para recuperación no disponible.</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-07</td>
+    <td rowspan="2">Servicio de autenticación</td>
+    <td>UT-05</td>
+    <td>Configurar esquema JWT Bearer y middleware de autorización</td>
+    <td>Implementar <code>TokenSettings</code>, <code>JwtAuthenticationHandler</code> y registrar autenticación/autorización e inyección de dependencias de IAM en <code>Program.cs</code>.</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-06</td>
+    <td>Documentar seguridad Bearer en OpenAPI y pruebas HTTP</td>
+    <td>Registrar <code>BearerSecuritySchemeTransformer</code> en OpenAPI/Scalar y actualizar <code>README.md</code> y <code>GreenTech.SkyCrop.Platform.http</code> con ejemplos de <code>sign-up</code>, <code>sign-in</code> y <code>/users/me</code>.</td>
+    <td>2</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-01</td>
+    <td rowspan="2">Manejo de datos de usuarios</td>
+    <td>UT-07</td>
+    <td>Implementar persistencia de usuarios y fachada ACL</td>
+    <td>Configurar mapeo EF Core de la tabla <code>users</code>, generar migración, implementar <code>UserRepository</code>, <code>UserQueryService</code> y fachada <code>IamContextFacade</code>.</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-08</td>
+    <td>Exponer endpoints protegidos de usuarios y compatibilidad de perfiles</td>
+    <td>Implementar <code>UsersController</code> con <code>[Authorize]</code> (<code>GET /users</code>, <code>GET /users/{id}</code>, <code>GET /users/me</code>) y proteger consultas/actualizaciones de 2FA en <code>profiles-api.js</code> frente a respuestas 404/405.</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-02</td>
+    <td rowspan="2">Manejo de datos de parcelas</td>
+    <td>UT-09</td>
+    <td>Completar actualización y eliminación en Plots</td>
+    <td>Agregar <code>UpdatePlotCommand</code>, <code>DeletePlotCommand</code>, <code>UpdatePlotResource</code> y exponer <code>PUT</code>/<code>PATCH /api/v1/plots/{id}</code> y <code>DELETE /api/v1/plots/{id}</code> en <code>PlotsController</code>.</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-10</td>
+    <td>Completar CRUD, filtro por parcela y progreso de cultivos</td>
+    <td>Implementar <code>PUT /api/v1/crops/{cropId}</code>, <code>PATCH /api/v1/crops/{cropId}</code> (progreso monotónico <code>Active</code> → <code>In_Progress</code> → <code>Completed</code>), <code>DELETE /api/v1/crops/{cropId}</code>, filtro <code>?plotId=</code> en <code>GET /crops</code> y mensajes localizados.</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-04</td>
+    <td rowspan="2">Manejo de datos de drones</td>
+    <td>UT-11</td>
+    <td>Completar reemplazo y eliminación en Drones y FlightRoutes</td>
+    <td>Implementar <code>PUT</code>/<code>DELETE /api/v1/drones/{id}</code> y completar <code>GET /{id}</code>, <code>POST</code>, <code>PUT</code> y <code>DELETE</code> en <code>FlightRoutesController</code> (rutas <code>/flight-routes</code> y <code>/flightRoutes</code>).</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-12</td>
+    <td>Completar ciclo de vida y CRUD en Flights</td>
+    <td>Reemplazar cancelación simple por <code>ChangeFlightStatusCommand</code> (<code>PATCH /api/v1/flights/{id}</code> con estados <code>IN_PROGRESS</code>, <code>COMPLETED</code>, <code>CANCELLED</code>), agregar reprogramación <code>PUT /api/v1/flights/{id}</code> y <code>DELETE /api/v1/flights/{id}</code>.</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">TS-05</td>
+    <td rowspan="2">Solicitud de procesamiento de imágenes</td>
+    <td>UT-13</td>
+    <td>Habilitar diagnósticos simulados autónomos y migración EF</td>
+    <td>Permitir la generación de diagnósticos simulados sin referencias obligatorias a parcela/vuelo y migrar las columnas opcionales de <code>PlotId</code> y <code>FlightId</code> en la base de datos.</td>
+    <td>5</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-14</td>
+    <td>Completar actualización de observaciones y eliminación de diagnósticos</td>
+    <td>Implementar <code>UpdateDiagnosisCommand</code> (<code>PUT</code>/<code>PATCH /api/v1/diagnoses/{id}</code> solo para diagnósticos <code>COMPLETED</code>) y <code>DeleteDiagnosisCommand</code> (<code>DELETE /api/v1/diagnoses/{id}</code> con validación de conflicto 409 si está en proceso).</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TS-03</td>
+    <td>Manejo de reportes</td>
+    <td>UT-15</td>
+    <td>Completar edición de metadatos y eliminación de reportes</td>
+    <td>Implementar <code>UpdateReportCommand</code> (<code>PUT</code>/<code>PATCH /api/v1/reports/{reportId}</code> para título/propietario preservando snapshot inmutable) y <code>DeleteReportCommand</code> (<code>DELETE /api/v1/reports/{reportId}</code>).</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-06</td>
+    <td rowspan="2">Adquisición de suscripciones</td>
+    <td>UT-16</td>
+    <td>Implementar dominio, persistencia y endpoints de planes y suscripciones</td>
+    <td>Crear agregados <code>SubscriptionPlan</code> y <code>Subscription</code>, objetos de valor <code>SubscriptionStatus</code>, configuración EF Core y semilla USD (Starter, Pro, Enterprise), repositorios, servicios CQRS y controladores <code>SubscriptionPlansController</code> y <code>SubscriptionsController</code> (<code>GET /subscription-plans</code>, <code>GET /subscriptions</code>, <code>POST /subscriptions/{id}/cancel</code>).</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-17</td>
+    <td>Migrar tablas de suscripciones y pagos y configurar DI</td>
+    <td>Registrar configuración de modelo y migración EF Core para <code>subscription_plans</code>, <code>subscriptions</code> y <code>payments</code>, y habilitar el contexto <code>Subscriptions</code> en <code>Program.cs</code> y <code>ServiceCollectionExtensions</code>.</td>
+    <td>3</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-07</td>
+    <td rowspan="2">Pagar la suscripción con tarjeta</td>
+    <td>UT-18</td>
+    <td>Implementar agregado Payment, cliente PayPal REST v2 y PaymentsController</td>
+    <td>Crear agregado <code>Payment</code>, <code>PaymentStatus</code>, <code>PayPalSettings</code>, <code>PayPalTokenCache</code>, cliente <code>PayPalGateway</code> REST API v2, <code>PaymentCommandService</code>, <code>PaymentQueryService</code> y <code>PaymentsController</code> (<code>GET /payments</code>, <code>POST /payments/paypal/orders</code>, <code>/capture</code>, <code>/cancel</code>).</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-19</td>
+    <td>Integrar PayPal Sandbox SDK y checkout en la webapp</td>
+    <td>Instalar <code>@paypal/paypal-js</code>, configurar <code>VITE_PAYPAL_CLIENT_ID</code> y rutas en <code>.env</code>, implementar <code>paypal-gateway.js</code>, actualizar <code>subscriptions-api.js</code> y <code>subscriptions.store.js</code>, renderizar los botones PayPal Smart Payment Buttons en <code>subscriptions.vue</code> y añadir traducciones EN/ES.</td>
+    <td>3</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="4">General</td>
+    <td rowspan="4">Despliegue, Landing Page y Documentación</td>
+    <td>TG-01</td>
+    <td>Contenedorizar backend y ajustar configuración de despliegue</td>
+    <td>Añadir <code>Dockerfile</code> multi-stage para .NET 10, <code>docker-compose.prod.yml</code> y actualizar <code>Program.cs</code> con <code>UseForwardedHeaders</code>, migraciones automáticas y exposición de Scalar/OpenAPI.</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-02</td>
+    <td>Configurar entorno de desarrollo local en la webapp y verificar producción</td>
+    <td>Configurar <code>.env.development</code> apuntando a <code>http://localhost:5231/api/v1</code> y comprobar la disponibilidad HTTP 200 de la aplicación web en Vercel.</td>
+    <td>2</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-03</td>
+    <td>Actualizar Landing Page y publicar en GitHub Pages</td>
+    <td>Incorporar íconos de redes sociales y actualizar los enlaces embebidos de videos de producto en <code>skycrop-website</code>, integrando a <code>main</code>.</td>
+    <td>2</td>
+    <td>Jonseck Choque, Oliver</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>TG-04</td>
+    <td>Actualizar diagramas y documentación del Sprint 4</td>
+    <td>Sincronizar diagramas de clases/BD (secciones 4.7 y 4.8) con el backend implementado y completar las secciones 5.2.4.1 a 5.2.4.8 del informe.</td>
+    <td>4</td>
+    <td>Jonseck Choque, Oliver / Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+</table>
+</div>
+
+#### 5.2.4.4. Development Evidence for Sprint Review.
+
+Durante el Sprint 4 (del **16 de noviembre al 1 de diciembre de 2026**), el equipo GreenTech consolidó los tres productos de software del ecosistema SkyCrop:
+
+- **Web Services (`skycrop-platform`):** se integraron **131 commits directos y 8 merges** posteriores al lanzamiento `v1.0.0` sobre `develop`, abarcando cinco bloques principales: (1) generación de diagnósticos simulados autónomos con migración EF Core (`feature/diagnoses-standalone`), (2) empaquetado Docker y preparación productiva en `Program.cs` (`feature/deployment`, `hotfix/azure`), (3) implementación completa del Bounded Context **IAM** con hashing BCrypt, emisión/validación de tokens JWT Bearer, `AuthenticationController`, `UsersController` protegido y seguridad Bearer en OpenAPI/Scalar, (4) expansión integral de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y validaciones de estado en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), y (5) implementación completa del Bounded Context **Subscriptions** con planes en USD (`Starter`, `Pro`, `Enterprise`), ciclo de vida de suscripciones, cliente **PayPal Sandbox REST API v2** (`PayPalGateway` + `PayPalTokenCache`) y controladores `SubscriptionPlansController`, `SubscriptionsController` y `PaymentsController`.
+- **Web Application (`skycrop-webapp`):** se incorporaron **13 commits** posteriores al release `2.0.0` sobre `develop`: 8 commits para conectar el flujo de acceso de la aplicación Vue con el backend IAM (`IamApi`, `token-storage.js`, interceptor `Authorization: Bearer` en `BaseApi`, 2FA en `profiles-api.js`, i18n EN/ES y `.env.development`) y 5 commits para integrar la pasarela de pagos **PayPal Sandbox** (`@paypal/paypal-js`, `paypal-gateway.js`, actualización de `subscriptions-api.js` y `subscriptions.store.js`, renderizado de *PayPal Smart Payment Buttons* en `subscriptions.vue` y traducciones EN/ES).
+- **Landing Page (`skycrop-website`):** se integraron **4 commits** posteriores a `release/3.0.0` (PR #5 y PR #6) añadiendo íconos de redes sociales y actualizando los enlaces de videos demostrativos embebidos en `index.html`, publicados automáticamente en GitHub Pages.
+
+**Repositorios de evidencia:**
+- **Web Services (Backend):** [https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform)
+- **Web Application (Frontend):** [https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp)
+- **Landing Page:** [https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website)
+
+**Tabla. Development Evidence for Sprint Review - Sprint 4**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `feature/diagnoses-standalone` | [`cdd5c94`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/cdd5c940349e2c87dee16cfbce91d065a8814655) | `feat(diagnoses): generate standalone simulations without external references` | Permite generar diagnósticos simulados independientes indicando únicamente el escenario (`HEALTHY`, `WATER_STRESS`, `PEST`), sin exigir referencias previas a parcela o vuelo. | `15/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `feature/diagnoses-standalone` | [`33071cd`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/33071cd8153735a38f47f028adb48706cd2124dd) | `feat(diagnoses): migrate optional plot and flight references` | Añade la migración de Entity Framework Core que vuelve opcionales las referencias `PlotId` y `FlightId` en la tabla de diagnósticos (integrada a `develop` el 18/11/2026 en `b45bd33`). | `15/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `feature/deployment` | [`d7c410f`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d7c410ff1a8faf8e880caeb95d308ea563848172) | `fix: update program cs for deployment` | Actualiza `Program.cs` incorporando `UseForwardedHeaders`, migración automática al arrancar, expansión de variables de entorno en la cadena de conexión y exposición de `/openapi/v1.json` y `/scalar`. | `18/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `feature/deployment` | [`d4a8830`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d4a883002e55f708ad0bd569bd32395bbd0a1bc4) | `feat: add dockerfile` | Agrega el `Dockerfile` multi-stage con `mcr.microsoft.com/dotnet/sdk:10.0` y `aspnet:10.0`, compilando en modo Release y exponiendo el puerto `8080`. | `18/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `feature/deployment` | [`e779648`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/e779648062fef549cb54a03f267b5dc7f0042945) | `feat: add docker compose production file` | Incorpora `docker-compose.prod.yml` definiendo el servicio `api` (`skycrop-platform-wa:1.0.0`) y la inyección de variables de entorno de MySQL y JWT (integrado en `61b28cd` el 19/11/2026). | `18/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`1edd19d`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/1edd19df76d6676dc16f918f47dd5f745a5ecc90) | `feat(iam): add User aggregate root with validation and domain event` | Implementa el agregado raíz `User` del Bounded Context IAM con validaciones de nombre/correo/hash y emisión del evento de dominio `UserRegisteredEvent`. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`fd178e0`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/fd178e06fa98adbb1a52a70d180354920b5a4edd) | `feat(iam): implement BCrypt password hashing service` | Implementa el servicio de cifrado y verificación de contraseñas con BCrypt para evitar el almacenamiento en texto plano. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`1fe1fa7`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/1fe1fa795940a4dad6a653f79d5b8d081608f000) | `feat(iam): implement JWT TokenService for signing and validating tokens` | Implementa la generación y validación de tokens JWT firmados simétricamente con clave configurable mediante `TokenSettings`. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`41ab0b2`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/41ab0b2df98e9d595900e65de49c42a549f2fe94) | `feat(iam): add JwtAuthenticationHandler bearer authentication scheme` | Agrega el manejador de autenticación Bearer JWT para validar encabezados `Authorization` y construir el `ClaimsPrincipal` del usuario autenticado. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`a09d463`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/a09d463af2cf28864493d6c993797ee09db6fee1) | `feat(iam): add AuthenticationController with sign-up and sign-in endpoints` | Expone los endpoints públicos `POST /api/v1/authentication/sign-up` y `POST /api/v1/authentication/sign-in` devolviendo `AuthenticatedUserResource` con token JWT. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`7bf9a5d`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/7bf9a5dbe7bea49729e7e1f279ef361f789615fb) | `feat(iam): add UsersController with authorized user query endpoints` | Expone `GET /api/v1/users`, `GET /api/v1/users/{id}` y `GET /api/v1/users/me` protegidos mediante `[Authorize]` y respuestas ProblemDetails ante `401`/`404`. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`86454ef`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/86454ef4006030dac2af6d66b8dd426b4cd9460e) | `feat(iam): wire IAM DI registration, DbContext mapping and EF migration` | Registra los servicios de IAM en el contenedor de dependencias, añade la entidad `User` a `AppDbContext` y crea la migración de base de datos para la tabla `users`. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`ffb05da`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ffb05daf52fcb0f0fb5c00fc573c1571aa5a4b12) | `feat(iam): enable IAM context and auth middleware in Program and dev settings` | Activa `AddIamContext`, `BearerSecuritySchemeTransformer`, `UseAuthentication()` y `UseAuthorization()` en `Program.cs` junto con configuración de desarrollo. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`a16be89`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/a16be89d11b68727acaca1e6668b80a46dc51b8a) | `docs(iam): document IAM endpoints in README and HTTP test file` | Documenta los endpoints de autenticación y usuarios en `README.md` y agrega solicitudes de prueba listas para ejecutar en `GreenTech.SkyCrop.Platform.http`. | `27/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`9bf879a`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/9bf879a66afa82d1a7deeecb758a152e2016b9d0) | `feat(plots): updated plot command from resource and plots controller.` | Incorpora las operaciones `PUT`/`PATCH /api/v1/plots/{id}` y `DELETE /api/v1/plots/{id}` con manejo estructurado de errores de dominio. | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`cc41ca8`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/cc41ca825e91314d4196f3acd5144844159f96b2) | `feat(crops): updated crop resources, assemblers and controller.` | Completa `PUT`, `PATCH` (avance de etapa y estado `Active` → `In_Progress` → `Completed`), `DELETE` y filtro `?plotId=` en `CropsController`. | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`0de943a`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/0de943a0d6feaaf61fd3a8209880857e822180db) | `feat(diagnosis): update controller.` | Agrega `PUT`/`PATCH /api/v1/diagnoses/{id}` (edición de observaciones en diagnósticos `COMPLETED`) y `DELETE /api/v1/diagnoses/{id}` con validación de estado en curso (`409 Conflict`). | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`e099e27`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/e099e276cd59fb5e414f29ec59f7c319e4359e70) | `feat(reports): update reports controller.` | Incorpora `PUT`/`PATCH /api/v1/reports/{reportId}` para modificar título/propietario sin alterar el snapshot consolidado y `DELETE /api/v1/reports/{reportId}`. | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`f8a912b`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/f8a912b870a9b68c19ba1fbeb09fbb3bd9699efa) | `feat(drones): update drones, flight routes and flights controller.` | Completa `PUT` y `DELETE` en drones, rutas de vuelo y vuelos, además de transiciones de estado `PATCH` (`IN_PROGRESS`, `COMPLETED`, `CANCELLED`) en `FlightsController`. | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`13b2a79`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/13b2a79783c7266140860d469b815bbe3967d0ad) | `Merge pull request #6 from .../hotfix` | Consolida en `develop` la expansión completa de operaciones CRUD en los cinco contextos de negocio (79 archivos modificados, +1 413 / -129 líneas). | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`315d2e2`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/315d2e2fb10f9947c10e988927004308a7c7abee) | `feat(crops): add crop plot_id migration` | Agrega la migración EF Core para la clave foránea opcional `plot_id` en la tabla de cultivos (`crops`). | `30/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d52c7d1`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d52c7d16b690e200df39dc14443dc6138b89a701) | `fix(program): enable OpenAPI in production` | Habilita la generación de OpenAPI/Scalar y configuración Docker Compose (`b70d41d`, integrados vía PR #7 y PR #11) en entornos productivos. | `30/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d25d063`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d25d0639fecd2e49d9fb97c95e21bb3f4b7b9d14) | `feat(subscriptions): add Subscription aggregate root` | Implementa los agregados raíz `SubscriptionPlan`, `Subscription` (`d25d063`) y `Payment` (`427b38c`) junto con sus objetos de valor y eventos de ciclo de vida. | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`40f8f62`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/40f8f62d108176c5649ecdb67f5778d3e832d755) | `feat(subscriptions): implement PayPalGateway REST API v2 client` | Implementa el cliente HTTP hacia PayPal Sandbox REST API v2 con caché singleton de tokens OAuth (`f2a4b71`) y servicios `SubscriptionCommandService` (`ef4f5e1`) y `PaymentCommandService` (`0cb6d49`). | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`ed2d630`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ed2d630a3393f141dda042fc52fae51ae6a05d8a) | `feat(subscriptions): add EF Core entity configuration and USD plan seed` | Configura las tablas `subscription_plans`, `subscriptions` y `payments` en MySQL con datos semilla USD (`Starter`, `Pro`, `Enterprise`) y su migración EF Core (`cbe3dbe`). | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`64a6c47`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/64a6c477ee2c7a1149c411651ec3115ddbe17327) | `feat(subscriptions): add PaymentsController` | Expone `SubscriptionPlansController` (`72a0e8b`), `SubscriptionsController` (`efa5bf7`) y `PaymentsController` (`64a6c47`) y registra el contexto en `Program.cs` (`62a0223`). | `01/12/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a68c8f9`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a68c8f9d6d4553d41c25612c98a0ed79ed859bca) | `feat(iam): add session token storage helpers` | Crea `token-storage.js` para leer, escribir y depurar de forma segura la sesión y el token JWT en el almacenamiento del navegador. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a4ea61c`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a4ea61c995561851125ca97754b0240bb77a3580) | `feat(iam): add IAM API client for authentication and users` | Implementa `IamApi` (`src/iam/infrastructure/iam-api.js`) consumiendo `/authentication/sign-up`, `/authentication/sign-in`, `/users/me` y `/users/{id}`. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`893a12a`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/893a12a53dbe74fc01feee7f0aa8dcb6687763e2) | `feat(shared): attach bearer token in BaseApi requests` | Añade un interceptor de solicitudes en Axios dentro de `BaseApi` que adjunta automáticamente `Authorization: Bearer <token>` cuando existe sesión activa. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`3c7f67a`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/3c7f67a6f3b50de055ec61331d23c5748f6873fc) | `feat(iam): integrate IAM API and token-based session in store` | Conecta `useSessionStore` con `IamApi`, incorpora expiración automática de sesión (8 h), validación de correo/contraseña y manejo de respuestas `400`/`401`/`409`. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`b62b580`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/b62b580688b884639fb798e94a1069d48d67da91) | `fix(profiles): handle two-factor endpoints safely against backend API` | Maneja de forma segura las respuestas `404`/`405` en `profiles-api.js` cuando se consulta o actualiza el indicador 2FA frente al backend `.NET`. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`6eed571`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/6eed5712cf6621b9e1e210eef7d1b5274de1c9cd) | `feat(i18n): add Spanish message for unavailable password recovery` | Incorpora el mensaje localizado en español (complementando `34fb2a1` en inglés) cuando se invoca recuperación de contraseña aún no expuesta por el backend. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`e0e8bcc`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/e0e8bcc442d68c0d1050180ee03685c124aa25ff) | `chore(env): configure local backend API URL for development` | Configura `.env.development` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1` para pruebas integradas entre la webapp Vue y `skycrop-platform`. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`7b4675b`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/7b4675bc38164dd47f3407a1e3e0893b1c42b2fb) | `chore(deps): add @paypal/paypal-js SDK dependency` | Instala el SDK oficial `@paypal/paypal-js` y configura `VITE_PAYPAL_CLIENT_ID` y rutas de suscripciones/pagos en `.env` (`b11fc54`). | `01/12/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`f4fdb94`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/f4fdb94fc309ccc962eea1755bcdf02031de35fb) | `feat(subscriptions): integrate PayPal Sandbox gateway, API client, and store` | Crea `paypal-gateway.js` y conecta `SubscriptionsApi` (heredando de `BaseApi`) y `useSubscriptionsStore` con órdenes PayPal (`create`, `capture`, `cancel`) y cancelación de suscripciones. | `01/12/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`486eca0`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/486eca0fbe28dee1ba347fb18ef5c49a9d7f76d4) | `feat(ui): render PayPal Smart Payment Buttons in subscription checkout` | Renderiza los *PayPal Smart Payment Buttons* en `subscriptions.vue` con confirmación de plan e importe, y añade traducciones EN/ES para el flujo de checkout (`6ee01c9`). | `01/12/2026` |
+| [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `hotfix` | [`21b4954`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/21b49541358a7276c37522887eb03496283c1c91) | `feat: add social media logos` | Incorpora íconos oficiales de redes sociales en la landing page institucional de SkyCrop. | `28/11/2026` |
+| [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `hotfix` | [`84dc7e7`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/84dc7e79c46c95e86e1cd7ae2396fb46f047e42e) | `feat: add new video links.` | Actualiza los enlaces de YouTube embebidos en `index.html` con las versiones vigentes de los videos demostrativos del producto. | `30/11/2026` |
+| [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `main` | [`c0b96dd`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/c0b96dda26bf2dbc5c3b393cd9c77fbbc0e47a43) | `Merge pull request #6 from .../develop` | Integra en `main` los ajustes finales de la landing page y dispara su publicación en GitHub Pages. | `30/11/2026` |
+
+#### 5.2.4.5. Execution Evidence for Sprint Review.
+
+En el Sprint 4 se verificaron los flujos funcionales integrados entre la aplicación web Vue (`skycrop-webapp`), el servicio RESTful `.NET 10` (`skycrop-platform`) y la Landing Page (`skycrop-website`). La navegación de la aplicación web está controlada por `router.js` y `sessionRedirect` (`navigation-policy.js`), restringiendo el acceso al espacio de trabajo (`/home`, `/plots`, `/plots/:id/crops`, `/drones`, `/diagnoses`, `/reports`, `/profiles`, `/settings`, `/notifications`, `/subscriptions`) hasta contar con una sesión JWT válida emitida por el backend IAM.
+
+**Flujo de registro e inicio de sesión con IAM JWT (`/register` y `/login`)**
+
+La vista `access.vue` consume `useSessionStore` (`session.store.js`) y `IamApi` (`iam-api.js`) para invocar `POST /api/v1/authentication/sign-up` y `POST /api/v1/authentication/sign-in`. Al autenticarse correctamente, el token JWT recibido se almacena mediante `token-storage.js` con una vigencia de sesión de 8 horas y el interceptor de `BaseApi` (`base-api.js`) adjunta automáticamente `Authorization: Bearer <token>` en las peticiones posteriores. Ante credenciales incorrectas (`401`), correo duplicado (`409`) o solicitudes de recuperación de contraseña aún no expuestas por el backend, la interfaz muestra mensajes internacionalizados en inglés y español (`account.invalidCredentials`, `account.duplicateEmail`, `account.recoveryUnavailable`).
+
+<div align="center">
+<!-- Insertar captura de ejecución del flujo de acceso / login integrado con JWT -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-01-iam-access.png" alt="Evidencia de ejecución - Flujo de acceso e inicio de sesión JWT" width="900"> -->
+</div>
+
+**Panel principal y operación CRUD de parcelas, cultivos, drones, diagnósticos y reportes**
+
+Una vez iniciada la sesión, el usuario accede a `/home` (con carriles rápidos de parcelas y diagnósticos) y a los módulos de gestión agrícola (`/plots`, `/plots/:id/crops`, `/drones`, `/diagnoses`, `/reports`) respaldados por operaciones completas `GET`, `POST`, `PUT`, `PATCH` y `DELETE` en `skycrop-platform`. En particular:
+- **Cultivos (`Crops`):** admite filtrado por parcela (`GET /api/v1/crops?plotId={id}`), edición completa (`PUT`) y avance monotónico de estado (`PATCH` de `Active` a `In_Progress` y `Completed`).
+- **Drones y vuelos (`Drones`, `FlightRoutes`, `Flights`):** soporta edición/reemplazo de drones y rutas, reprogramación de vuelos en estado `PLANNED` (`PUT`) y transición explícita del ciclo de vida del vuelo (`PATCH` hacia `IN_PROGRESS`, `COMPLETED` o `CANCELLED`).
+- **Diagnósticos (`Diagnoses`):** permite generar simulaciones autónomas (`HEALTHY`, `WATER_STRESS`, `PEST`) sin requerir referencias externas, actualizar observaciones de diagnósticos `COMPLETED` (`PUT`/`PATCH`) y consultar el mapa georreferenciado (`GET /api/v1/diagnoses/{id}/map`).
+- **Reportes (`Reports`):** permite actualizar metadatos editables (`title`, `owner`) preservando inmutable la fotografía consolidada de métricas, evolución NDVI y desempeño por parcela.
+
+En la siguiente captura se evidencia la pantalla principal (`/home`) de `skycrop-webapp` tras autenticar la sesión del usuario `mathias` mediante token JWT contra `skycrop-platform`, mostrando el selector de idioma `EN`/`ES` en la cabecera, las tarjetas resumen en *Revisa tus parcelas* (`Sector Las Palmas`, `Parcela 2`, `Parcela`) y los accesos directos en *Acciones Rápidas*:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-01-home-autenticado.png" alt="Evidencia de ejecución Sprint 4 - Vista Home con sesión autenticada en skycrop-webapp" width="900">
+</div>
+
+Asimismo, al navegar hacia el módulo *Mis parcelas* (`/plots`), la aplicación web consulta en tiempo real los registros persistidos en el backend (`/api/v1/plots`), presentando el buscador por nombre o ubicación, el filtro por estado, el botón *Añadir parcela* y el listado completo (`Total: 7`), incluyendo *Sector Las Palmas*, *Parcela 2*, *Parcela* y *Parcela Agrícola Los Olivos*:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-02-parcelas-crud.png" alt="Evidencia de ejecución Sprint 4 - Listado integrado de parcelas agrícolas registradas en skycrop-webapp" width="900">
+</div>
+
+**Pasarela de pagos con PayPal Sandbox y gestión de suscripciones (`/subscriptions`)**
+
+Desde el módulo *Suscripciones* (`/subscriptions`), el usuario autenticado consulta los planes vigentes en dólares estadounidenses (`Starter`, `Pro`, `Enterprise`) provistos por `GET /api/v1/subscription-plans`, verifica su suscripción activa e historial de pagos y accede a la vista **Adquirir una suscripción**. Mediante `paypal-gateway.js` (`@paypal/paypal-js`) y `SubscriptionsApi`, la aplicación web renderiza los *PayPal Smart Payment Buttons* (*PayPal* y *Tarjeta de débito o crédito*) previa confirmación del plan e importe mensual; al aprobar la orden se invoca `POST /api/v1/payments/paypal/orders` y `POST /api/v1/payments/paypal/orders/{orderId}/capture`, mientras que si el usuario abandona la ventana de pago se ejecuta `POST /api/v1/payments/paypal/orders/{orderId}/cancel` mostrando el mensaje localizado de cancelación (*«El pago con PayPal fue cancelado antes de completarse»*), tal como se evidencia en la siguiente captura:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-03-pasarela-paypal.png" alt="Evidencia de ejecución Sprint 4 - Pasarela de pagos PayPal Sandbox en skycrop-webapp" width="900">
+</div>
+
+**Actualización de Landing Page (`skycrop-website`)**
+
+La Landing Page publicada en GitHub Pages incorpora los nuevos íconos de redes sociales (`21b4954`) y los videos embebidos actualizados (`84dc7e7`), manteniendo la redirección directa hacia la aplicación web desplegada en Vercel (`https://skycrop-website.vercel.app/home`).
+
+<div align="center">
+<!-- Insertar captura de la Landing Page actualizada en GitHub Pages -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-vista-03-landing-page.png" alt="Evidencia de ejecución - Landing Page actualizada en Sprint 4" width="900"> -->
+</div>
+
+**Video de navegación del producto (Product Navigation - Sprint 4)**
+
+- **Nomenclatura esperada:** `upc-pre-202620-1asi0730-8093-greentech-productnavigation-sprint-4.mp4`
+- **Duración (timing):** *[Pendiente de registrar tras la grabación final en formato `hh:mm:ss`]*
+- **Enlace en Microsoft Stream:** *[Pendiente de insertar enlace privado de Microsoft Stream]*
+
+<div align="center">
+<!-- <img src="resources/imgs/chapter_5/sprint4-product-navigation-video.png" alt="Captura del video de navegación del producto - Sprint 4" width="700"> -->
+</div>
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review.
+
+El servicio backend **SkyCrop Platform** (`.NET 10`, ASP.NET Core Web API, Entity Framework Core + MySQL, Cortex.Mediator) genera automáticamente la especificación **OpenAPI** en `/openapi/v1.json` y expone la interfaz interactiva **Scalar** en `/scalar` (la ruta raíz `/` redirige a `/scalar`). Durante el Sprint 4 se incorporó `BearerSecuritySchemeTransformer` (`ffb05da`) para probar directamente endpoints protegidos con tokens JWT Bearer desde la interfaz interactiva, se habilitó la publicación de OpenAPI/Scalar independientemente del entorno (`d7c410f`, `d52c7d1`) y se documentaron todos los recursos CRUD y transaccionales en sus trece controladores REST bajo el prefijo `/api/v1` (incluyendo los siete Bounded Contexts implementados: `IAM`, `Plots`, `Crops`, `Drones`/`Monitoring`, `Diagnoses`, `Reports` y `Subscriptions`).
+
+- **Repositorio de Web Services:** [https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform)
+- **Rutas de documentación OpenAPI / Scalar:**
+  - Interfaz interactiva (Scalar): `https://localhost:7172/scalar` (local HTTPS) / `http://localhost:8080/scalar` (contenedor Docker) / `{BASE_URL}/scalar`
+  - Esquema OpenAPI JSON: `{BASE_URL}/openapi/v1.json`
+- **Archivo de colección HTTP de pruebas:** [`GreenTech.SkyCrop.Platform.http`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/blob/develop/GreenTech.SkyCrop.Platform/GreenTech.SkyCrop.Platform.http)
+- **Commits relacionados con documentación y contratos REST:** [`d7c410f`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d7c410ff1a8faf8e880caeb95d308ea563848172) (`feature/deployment`), [`ffb05da`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ffb05daf52fcb0f0fb5c00fc573c1571aa5a4b12) (`develop`), [`a16be89`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/a16be89d11b68727acaca1e6668b80a46dc51b8a) (`develop`), [`13b2a79`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/13b2a79783c7266140860d469b815bbe3967d0ad) (`develop`), [`d52c7d1`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d52c7d16b690e200df39dc14443dc6138b89a701) (`develop`) y [`64a6c47`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/64a6c477ee2c7a1149c411651ec3115ddbe17327) (`develop`).
+
+**Catálogo consolidado de endpoints RESTful implementados (Sprint 4)**
+
+| Endpoint | Método HTTP | Sintaxis de llamada | Parámetros | Ejemplo y explicación del Response | Referencia OpenAPI / Scalar |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| `/api/v1/authentication/sign-up` | `POST` | `POST /api/v1/authentication/sign-up` | Body JSON (`SignUpResource`): `name`, `email`, `password` (mín. 8 caracteres). Público (`AllowAnonymous`). | `201 Created`: `{"id":1,"name":"Ana Perez","email":"ana.perez@greentech.pe","token":"eyJ..."}`. Devuelve el usuario registrado y su JWT Bearer (`400` inválido, `409` correo duplicado). | `{BASE_URL}/scalar#tag/authentication` |
+| `/api/v1/authentication/sign-in` | `POST` | `POST /api/v1/authentication/sign-in` | Body JSON (`SignInResource`): `email`, `password`. Público (`AllowAnonymous`). | `200 OK`: `{"id":1,"name":"Ana Perez","email":"ana.perez@greentech.pe","token":"eyJ..."}`. Autentica credenciales contra BCrypt y emite JWT (`401` credenciales inválidas). | `{BASE_URL}/scalar#tag/authentication` |
+| `/api/v1/users` | `GET` | `GET /api/v1/users?email={email}` | Header `Authorization: Bearer <token>`. Query opcional: `email`. | `200 OK`: `[{"id":1,"name":"Ana Perez","email":"ana.perez@greentech.pe"}]`. Lista usuarios sin exponer `passwordHash` (`401` sin token válido). | `{BASE_URL}/scalar#tag/users` |
+| `/api/v1/users/{id}` / `/me` | `GET` | `GET /api/v1/users/{id}` <br> `GET /api/v1/users/me` | Header `Authorization: Bearer <token>`. Path `id` entero ≥ 1 (para `/{id}`). | `200 OK`: `{"id":1,"name":"Ana Perez","email":"ana.perez@greentech.pe"}`. Consulta un usuario por ID o el perfil asociado al token actual (`404` si no existe). | `{BASE_URL}/scalar#tag/users` |
+| `/api/v1/plots` | `GET`, `POST` | `GET /api/v1/plots` <br> `POST /api/v1/plots` | `POST` body (`RegisterPlotResource`): `name`, `personInCharge`, `cropType`, `soilType`, `sowingDate`, `areaHectares`, `location`, `latitude`, `longitude`, `imageUrl`. | `200 OK` (lista de `AgriculturalPlotResource`) / `201 Created` (parcela creada con `id`, `status`, `createdAt`). | `{BASE_URL}/scalar#tag/plots` |
+| `/api/v1/plots/{id}` | `GET`, `PUT`, `PATCH`, `DELETE` | `GET` / `PUT` / `PATCH` / `DELETE /api/v1/plots/{id}` | Path `id` ≥ 1. Body `PUT`/`PATCH` (`UpdatePlotResource`): campos opcionales de la parcela y `status`. | `200 OK` (`AgriculturalPlotResource` consultado o actualizado) / `204 No Content` al eliminar (`400` error de validación, `404` no encontrada). | `{BASE_URL}/scalar#tag/plots` |
+| `/api/v1/crops` | `GET`, `POST` | `GET /api/v1/crops?plotId={id}` <br> `POST /api/v1/crops` | Query opcional `plotId` > 0; Header opcional `Accept-Language`. Body `POST` (`CreateCropResource`): `name`, `variety`, `plantingDate`, `plantedAreaHectares`, `sowingMethod`, `irrigationType`, `soilType`, `notes`, `imageUrl`, `growthStage`, `idealHumidityMin`, `idealHumidityMax`, `plotId?`. | `200 OK` (arreglo de `CropResource`) / `201 Created` (cultivo registrado con estado inicial `Active`). | `{BASE_URL}/scalar#tag/crops` |
+| `/api/v1/crops/{cropId}` | `GET`, `PUT`, `PATCH`, `DELETE` | `GET` / `PUT` / `PATCH` / `DELETE /api/v1/crops/{cropId}` | Path `cropId` (int). `PUT` (`UpdateCropResource`) edita atributos o reasigna `plotId`; `PATCH` (`ChangeCropProgressResource`) actualiza `growthStage` y/o `status` (`Active` → `In_Progress` → `Completed`). | `200 OK` (`CropResource` actualizado) / `204 No Content` en `DELETE` (`409 Conflict` si se intenta retroceder estado). | `{BASE_URL}/scalar#tag/crops` |
+| `/api/v1/drones` y `/api/v1/drones/{id}` | `GET`, `POST`, `PATCH`, `PUT`, `DELETE` | `GET` / `POST /api/v1/drones` <br> `GET` / `PATCH` / `PUT` / `DELETE /api/v1/drones/{id}` | `POST` (`CreateDroneResource`), `PATCH` (`UpdateDroneResource`), `PUT` (`ReplaceDroneResource`): `name`, `model`, `serialNumber`, `camera`, `autonomyMinutes`, `battery`, `imageUrl?`, `status?`. | `200 OK` / `201 Created` (`DroneResource`) / `204 No Content` en `DELETE` (`409 Conflict` por número de serie duplicado o restricción de estado). | `{BASE_URL}/scalar#tag/drones` |
+| `/api/v1/flight-routes` *(alias `/flightRoutes`)* | `GET`, `POST`, `PATCH`, `PUT`, `DELETE` | `GET` / `POST /api/v1/flight-routes` <br> `GET` / `PATCH` / `PUT` / `DELETE /api/v1/flight-routes/{id}` | Body (`Create`/`Update`/`ReplaceFlightRouteResource`): `name`, `plotId`, `altitudeMeters`, `speedMetersPerSecond`, `waypoints` (mín. 2 puntos `latitude`/`longitude`). | `200 OK` / `201 Created` (`FlightRouteResource`) / `204 No Content` en `DELETE`. | `{BASE_URL}/scalar#tag/flightroutes` |
+| `/api/v1/flights` y `/api/v1/flights/{id}` | `GET`, `POST`, `PATCH`, `PUT`, `DELETE` | `GET` / `POST /api/v1/flights` <br> `GET` / `PATCH` / `PUT` / `DELETE /api/v1/flights/{id}` | `POST` (`PlanFlightResource`): `droneId`, `flightRouteId`, `plotId`; `PATCH` (`ChangeFlightStatusResource`): `status` (`IN_PROGRESS`, `COMPLETED`, `CANCELLED`); `PUT` (`ReplaceFlightResource`) reprograma un vuelo `PLANNED`. | `200 OK` / `201 Created` (`FlightResource` con `status`, `createdAt`, `startedAt`, `durationMinutes`) / `204 No Content` en `DELETE`. | `{BASE_URL}/scalar#tag/flights` |
+| `/api/v1/aerial-images` *(alias `/aerialImages`)* | `GET` | `GET /api/v1/aerial-images` <br> `GET /api/v1/aerial-images/{id}` | Path `id` ≥ 1 (para consulta individual). | `200 OK` (`AerialImageResource` o lista de imágenes asociadas a vuelos) / `404 Not Found`. | `{BASE_URL}/scalar#tag/aerialimages` |
+| `/api/v1/diagnoses` y `/{id}` / `/{id}/map` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET /api/v1/diagnoses?plotId={id}` <br> `GET /api/v1/diagnoses/{id}/map` <br> `POST` / `PUT` / `PATCH` / `DELETE` | `POST` (`GenerateDiagnosisResource`): `scenario` (`HEALTHY`, `WATER_STRESS`, `PEST`) y opcionalmente el trío `plotId`, `flightId`, `imageIds`. `PUT`/`PATCH` (`UpdateDiagnosisResource`): `observations`. | `201 Created` (`DiagnosisResource` con `status`, `averageNdvi`, `anomalies`); `GET /{id}/map` devuelve `DiagnosisMapResource` (`AVAILABLE`, `PARTIAL` o `UNAVAILABLE`); `204 No Content` en `DELETE` (`409` si está en proceso). | `{BASE_URL}/scalar#tag/diagnoses` |
+| `/api/v1/reports` y `/{reportId}` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET` / `POST /api/v1/reports` <br> `GET` / `PUT` / `PATCH` / `DELETE /api/v1/reports/{reportId}` | Header opcional `Accept-Language`. `POST` (`CreateReportResource`): metadatos, métricas, `ndviEvolution`, `performance`; `PUT`/`PATCH` (`UpdateReportResource`): `title`, `owner`. | `200 OK` / `201 Created` (`ReportResource` con `metrics`, `ndviEvolution` y `performance`) / `204 No Content` en `DELETE`. | `{BASE_URL}/scalar#tag/reports` |
+| `/api/v1/subscription-plans` | `GET` | `GET /api/v1/subscription-plans` | Público (`AllowAnonymous`). Sin parámetros obligatorios. | `200 OK`: arreglo de `SubscriptionPlanResource` (`id`, `name`, `price`, `currency: "USD"`, `features`) para `Starter` ($19.00), `Pro` ($49.00) y `Enterprise` ($99.00). | `{BASE_URL}/scalar#tag/subscription-plans` |
+| `/api/v1/subscriptions` y `/{id}/cancel` | `GET`, `POST` | `GET /api/v1/subscriptions` <br> `POST /api/v1/subscriptions/{id}/cancel` | Header `Authorization: Bearer <token>`. Path `id` ≥ 1 en `/cancel`. | `200 OK`: lista de `SubscriptionResource` del usuario autenticado o la suscripción cancelada (`404` no encontrada, `409` si no está activa). | `{BASE_URL}/scalar#tag/subscriptions` |
+| `/api/v1/payments` y `/paypal/orders/*` | `GET`, `POST` | `GET /api/v1/payments` <br> `POST /api/v1/payments/paypal/orders` <br> `POST /api/v1/payments/paypal/orders/{orderId}/capture` <br> `POST /api/v1/payments/paypal/orders/{orderId}/cancel` | Header `Authorization: Bearer <token>`. Body `POST /orders` (`CreatePayPalOrderResource`): `planId`. Path `orderId` (PayPal Order ID) en `/capture` y `/cancel`. | `200 OK`: `PaymentResource[]` en `GET`; `PayPalOrderCreatedResource` (`orderId`, `subscriptionId`, `paymentId`, `amount`, `currency`, `status`) en creación; `PayPalOrderOutcomeResource` (`payment`, `subscription` activa por 1 mes o cancelada) en `/capture` y `/cancel` (`400`/`404`/`409`/`422`/`502`). | `{BASE_URL}/scalar#tag/payments` |
+
+Todos los endpoints utilizan el formato estándar **RFC 7807 ProblemDetails** (`ProblemDetailsFactory` y `GlobalExceptionHandler`) para respuestas de error (`400`, `401`, `403`, `404`, `409`, `422`, `502`, `503`) y soportan localización mediante el encabezado `Accept-Language` con las culturas `en-US`, `en`, `es-419` y `es`.
+
+**Evidencia de interacción con Scalar / OpenAPI**
+
+La interfaz de Scalar permite autenticar la sesión ingresando el token Bearer obtenido desde `POST /api/v1/authentication/sign-in` y probar de forma interactiva los recursos de los Bounded Contexts implementados.
+
+En la siguiente captura de la documentación desplegada localmente sobre `http://localhost:5231` (`GreenTech.SkyCrop.Platform | v1`, especificación `OAS 3.1.1`) se observa el panel lateral izquierdo con los controladores expuestos (`Reports`, `Plots`, `Authentication`, `Users`, `AerialImages`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses`, `Crops` y esquemas `Models`), incorporando posteriormente los tags `Subscription Plans`, `Subscriptions` y `Payments` al registrar el módulo de suscripciones y pagos PayPal (`62a0223`). En particular, el módulo `Reports` aparece desplegado con las operaciones completas del Sprint 4 (`Get report by Id`, `Update report metadata` por `PATCH` y `PUT`, `Delete a report`, `Create a Report` y `Get all reports`), junto con la descarga del esquema OpenAPI, la selección de autenticación (`Auth Type`) y los ejemplos listos en bibliotecas cliente (`Shell`, `Ruby`, `Node.js`, `PHP` y `Python`):
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-scalar-openapi.png" alt="Interacción con Scalar OpenAPI (GreenTech.SkyCrop.Platform v1) - Sprint 4" width="900">
+</div>
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review.
+
+Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y de la Aplicación Web, y se incorporó la infraestructura de empaquetado Docker y configuración de variables de entorno para el despliegue productivo del backend `.NET 10` (`skycrop-platform`), incluyendo las credenciales de autenticación JWT y pasarela PayPal Sandbox.
+
+| Producto | Plataforma / Proveedor | URL de despliegue | Estado / Verificación |
+| :--- | :--- | :--- | :--- |
+| Landing Page (`skycrop-website`) | GitHub Pages | [https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/](https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/) | **HTTP 200** — Verificado el `30/11/2026` tras publicar PR #6 (`c0b96dd`). |
+| Web Application (`skycrop-webapp`) | Vercel | [https://skycrop-website.vercel.app/home](https://skycrop-website.vercel.app/home) (y `/login`) | **HTTP 200** — Verificado el `30/11/2026` para las rutas `/home` y `/login` con reescritura SPA (`vercel.json`). |
+| Web Services (`skycrop-platform`) | Docker (`.NET 10`) + MySQL *(listo para despliegue en nube)* | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: *[Colocar URL pública definitiva al aprovisionar instancia remota]* | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`, `b70d41d`); migraciones EF Core automáticas al iniciar (incluyendo `users`, `crops.plot_id`, `subscription_plans`, `subscriptions` y `payments`). |
+
+**Pasos y configuración del despliegue en Sprint 4**
+
+1. **Web Services (`skycrop-platform`):**
+   - **Construcción multi-stage (`Dockerfile`):** utiliza `mcr.microsoft.com/dotnet/sdk:10.0` para restaurar y publicar `GreenTech.SkyCrop.Platform` en modo `Release`, y empaqueta los binarios en la imagen ligera `mcr.microsoft.com/dotnet/aspnet:10.0` exponiendo el puerto `8080` (`ASPNETCORE_HTTP_PORTS=8080`).
+   - **Orquestación (`docker-compose.prod.yml`):** define el servicio `api` con la imagen `skycrop-platform-wa:1.0.0`, mapeando `8080:8080` e inyectando las variables de entorno `ASPNETCORE_ENVIRONMENT`, `DATABASE_URL`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret` y las credenciales de PayPal Sandbox (`PayPal__ClientId`, `PayPal__ClientSecret`, `PayPal__BaseUrl`).
+   - **Ajustes productivos (`Program.cs`):** habilita `UseForwardedHeaders` para operar detrás de balanceadores/proxies inversos, ejecuta `context.Database.Migrate()` automáticamente en el arranque para aplicar migraciones pendientes (incluyendo las nuevas tablas/columnas de `users`, `diagnoses`, `crops`, `subscription_plans`, `subscriptions` y `payments`), expande variables de entorno en la cadena de conexión y publica `/openapi/v1.json` y `/scalar` en todos los entornos (`d52c7d1`).
+2. **Web Application (`skycrop-webapp`):**
+   - Mantiene la publicación continua en Vercel desde `main` con `npm ci`, `npm run build` (salida `dist`) y reescritura de rutas SPA en `vercel.json`.
+   - En desarrollo local, los commits `e0e8bcc` y `b11fc54` configuran `.env.development` y `.env` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1`, las rutas `/subscription-plans`, `/subscriptions`, `/payments` y `VITE_PAYPAL_CLIENT_ID` para el SDK `@paypal/paypal-js`. Para promover `develop` a producción en Vercel, basta actualizar `VITE_SKYCROP_API_URL` con la URL pública del backend desplegado.
+3. **Landing Page (`skycrop-website`):**
+   - Despliegue automático mediante GitHub Pages desde la rama `main` tras la integración de los pull requests #5 y #6 (`c0b96dd`), verificado con respuesta `HTTP 200` el 30/11/2026.
+
+<div align="center">
+<!-- Insertar capturas del despliegue en nube / ejecución del contenedor Docker y panel de Vercel -->
+<!-- <img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900"> -->
+</div>
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint.
+
+Durante el Sprint 4 (período del **16 de noviembre al 1 de diciembre de 2026**, incluyendo los commits de `feature/diagnoses-standalone` integrados a `develop` el 18/11/2026), el trabajo colaborativo se concentró en la consolidación del backend `skycrop-platform` (**131 commits directos y 8 merges** en `v1.0.0..develop`), la integración de autenticación JWT y pasarela de pagos PayPal Sandbox en `skycrop-webapp` (**13 commits** en `2.0.0..develop`) y los ajustes finales de la Landing Page `skycrop-website` (**2 commits directos y 2 merges** en `20b2f42..main`).
+
+**Contributors**
+
+La siguiente tabla resume las contribuciones de los integrantes que participaron en el Sprint 4 dentro del historial Git de los repositorios de producto (conteo de commits no-merge por repositorio).
+
+| Team Member | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| Jonseck Choque, Oliver | `Olizzy-upc` | 59 *(+4 merges)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), ajustes Docker Compose, habilitación de OpenAPI en producción (`d52c7d1`, PR #7/#9/#11, `+1 495 / -143` líneas en `skycrop-platform`); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
+| Castillo Guevara, Mathias Alejandro | `mathias9939` | 64 | 13 | 0 | Implementación completa del Bounded Context `IAM` (BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF), migración `crop.plot_id` (`315d2e2`) e implementación íntegra del Bounded Context `Subscriptions` con pasarela **PayPal Sandbox REST API v2**, semilla USD y controladores REST en `skycrop-platform` (`+6 007 / -2` líneas); integración JWT (`IamApi`, `token-storage.js`, interceptor `BaseApi`, `session.store.js`, 2FA) e integración completa de **PayPal Sandbox SDK** (`@paypal/paypal-js`, `paypal-gateway.js`, `subscriptions-api.js`, `subscriptions.store.js`, `subscriptions.vue` e i18n EN/ES) en `skycrop-webapp` (`+672 / -223` líneas). |
+
+<div align="center">
+<!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
+<!-- <img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors - Sprint 4" width="900"> -->
+</div>
+
+**Insights / Pulse**
+
+El análisis del historial de ramas y pull requests durante el Sprint 4 refleja una actividad sostenida de integración hacia `develop` y `main`:
+- **`skycrop-platform` (`v1.0.0..develop`):** **131 commits no-merge** y **8 commits de integración** (`feature/diagnoses-standalone`, `feature/deployment`, **PR #6**, **PR #7**, **PR #9** y **PR #11**), con **+8 439 adiciones** y **-2 270 eliminaciones** acumuladas en el sprint.
+- **`skycrop-webapp` (`2.0.0..develop`):** **13 commits enfocados** en la integración de autenticación JWT Bearer y pasarela de pagos PayPal Sandbox contra la API `.NET 10` (**+672 adiciones** y **-223 eliminaciones**).
+- **`skycrop-website` (`release/3.0.0..main`):** **2 pull requests integrados** (**PR #5** `hotfix` → `develop` y **PR #6** `develop` → `main`) publicando los ajustes finales en GitHub Pages.
+
+<div align="center">
+<!-- Insertar captura de GitHub Pulse / Insights de skycrop-platform / skycrop-webapp para el Sprint 4 -->
+<!-- <img src="resources/imgs/chapter_5/Sprint4-insights.png" alt="GitHub Insights - Sprint 4" width="900"> -->
+</div>
+
+<div style="page-break-after: always;"></div>
+
 
 ## 5.3. Validation Interviews. 
 

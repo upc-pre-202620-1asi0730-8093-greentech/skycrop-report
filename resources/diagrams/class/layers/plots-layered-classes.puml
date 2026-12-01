@@ -8,110 +8,132 @@ hide empty members
 top to bottom direction
 title SkyCrop - Agricultural Plot Management - Layered Class Design
 package "Interfaces / Presentation" {
-class AgriculturalPlotController <<controller>> {
--service: IAgriculturalPlotApplicationService
-+register(request: RegisterPlotRequest): AgriculturalPlotResource
-+getById(id: Long): AgriculturalPlotResource
+class PlotsController <<controller>> {
+-queries: IAgriculturalPlotQueryService
+-commands: IAgriculturalPlotCommandService
++getAll(): IActionResult
++getById(id: int): IActionResult
++register(resource: RegisterPlotResource): IActionResult
 }
-class RegisterPlotRequest <<request>> {
--ownerId: Long
--name: String
--areaHectares: Decimal
--location: String
+class RegisterPlotResource <<resource>> {
++name: String?
++personInCharge: String?
++cropType: String?
++soilType: String?
++sowingDate: DateOnly
++areaHectares: Decimal
++location: String?
++latitude: Double?
++longitude: Double?
++imageUrl: String?
 }
 class AgriculturalPlotResource <<resource>> {
--id: Long
++id: int
++name: String
++personInCharge: String
++cropType: String
++soilType: String
++sowingDate: DateOnly
++areaHectares: Decimal
++location: String
++latitude: Double?
++longitude: Double?
++imageUrl: String
++status: String
++createdAt: DateTimeOffset?
 }
-class AgriculturalPlotResourceAssembler <<assembler>> {
-+toResource(entity: AgriculturalPlot): AgriculturalPlotResource
+class PlotCommandFromResourceAssembler <<assembler>> {
++toCommandFromResource(resource: RegisterPlotResource): RegisterPlotCommand
+}
+class PlotResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(plot: AgriculturalPlot): AgriculturalPlotResource
 }
 }
 package "Application" {
 class RegisterPlotCommand <<command>> {
--ownerId: Long
--name: String
--areaHectares: Decimal
--location: String
++name: String?
++personInCharge: String?
++cropType: String?
++soilType: String?
++sowingDate: DateOnly
++areaHectares: Decimal
++location: String?
++latitude: Double?
++longitude: Double?
++imageUrl: String?
 }
-interface IAgriculturalPlotApplicationService {
-+register(command: RegisterPlotCommand): AgriculturalPlotResource
-+getById(id: Long): AgriculturalPlotResource
+interface IAgriculturalPlotCommandService {
++handle(command: RegisterPlotCommand): Result<AgriculturalPlot>
 }
-class AgriculturalPlotApplicationService <<application service>> {
+interface IAgriculturalPlotQueryService {
++handle(query: GetAllPlotsQuery): IEnumerable<AgriculturalPlot>
++handle(query: GetPlotByIdQuery): AgriculturalPlot?
+}
+class AgriculturalPlotCommandService <<command service>> {
 -repository: IAgriculturalPlotRepository
-+register(command: RegisterPlotCommand): AgriculturalPlotResource
-+getById(id: Long): AgriculturalPlotResource
+-unitOfWork: IUnitOfWork
++handle(command: RegisterPlotCommand): Result<AgriculturalPlot>
+}
+class AgriculturalPlotQueryService <<query service>> {
+-repository: IAgriculturalPlotRepository
++handle(query: GetAllPlotsQuery): IEnumerable<AgriculturalPlot>
++handle(query: GetPlotByIdQuery): AgriculturalPlot?
+}
+class PlotsContextFacade <<ACL facade>> {
+-queries: IAgriculturalPlotQueryService
++plotExistsAsync(plotId: int): bool
 }
 }
 package "Domain" {
 class AgriculturalPlot <<aggregate root>> {
--id: Long
--name: Name
--areaHectares: Area
--location: Location
-+register(): void
+-id: int
+-name: String
+-personInCharge: String
+-cropType: String
+-soilType: String
+-sowingDate: DateOnly
+-areaHectares: Decimal
+-location: String
+-latitude: Double?
+-longitude: Double?
+-imageUrl: String
+-status: String
 }
 interface IAgriculturalPlotRepository <<repository contract>> {
-+findById(id: Long): AgriculturalPlot [0..1]
-+save(entity: AgriculturalPlot): void
++findByIdAsNoTrackingAsync(id: int): AgriculturalPlot?
++listAsNoTrackingAsync(): IEnumerable<AgriculturalPlot>
++addAsync(entity: AgriculturalPlot): void
 }
 }
 package "Infrastructure" {
 class AgriculturalPlotRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): AgriculturalPlot [0..1]
-+save(entity: AgriculturalPlot): void
+-context: AppDbContext
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-AgriculturalPlotController --> IAgriculturalPlotApplicationService : delegates
-AgriculturalPlotController ..> RegisterPlotRequest : receives
-AgriculturalPlotController ..> RegisterPlotCommand : builds
-AgriculturalPlotController ..> AgriculturalPlotResource : responds
-AgriculturalPlotApplicationService ..|> IAgriculturalPlotApplicationService
-IAgriculturalPlotApplicationService ..> RegisterPlotCommand : receives
-AgriculturalPlotApplicationService --> IAgriculturalPlotRepository : queries and persists
-AgriculturalPlotApplicationService ..> AgriculturalPlot : executes operations
-AgriculturalPlotApplicationService ..> AgriculturalPlotResourceAssembler : transforms
-AgriculturalPlotResourceAssembler ..> AgriculturalPlot : reads
-AgriculturalPlotResourceAssembler ..> AgriculturalPlotResource : produces
+PlotsController --> IAgriculturalPlotCommandService : delegates commands
+PlotsController --> IAgriculturalPlotQueryService : delegates queries
+PlotsController ..> RegisterPlotResource : receives
+PlotsController ..> PlotCommandFromResourceAssembler : transforms
+PlotsController ..> PlotResourceFromEntityAssembler : transforms
+PlotsController ..> AgriculturalPlotResource : responds
+PlotCommandFromResourceAssembler ..> RegisterPlotCommand : produces
+AgriculturalPlotCommandService ..|> IAgriculturalPlotCommandService
+AgriculturalPlotQueryService ..|> IAgriculturalPlotQueryService
+AgriculturalPlotCommandService --> IAgriculturalPlotRepository : persists
+AgriculturalPlotQueryService --> IAgriculturalPlotRepository : queries
+AgriculturalPlotCommandService ..> AgriculturalPlot : creates
+PlotResourceFromEntityAssembler ..> AgriculturalPlot : reads
+PlotResourceFromEntityAssembler ..> AgriculturalPlotResource : produces
+PlotsContextFacade --> IAgriculturalPlotQueryService : uses
 AgriculturalPlotRepository ..|> IAgriculturalPlotRepository
-IAgriculturalPlotRepository ..> AgriculturalPlot : persistence contract
-AgriculturalPlotRepository --> SkyCropDbContext : data access
-package "Application" {
-interface IPlotMapProvider <<integration contract>> {
-+getMap(plotId: Long): ResourceUrl
-}
-}
-package "Infrastructure" {
-class PlotMapAdapter <<adapter>> {
-+getMap(plotId: Long): ResourceUrl
-}
-}
-AgriculturalPlotApplicationService --> IPlotMapProvider : requests an operation
-PlotMapAdapter ..|> IPlotMapProvider
-note bottom of PlotMapAdapter
-Retrieves the plot's geographic representation.
-end note
-AgriculturalPlotController -[hidden]down-> AgriculturalPlotApplicationService
-AgriculturalPlotApplicationService -[hidden]down-> AgriculturalPlot
+AgriculturalPlotRepository --> AppDbContext : data access
+PlotsController -[hidden]down-> AgriculturalPlotCommandService
+AgriculturalPlotCommandService -[hidden]down-> AgriculturalPlot
 AgriculturalPlot -[hidden]down-> AgriculturalPlotRepository
 legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
+Implemented layered class architecture in GreenTech.SkyCrop.Platform.Plots.
 endlegend
-package "Domain" {
-class ResourceUrl <<value object>> {
--value: String {readOnly}
-}
-note right of ResourceUrl
-Absolute HTTP or HTTPS URL with a host.
-Equality uses the complete stored URL, including path and query.
-A valid URL does not guarantee availability or access permission.
-end note
-}
 @enduml

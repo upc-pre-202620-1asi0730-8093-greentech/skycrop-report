@@ -8,99 +8,105 @@ hide empty members
 top to bottom direction
 title SkyCrop - Notification Service - Layered Class Design
 package "Interfaces / Presentation" {
-class NotificationController <<controller>> {
--service: INotificationApplicationService
-+send(request: SendNotificationRequest): NotificationResource
-+getById(id: Long): NotificationResource
+class NotificationsController <<controller>> {
+-commandService: INotificationCommandService
+-queryService: INotificationQueryService
++send(resource: SendNotificationResource): IActionResult
++getById(id: int): IActionResult
 }
-class SendNotificationRequest <<request>> {
--recipientId: Long
+class SendNotificationResource <<resource>> {
+-recipientId: int
 -message: String
--diagnosisId: Long [0..1]
--anomalyId: Long [0..1]
+-diagnosisId: int?
+-anomalyId: int?
 }
 class NotificationResource <<resource>> {
--id: Long
+-id: int
 }
-class NotificationResourceAssembler <<assembler>> {
-+toResource(entity: Notification): NotificationResource
+class NotificationResourceFromEntityAssembler <<assembler>> {
++toResourceFromEntity(entity: Notification): NotificationResource
 }
 }
 package "Application" {
 class SendNotificationCommand <<command>> {
--recipientId: Long
+-recipientId: int
 -message: String
--diagnosisId: Long [0..1]
--anomalyId: Long [0..1]
+-diagnosisId: int?
+-anomalyId: int?
 }
-interface INotificationApplicationService {
-+send(command: SendNotificationCommand): NotificationResource
-+getById(id: Long): NotificationResource
+interface INotificationCommandService {
++handle(command: SendNotificationCommand): Result<Notification>
 }
-class NotificationApplicationService <<application service>> {
+interface INotificationQueryService {
++handle(query: GetNotificationByIdQuery): Notification?
+}
+class NotificationCommandService <<command service>> {
 -repository: INotificationRepository
-+send(command: SendNotificationCommand): NotificationResource
-+getById(id: Long): NotificationResource
+-unitOfWork: IUnitOfWork
++handle(command: SendNotificationCommand): Result<Notification>
+}
+class NotificationQueryService <<query service>> {
+-repository: INotificationRepository
++handle(query: GetNotificationByIdQuery): Notification?
 }
 }
 package "Domain" {
 class Notification <<aggregate root>> {
--id: Long
+-id: int
 -message: String
 -status: NotificationStatus
 +markAsRead(): void
 }
 interface INotificationRepository <<repository contract>> {
-+findById(id: Long): Notification [0..1]
-+save(entity: Notification): void
++findByIdAsNoTrackingAsync(id: int): Notification?
++addAsync(entity: Notification): void
 }
 }
 package "Infrastructure" {
 class NotificationRepository <<repository>> {
--dbContext: SkyCropDbContext
-+findById(id: Long): Notification [0..1]
-+save(entity: Notification): void
+-context: AppDbContext
++findByIdAsNoTrackingAsync(id: int): Notification?
++addAsync(entity: Notification): void
 }
-class SkyCropDbContext <<EF Core>> {
-+saveChanges(): int
+class AppDbContext <<EF Core>> {
++saveChangesAsync(): int
 }
 }
-NotificationController --> INotificationApplicationService : delegates
-NotificationController ..> SendNotificationRequest : receives
-NotificationController ..> SendNotificationCommand : builds
-NotificationController ..> NotificationResource : responds
-NotificationApplicationService ..|> INotificationApplicationService
-INotificationApplicationService ..> SendNotificationCommand : receives
-NotificationApplicationService --> INotificationRepository : queries and persists
-NotificationApplicationService ..> Notification : executes operations
-NotificationApplicationService ..> NotificationResourceAssembler : transforms
-NotificationResourceAssembler ..> Notification : reads
-NotificationResourceAssembler ..> NotificationResource : produces
+NotificationsController --> INotificationCommandService : delegates
+NotificationsController --> INotificationQueryService : queries
+NotificationsController ..> SendNotificationResource : receives
+NotificationsController ..> SendNotificationCommand : builds
+NotificationsController ..> NotificationResource : responds
+NotificationCommandService ..|> INotificationCommandService
+NotificationQueryService ..|> INotificationQueryService
+INotificationCommandService ..> SendNotificationCommand : receives
+NotificationCommandService --> INotificationRepository : persists
+NotificationQueryService --> INotificationRepository : queries
+NotificationCommandService ..> Notification : executes operations
+NotificationResourceFromEntityAssembler ..> Notification : reads
+NotificationResourceFromEntityAssembler ..> NotificationResource : produces
 NotificationRepository ..|> INotificationRepository
 INotificationRepository ..> Notification : persistence contract
-NotificationRepository --> SkyCropDbContext : data access
+NotificationRepository --> AppDbContext : data access
 package "Application" {
 interface INotificationDelivery <<integration contract>> {
-+send(recipientId: Long, message: String): boolean
++send(recipientId: int, message: String): boolean
 }
 }
 package "Infrastructure" {
 class MessageDeliveryAdapter <<adapter>> {
-+send(recipientId: Long, message: String): boolean
++send(recipientId: int, message: String): boolean
 }
 }
-NotificationApplicationService --> INotificationDelivery : requests an operation
+NotificationCommandService --> INotificationDelivery : requests an operation
 MessageDeliveryAdapter ..|> INotificationDelivery
 note bottom of MessageDeliveryAdapter
 Delivers the notification through the recipient's channel.
 end note
-NotificationController -[hidden]down-> NotificationApplicationService
-NotificationApplicationService -[hidden]down-> Notification
+NotificationsController -[hidden]down-> NotificationCommandService
+NotificationCommandService -[hidden]down-> Notification
 Notification -[hidden]down-> NotificationRepository
 legend bottom
-Proposed class architecture for the backend RESTful API.
-The view shows a context use case and retrieval by identifier.
-Aggregate attributes are detailed in the domain views.
-Infrastructure dependencies implement internal contracts.
+Proposed class architecture aligned with backend conventions (pending implementation in skycrop-platform).
 endlegend
 @enduml

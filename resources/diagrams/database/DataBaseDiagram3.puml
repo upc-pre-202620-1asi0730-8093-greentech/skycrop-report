@@ -1,0 +1,98 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 150
+hide circle
+
+title SkyCrop DB - Diagnoses, Reports and Notifications
+legend bottom
+diagnoses, diagnosis_anomalies, reports, ndvi_evolution_items and report_performance_items reflect the implemented MySQL schema (AppDbContext).
+notifications remains planned pending backend implementation.
+endlegend
+
+entity "diagnoses" as diagnoses {
+  * id : INT <<PK>>
+  --
+  plot_id : INT
+  flight_id : INT
+  * image_ids : LONGTEXT
+  * status : VARCHAR(20)
+  * scenario : VARCHAR(30)
+  * source : VARCHAR(20)
+  * monitored_at : DATETIME(6)
+  * requested_at : DATETIME(6)
+  generated_at : DATETIME(6)
+  * observations : VARCHAR(2000)
+  average_ndvi : DOUBLE
+  failure_reason : VARCHAR(1000)
+  created_at : DATETIME(6)
+  updated_at : DATETIME(6)
+}
+
+entity "diagnosis_anomalies" as diagnosis_anomalies {
+  * id : INT <<PK>>
+  --
+  * diagnosis_id : INT <<FK>>
+  * type : VARCHAR(40)
+  * severity : VARCHAR(20)
+  * description : VARCHAR(1000)
+  * location : VARCHAR(255)
+  latitude : DOUBLE
+  longitude : DOUBLE
+}
+
+entity "reports" as reports {
+  * id : INT <<PK>>
+  --
+  * title : VARCHAR(100)
+  * generated_at : DATETIME(6)
+  * season : VARCHAR(20)
+  * year : INT
+  * owner : VARCHAR(150)
+  * generated_by : VARCHAR(100)
+  * type : VARCHAR(30)
+  * flights : INT
+  * alerts : INT
+  * average_ndvi : FLOAT
+  * area_hectares : FLOAT
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "ndvi_evolution_items" as ndvi_evolution_items {
+  * report_id : INT <<PK, FK>>
+  * date : DATETIME(6) <<PK>>
+  --
+  * value : FLOAT
+}
+
+entity "report_performance_items" as report_performance_items {
+  * report_id : INT <<PK, FK>>
+  * plot_id : INT <<PK>>
+  --
+  * alerts : INT
+  * flights : INT
+  * average_ndvi : FLOAT
+}
+
+entity "notifications" as notifications {
+  * id : INT <<PK>>
+  --
+  * recipient_id : INT
+  diagnosis_id : INT
+  anomaly_id : INT
+  * type : VARCHAR(50)
+  * channel : VARCHAR(30)
+  * message : VARCHAR(500)
+  * status : VARCHAR(30)
+  sent_at : DATETIME
+  read_at : DATETIME
+}
+
+diagnoses ||--o{ diagnosis_anomalies : owns
+reports ||--o{ ndvi_evolution_items : owns
+reports ||--o{ report_performance_items : owns
+diagnoses ..o{ notifications : triggers
+diagnosis_anomalies ..o{ notifications : references
+@enduml
