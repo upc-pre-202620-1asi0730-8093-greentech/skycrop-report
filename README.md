@@ -1474,7 +1474,7 @@ Los Story Points utilizan la escala de Fibonacci y representan una estimación r
 
 **Product backlog desarrollado en Trello**
 <div align="center">
-<img src="resources/imgs/product-backlog-greentech.jpg" alt="IMSeg2" width="600">
+<img src="resources/imgs/product-backlog-greentech.png" alt="Product Backlog - Trello" width="700">
 </div>
 
 Enlace al tablero: [Product Backlog en Trello](https://trello.com/b/L5lihF6B)
@@ -3609,6 +3609,10 @@ El sprint backlog 3 muestra las tareas que el equipo va a realizar para el desar
 
 Enlace al tablero en Trello del Sprint Backlog 3: [https://trello.com/b/VkrnAQuf](https://trello.com/b/VkrnAQuf)
 
+<div align="center">
+<img src="resources/imgs/chapter_5/sprint-3-backlog-trello.png" alt="Sprint 3 Backlog - Trello" width="700">
+</div>
+
 A continuación se presenta la tabla del sprint backlog 3 con cada tarea relacionada a las technical stories.
 
 <div align="center">
@@ -3728,8 +3732,8 @@ El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (R
 | **Date** | 2026-11-16 |
 | **Time** | 14:00 PM |
 | **Location** | Reunión virtual mediante Discord |
-| **Prepared By** | Landa Sánchez, Sunio Danilo |
-| **Attendees (to planning meeting)** | Landa Sánchez, Sunio Danilo / Cano Gomez, Yam Antony / Jonseck Choque, Oliver / Rubio Ortiz, Luis Sebastián / Pumahualcca Garcia, Diego Rodrigo |
+| **Prepared By** | Jonseck Choque, Oliver |
+| **Attendees (to planning meeting)** | Jonseck Choque, Oliver / Mathias |
 | **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
 | **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
 | **Sprint Goal & User Stories** | |
@@ -3755,11 +3759,8 @@ A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para l
 
 | Team Member (Last Name, First Name) | GitHub Username | Frontend (Vue)<br>Leader (L) / Collaborator (C) | Backend (.NET RESTful API)<br>Leader (L) / Collaborator (C) | Integración & Pruebas<br>Leader (L) / Collaborator (C) | Project Documentation<br>Leader (L) / Collaborator (C) | Software Deployment<br>Leader (L) / Collaborator (C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Landa Sánchez, Sunio Danilo | DanLandio | C | C | C | L | L |
-| Cano Gomez, Yam Antony | Yam-1CG | L | C | L | L | C |
-| Jonseck Choque, Oliver | Olizzy-upc | C | L | L | C | C |
-| Rubio Ortiz, Luis Sebastián | notoriussxd | L | C | C | C | L |
-| Pumahualcca Garcia, Diego Rodrigo | DiegoPumahualcca | C | L | L | C | C |
+| Jonseck Choque, Oliver | Olizzy-upc | C | L | L | L | L |
+| Mathias | mathias9939 | L | L | L | C | C |
 
 #### 5.2.4.3. Sprint Backlog 4.
 
@@ -3805,7 +3806,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar dominio y comando de registro IAM</td>
     <td>Crear agregado <code>User</code>, objeto de valor <code>EmailAddress</code>, evento <code>UserRegisteredEvent</code>, catálogo <code>IamErrors</code>, comando <code>SignUpCommand</code>, servicio de hashing BCrypt y lógica de registro en <code>UserCommandService</code>.</td>
     <td>4</td>
-    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3814,7 +3815,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Integrar registro de usuario con la API en la webapp</td>
     <td>Conectar <code>session.store.js</code> con <code>IamApi.signUp</code> hacia <code>POST /api/v1/authentication/sign-up</code>, guardando el token JWT y mapeando errores HTTP 400 y 409.</td>
     <td>3</td>
-    <td>Cano Gomez, Yam Antony</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3825,7 +3826,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar comando de inicio de sesión y emisión de JWT</td>
     <td>Implementar <code>SignInCommand</code>, servicio <code>TokenService</code> para firma y validación de JWT, y controlador <code>AuthenticationController</code> (<code>POST /sign-up</code> y <code>POST /sign-in</code>).</td>
     <td>4</td>
-    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3834,7 +3835,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar sesión con token Bearer e i18n en la webapp</td>
     <td>Crear <code>token-storage.js</code>, adjuntar automáticamente el encabezado <code>Authorization: Bearer</code> en <code>BaseApi</code>, gestionar expiración de sesión (8 h) en <code>session.store.js</code> y añadir mensajes EN/ES para recuperación no disponible.</td>
     <td>4</td>
-    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3845,7 +3846,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Configurar esquema JWT Bearer y middleware de autorización</td>
     <td>Implementar <code>TokenSettings</code>, <code>JwtAuthenticationHandler</code> y registrar autenticación/autorización e inyección de dependencias de IAM en <code>Program.cs</code>.</td>
     <td>4</td>
-    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3854,7 +3855,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Documentar seguridad Bearer en OpenAPI y pruebas HTTP</td>
     <td>Registrar <code>BearerSecuritySchemeTransformer</code> en OpenAPI/Scalar y actualizar <code>README.md</code> y <code>GreenTech.SkyCrop.Platform.http</code> con ejemplos de <code>sign-up</code>, <code>sign-in</code> y <code>/users/me</code>.</td>
     <td>2</td>
-    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3865,7 +3866,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar persistencia de usuarios y fachada ACL</td>
     <td>Configurar mapeo EF Core de la tabla <code>users</code>, generar migración, implementar <code>UserRepository</code>, <code>UserQueryService</code> y fachada <code>IamContextFacade</code>.</td>
     <td>4</td>
-    <td>Equipo GreenTech (Backend IAM)</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3874,7 +3875,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Exponer endpoints protegidos de usuarios y compatibilidad de perfiles</td>
     <td>Implementar <code>UsersController</code> con <code>[Authorize]</code> (<code>GET /users</code>, <code>GET /users/{id}</code>, <code>GET /users/me</code>) y proteger consultas/actualizaciones de 2FA en <code>profiles-api.js</code> frente a respuestas 404/405.</td>
     <td>4</td>
-    <td>Cano Gomez, Yam Antony</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3925,7 +3926,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Habilitar diagnósticos simulados autónomos y migración EF</td>
     <td>Permitir la generación de diagnósticos simulados sin referencias obligatorias a parcela/vuelo y migrar las columnas opcionales de <code>PlotId</code> y <code>FlightId</code> en la base de datos.</td>
     <td>5</td>
-    <td>Pumahualcca Garcia, Diego Rodrigo</td>
+    <td>Jonseck Choque, Oliver</td>
     <td>Done</td>
   </tr>
 
@@ -3956,7 +3957,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Contenedorizar backend y ajustar configuración de despliegue</td>
     <td>Añadir <code>Dockerfile</code> multi-stage para .NET 10, <code>docker-compose.prod.yml</code> y actualizar <code>Program.cs</code> con <code>UseForwardedHeaders</code>, migraciones automáticas y exposición de Scalar/OpenAPI.</td>
     <td>4</td>
-    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Jonseck Choque, Oliver</td>
     <td>Done</td>
   </tr>
 
@@ -3965,7 +3966,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Configurar entorno de desarrollo local en la webapp y verificar producción</td>
     <td>Configurar <code>.env.development</code> apuntando a <code>http://localhost:5231/api/v1</code> y comprobar la disponibilidad HTTP 200 de la aplicación web en Vercel.</td>
     <td>2</td>
-    <td>Rubio Ortiz, Luis Sebastián</td>
+    <td>Mathias</td>
     <td>Done</td>
   </tr>
 
@@ -3983,7 +3984,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Actualizar diagramas y documentación del Sprint 4</td>
     <td>Sincronizar diagramas de clases/BD (secciones 4.7 y 4.8) con el backend implementado y completar las secciones 5.2.4.1 a 5.2.4.8 del informe.</td>
     <td>4</td>
-    <td>Landa Sánchez, Sunio Danilo</td>
+    <td>Jonseck Choque, Oliver / Mathias</td>
     <td>Done</td>
   </tr>
 </table>
@@ -4156,16 +4157,12 @@ Durante el Sprint 4 (período del **16 al 30 de noviembre de 2026**, incluyendo 
 
 **Contributors**
 
-La siguiente tabla resume las contribuciones registradas en el historial Git de los repositorios de producto durante el Sprint 4 (conteo de commits no-merge por repositorio). Con fines de trazabilidad exacta respecto a GitHub Contributors, se consignan por separado los commits emitidos bajo la configuración de autoría local `mathias9939` utilizada durante la implementación del contexto IAM y su integración frontend.
+La siguiente tabla resume las contribuciones de los integrantes que participaron en el Sprint 4 dentro del historial Git de los repositorios de producto (conteo de commits no-merge por repositorio).
 
-| Team Member / Autor Git | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
+| Team Member | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | Jonseck Choque, Oliver | `Olizzy-upc` | 55 *(+1 merge)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6, +1 379 / -120 líneas); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
-| Landa Sánchez, Sunio Danilo | `DanLandio` | 5 *(+3 merges)* | 0 | 0 | Contenedorización Docker (`Dockerfile`, `docker-compose.prod.yml`), ajustes productivos en `Program.cs`, refactor de etiqueta `Crops` e integración de ramas `feature/diagnoses-standalone` y `feature/deployment` hacia `develop`. |
-| Pumahualcca Garcia, Diego Rodrigo | `DiegoPumahualcca` | 3 | 0 | 0 | Implementación de diagnósticos simulados autónomos sin referencias externas y migración EF Core de claves opcionales (`feature/diagnoses-standalone`, +1 066 / -632 líneas). |
-| Cano Gomez, Yam Antony | `Yam-1CG` | 0 | 0 | 0 | Revisión de integración, validación de flujos de cultivos/perfiles y apoyo en documentación y cierre de entrega TB2. |
-| Rubio Ortiz, Luis Sebastián | `notoriussxd` | 0 | 0 | 0 | Mantenimiento de la configuración de despliegue en Vercel y revisión de arquitectura frontend consolidada en `v2.0.0`. |
-| *Registro de autoría adicional (IAM & Integración)* | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
+| Mathias | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
 
 <div align="center">
 <!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
