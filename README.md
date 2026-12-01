@@ -104,6 +104,7 @@ El registro reúne las modificaciones principales del informe. La autoría del d
 | 31 | 2026-10-26 | Sunio Landa      | Registro del Sprint planning 3 y la matriz de liderazgo y colaboración |
 | 32 | 2026-11-11 | Sunio Landa      | Diseño de las entrevistas de validación |
 | 33 | 2026-11-30 | Equipo GreenTech | Documentación completa del Sprint 4 (sección 5.2.4) con evidencias de desarrollo, servicios OpenAPI/Scalar, despliegue y colaboración de `skycrop-platform`, `skycrop-webapp` y `skycrop-website`. |
+| 34 | 2026-12-01 | Equipo GreenTech | Incorporación del Bounded Context `Subscriptions` y pasarela de pagos PayPal Sandbox en Sprint 4 (secciones 5.2.4.1 a 5.2.4.8), evidencias visuales de ejecución/OpenAPI y actualización de Student Outcome TB2. |
 
 <div style="page-break-after: always;"></div>
 
@@ -353,7 +354,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
   <strong>Castillo Guevara, Mathias Alejandro</strong><br>
   TB2:<br>
-  Asumió el liderazgo técnico en el diseño e implementación del Bounded Context <code>IAM</code> en <code>skycrop-platform</code> (agregado <code>User</code>, hashing BCrypt, emisión/validación de JWT Bearer, <code>AuthenticationController</code>, <code>UsersController</code>, <code>IamContextFacade</code> y documentación OpenAPI/Scalar) y lideró su integración en <code>skycrop-webapp</code> (cliente <code>IamApi</code>, <code>token-storage.js</code>, interceptor Bearer en <code>BaseApi</code>, <code>session.store.js</code> e i18n EN/ES), además de apoyar la actualización de los tableros en Trello y del informe final.<br>
+  Asumió el liderazgo técnico en el diseño e implementación de los Bounded Contexts <code>IAM</code> (agregado <code>User</code>, hashing BCrypt, emisión/validación de JWT Bearer, <code>AuthenticationController</code>, <code>UsersController</code>, <code>IamContextFacade</code> y documentación OpenAPI/Scalar) y <code>Subscriptions</code> (agregados <code>SubscriptionPlan</code>, <code>Subscription</code>, <code>Payment</code>, semilla USD, cliente <code>PayPalGateway</code> REST API v2 y controladores <code>SubscriptionPlansController</code>, <code>SubscriptionsController</code> y <code>PaymentsController</code>) en <code>skycrop-platform</code>, liderando su integración completa en <code>skycrop-webapp</code> (cliente <code>IamApi</code>, <code>token-storage.js</code>, interceptor Bearer en <code>BaseApi</code>, <code>session.store.js</code>, SDK <code>@paypal/paypal-js</code> en <code>subscriptions.vue</code> e i18n EN/ES), además de actualizar los tableros en Trello y el informe final.<br>
   </td>
 
   <td>
@@ -364,7 +365,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   <br><br> AV2: <br>
   En AV2, la distribución de responsabilidades permitió que cada integrante aportara al desarrollo del backend: diagnósticos, parcelas, IAM, notificaciones, reportes, drones, rutas y vuelos. Sunio Danilo Landa Sánchez figura como Team Leader. Estas responsabilidades técnicas y el rol de liderazgo sustentan la contribución individual al trabajo conjunto.
   <br><br> TB2: <br>
-  Para la entrega final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro ejercieron un liderazgo compartido y complementario entre la consolidación CRUD del backend y la landing page (Oliver) y la seguridad IAM con autenticación JWT Bearer e integración completa con el frontend Vue (Mathias), logrando un ecosistema coherente y operativo entre <code>skycrop-platform</code>, <code>skycrop-webapp</code>, <code>skycrop-website</code> y <code>skycrop-report</code>.
+  Para la entrega final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro ejercieron un liderazgo compartido y complementario entre la consolidación CRUD del backend y la landing page (Oliver) y la seguridad IAM con autenticación JWT Bearer, suscripciones y pasarela de pagos PayPal Sandbox integradas con el frontend Vue (Mathias), logrando un ecosistema coherente y operativo entre <code>skycrop-platform</code>, <code>skycrop-webapp</code>, <code>skycrop-website</code> y <code>skycrop-report</code>.
   </td>
   </tr>
 
@@ -416,7 +417,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
   <strong>Castillo Guevara, Mathias Alejandro</strong><br>
   TB2:<br>
-  Planificó y cumplió a tiempo las tareas de autenticación e integración del Sprint Backlog 4 (<code>UT-01</code> a <code>UT-08</code> y <code>TG-02</code>), manteniendo comunicación directa para validar compilación y contratos REST, actualizando el seguimiento en Trello (Product Backlog y Sprint Backlog 3) y documentando las evidencias finales en <code>skycrop-report</code>.<br>
+  Planificó y cumplió a tiempo las tareas de autenticación, suscripciones, pasarela PayPal Sandbox e integración del Sprint Backlog 4 (<code>UT-01</code> a <code>UT-08</code>, <code>UT-16</code> a <code>UT-19</code> y <code>TG-02</code>), manteniendo comunicación directa para validar compilación y contratos REST, actualizando el seguimiento en Trello (Product Backlog y Sprint Backlog 3) y documentando las evidencias finales en <code>skycrop-report</code>.<br>
   </td>
 
   <td>
@@ -427,7 +428,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   <br><br> AV2: <br>
   El Participant Performance Report de AV2 identifica las tareas de los cinco integrantes y registra que todos cumplieron a tiempo. La asignación explícita de módulos y el cumplimiento del plazo respaldan la organización del trabajo y el logro de los objetivos de la entrega. Este registro aporta evidencia de responsabilidades y cumplimiento; la participación inclusiva se valora junto con las demás evidencias de colaboración del equipo.
   <br><br> TB2: <br>
-  En la etapa final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro mantuvieron un entorno colaborativo e inclusivo mediante GitFlow, Conventional Commits y seguimiento en Trello, completando las 19 tareas planificadas del Sprint 4 (73 horas-persona estimadas), verificando los despliegues en GitHub Pages y Vercel, y cerrando el proyecto con trazabilidad completa entre código, diagramas e informe.
+  En la etapa final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro mantuvieron un entorno colaborativo e inclusivo mediante GitFlow, Conventional Commits y seguimiento en Trello, completando las 23 tareas planificadas del Sprint 4 (87 horas-persona estimadas), verificando los despliegues en GitHub Pages y Vercel, y cerrando el proyecto con trazabilidad completa entre código, diagramas e informe.
   </td>
   </tr>
 </table>
@@ -3691,7 +3692,7 @@ En conclusión, las herramientas de GitHub facilitaron el monitoreo de las contr
 
 #### 5.2.4.1. Sprint Planning 4.
 
-El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (Release Review), incorporando el Bounded Context de **IAM** con autenticación JWT Bearer en el backend `.NET 10`, su integración en la aplicación web Vue (`skycrop-webapp`), la expansión completa de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y reglas de transición de estado en todos los contextos implementados de `skycrop-platform`, el soporte de diagnósticos simulados autónomos y la preparación del despliegue contenedorizado con documentación OpenAPI / Scalar.
+El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (Release Review), incorporando el Bounded Context de **IAM** con autenticación JWT Bearer en el backend `.NET 10`, el Bounded Context de **Subscriptions** con pasarela de pagos **PayPal Sandbox REST API v2**, su integración en la aplicación web Vue (`skycrop-webapp`) mediante `@paypal/paypal-js`, la expansión completa de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y reglas de transición de estado en todos los contextos implementados de `skycrop-platform`, el soporte de diagnósticos simulados autónomos y la preparación del despliegue contenedorizado con documentación OpenAPI / Scalar.
 
 | **Sprint #** | Sprint 4 |
 | :--- | :--- |
@@ -3701,24 +3702,24 @@ El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (R
 | **Location** | Reunión virtual mediante Discord |
 | **Prepared By** | Jonseck Choque, Oliver |
 | **Attendees (to planning meeting)** | Jonseck Choque, Oliver / Castillo Guevara, Mathias Alejandro |
-| **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
-| **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
+| **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, la gestión real de suscripciones y pasarela de pagos, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
+| **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` y el módulo transaccional de `Subscriptions` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
 | **Sprint Goal & User Stories** | |
-| **Sprint 4 Goal** | **Nuestro enfoque está en** implementar el contexto IAM con autenticación JWT Bearer en el backend, integrarlo con la aplicación web Vue, completar las operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y diagnósticos autónomos en todos los contextos implementados del API RESTful, y preparar el despliegue contenedorizado con documentación OpenAPI/Scalar.<br>**Creemos que esto entrega** una solución segura, completa y consistente para agricultores, ingenieros agrónomos y desarrolladores que consumen los servicios de SkyCrop.<br>**Esto será confirmado cuando** los usuarios puedan registrarse e iniciar sesión obteniendo un token JWT consumido automáticamente por `skycrop-webapp`, y todos los controladores REST (`Authentication`, `Users`, `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `AerialImages`, `Diagnoses` y `Reports`) respondan conforme a sus contratos OpenAPI/Scalar y validaciones de dominio. |
+| **Sprint 4 Goal** | **Nuestro enfoque está en** implementar los contextos `IAM` (JWT Bearer) y `Subscriptions` (planes, suscripciones y pasarela de pagos PayPal Sandbox) en el backend, integrarlos con la aplicación web Vue, completar las operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y diagnósticos autónomos en todos los contextos implementados del API RESTful, y preparar el despliegue contenedorizado con documentación OpenAPI/Scalar.<br>**Creemos que esto entrega** una solución segura, completa, comercializable y consistente para agricultores, ingenieros agrónomos y desarrolladores que consumen los servicios de SkyCrop.<br>**Esto será confirmado cuando** los usuarios puedan registrarse e iniciar sesión obteniendo un token JWT consumido automáticamente por `skycrop-webapp`, gestionar sus suscripciones y pagos mediante PayPal Sandbox, y todos los controladores REST (`Authentication`, `Users`, `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `AerialImages`, `Diagnoses`, `Reports`, `Subscription Plans`, `Subscriptions` y `Payments`) respondan conforme a sus contratos OpenAPI/Scalar y validaciones de dominio. |
 | **Sprint 4 Velocity** | 24 Story Points (referencia del Sprint 3) |
-| **Sum of Story Points** | 32 Story Points |
+| **Sum of Story Points** | 40 Story Points |
 
-La selección del Sprint 4 comprende ocho historias del Product Backlog (Sección 3.3): `US-01` (2), `US-02` (2), `TS-07` (3), `TS-01` (5), `TS-02` (5), `TS-04` (5), `TS-05` (5) y `TS-03` (5), que totalizan **32 Story Points**. El valor de **24 Story Points** registrado como *Sprint 4 Velocity* corresponde a la referencia de capacidad proveniente del Sprint 3; el alcance seleccionado supera dicha referencia en 8 puntos debido al cierre integral de operaciones CRUD y de autenticación requeridas para la entrega final.
+La selección del Sprint 4 comprende diez historias del Product Backlog (Sección 3.3): `US-01` (2), `US-02` (2), `US-06` (3), `US-07` (5), `TS-07` (3), `TS-01` (5), `TS-02` (5), `TS-04` (5), `TS-05` (5) y `TS-03` (5), que totalizan **40 Story Points**. El valor de **24 Story Points** registrado como *Sprint 4 Velocity* corresponde a la referencia de capacidad proveniente del Sprint 3; el alcance seleccionado supera dicha referencia debido al cierre integral de operaciones CRUD, autenticación JWT y pasarela de pagos requeridas para la entrega final.
 
 **Resumen de estimaciones del Sprint 4**
 
 | Concepto | Valor | Interpretación |
 | :--- | :--- | :--- |
 | Capacidad de referencia | 24 Story Points | Referencia heredada de la planificación del Sprint 3. |
-| Historias seleccionadas | 8 (`US-01`, `US-02`, `TS-01` a `TS-05`, `TS-07`) | Cobertura de autenticación JWT, usuarios y contratos CRUD completos del API. |
-| Suma del alcance seleccionado | 32 Story Points | 2 + 2 + 3 + 5 + 5 + 5 + 5 + 5. |
-| Tareas planificadas | 19 (`UT-01` a `UT-15` y `TG-01` a `TG-04`) | 15 tareas vinculadas a historias y 4 tareas transversales de despliegue, landing y documentación. |
-| Esfuerzo estimado | 73 horas-persona | 61 horas-persona en historias y 12 en tareas generales; no equivale a tiempo cronometrado. |
+| Historias seleccionadas | 10 (`US-01`, `US-02`, `US-06`, `US-07`, `TS-01` a `TS-05`, `TS-07`) | Cobertura de autenticación JWT, usuarios, suscripciones/pagos PayPal y contratos CRUD completos del API. |
+| Suma del alcance seleccionado | 40 Story Points | 2 + 2 + 3 + 5 + 3 + 5 + 5 + 5 + 5 + 5. |
+| Tareas planificadas | 23 (`UT-01` a `UT-19` y `TG-01` a `TG-04`) | 19 tareas vinculadas a historias y 4 tareas transversales de despliegue, landing y documentación. |
+| Esfuerzo estimado | 87 horas-persona | 75 horas-persona en historias y 12 en tareas generales; no equivale a tiempo cronometrado. |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators.
 
@@ -3741,7 +3742,7 @@ El Sprint Backlog 4 descompone las User Stories y Technical Stories seleccionada
 </div>
 -->
 
-A continuación, se presenta la tabla de control de estado del Sprint Backlog 4. La suma del esfuerzo estimado asciende a **73 horas-persona** (61 horas-persona en tareas `UT-01` a `UT-15` y 12 horas-persona en tareas generales `TG-01` a `TG-04`). El estado `Done` remite a los entregables verificables en los repositorios documentados en las secciones 5.2.4.4 a 5.2.4.7.
+A continuación, se presenta la tabla de control de estado del Sprint Backlog 4. La suma del esfuerzo estimado asciende a **87 horas-persona** (75 horas-persona en tareas `UT-01` a `UT-19` y 12 horas-persona en tareas generales `TG-01` a `TG-04`). El estado `Done` remite a los entregables verificables en los repositorios documentados en las secciones 5.2.4.4 a 5.2.4.7.
 
 <div align="center">
 <table border="1">
@@ -3918,6 +3919,46 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
   </tr>
 
   <tr>
+    <td rowspan="2">US-06</td>
+    <td rowspan="2">Adquisición de suscripciones</td>
+    <td>UT-16</td>
+    <td>Implementar dominio, persistencia y endpoints de planes y suscripciones</td>
+    <td>Crear agregados <code>SubscriptionPlan</code> y <code>Subscription</code>, objetos de valor <code>SubscriptionStatus</code>, configuración EF Core y semilla USD (Starter, Pro, Enterprise), repositorios, servicios CQRS y controladores <code>SubscriptionPlansController</code> y <code>SubscriptionsController</code> (<code>GET /subscription-plans</code>, <code>GET /subscriptions</code>, <code>POST /subscriptions/{id}/cancel</code>).</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-17</td>
+    <td>Migrar tablas de suscripciones y pagos y configurar DI</td>
+    <td>Registrar configuración de modelo y migración EF Core para <code>subscription_plans</code>, <code>subscriptions</code> y <code>payments</code>, y habilitar el contexto <code>Subscriptions</code> en <code>Program.cs</code> y <code>ServiceCollectionExtensions</code>.</td>
+    <td>3</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td rowspan="2">US-07</td>
+    <td rowspan="2">Pagar la suscripción con tarjeta</td>
+    <td>UT-18</td>
+    <td>Implementar agregado Payment, cliente PayPal REST v2 y PaymentsController</td>
+    <td>Crear agregado <code>Payment</code>, <code>PaymentStatus</code>, <code>PayPalSettings</code>, <code>PayPalTokenCache</code>, cliente <code>PayPalGateway</code> REST API v2, <code>PaymentCommandService</code>, <code>PaymentQueryService</code> y <code>PaymentsController</code> (<code>GET /payments</code>, <code>POST /payments/paypal/orders</code>, <code>/capture</code>, <code>/cancel</code>).</td>
+    <td>4</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
+    <td>UT-19</td>
+    <td>Integrar PayPal Sandbox SDK y checkout en la webapp</td>
+    <td>Instalar <code>@paypal/paypal-js</code>, configurar <code>VITE_PAYPAL_CLIENT_ID</code> y rutas en <code>.env</code>, implementar <code>paypal-gateway.js</code>, actualizar <code>subscriptions-api.js</code> y <code>subscriptions.store.js</code>, renderizar los botones PayPal Smart Payment Buttons en <code>subscriptions.vue</code> y añadir traducciones EN/ES.</td>
+    <td>3</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
+    <td>Done</td>
+  </tr>
+
+  <tr>
     <td rowspan="4">General</td>
     <td rowspan="4">Despliegue, Landing Page y Documentación</td>
     <td>TG-01</td>
@@ -3959,10 +4000,10 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
 
 #### 5.2.4.4. Development Evidence for Sprint Review.
 
-Durante el Sprint 4 (del **16 al 30 de noviembre de 2026**), el equipo GreenTech consolidó los tres productos de software del ecosistema SkyCrop:
+Durante el Sprint 4 (del **16 de noviembre al 1 de diciembre de 2026**), el equipo GreenTech consolidó los tres productos de software del ecosistema SkyCrop:
 
-- **Web Services (`skycrop-platform`):** se integraron **94 commits** posteriores al lanzamiento `v1.0.0` (90 commits directos y 4 merges hacia `develop`), abarcando cuatro bloques principales: (1) generación de diagnósticos simulados autónomos con migración EF Core (`feature/diagnoses-standalone`), (2) empaquetado Docker y preparación productiva en `Program.cs` (`feature/deployment`), (3) implementación completa del Bounded Context **IAM** con hashing BCrypt, emisión/validación de tokens JWT Bearer, `AuthenticationController`, `UsersController` protegido y seguridad Bearer en OpenAPI/Scalar, y (4) expansión integral de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y validaciones de estado en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6).
-- **Web Application (`skycrop-webapp`):** se incorporaron **8 commits** posteriores al release `2.0.0` sobre `develop` para conectar el flujo de acceso de la aplicación Vue con el nuevo backend IAM mediante `IamApi`, almacenamiento persistente del token JWT (`token-storage.js`), interceptor automático `Authorization: Bearer` en `BaseApi`, manejo seguro de endpoints 2FA en `profiles-api.js`, traducciones EN/ES para recuperación no disponible y configuración de `.env.development` hacia `http://localhost:5231/api/v1`.
+- **Web Services (`skycrop-platform`):** se integraron **131 commits directos y 8 merges** posteriores al lanzamiento `v1.0.0` sobre `develop`, abarcando cinco bloques principales: (1) generación de diagnósticos simulados autónomos con migración EF Core (`feature/diagnoses-standalone`), (2) empaquetado Docker y preparación productiva en `Program.cs` (`feature/deployment`, `hotfix/azure`), (3) implementación completa del Bounded Context **IAM** con hashing BCrypt, emisión/validación de tokens JWT Bearer, `AuthenticationController`, `UsersController` protegido y seguridad Bearer en OpenAPI/Scalar, (4) expansión integral de operaciones CRUD (`PUT`, `PATCH`, `DELETE`) y validaciones de estado en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), y (5) implementación completa del Bounded Context **Subscriptions** con planes en USD (`Starter`, `Pro`, `Enterprise`), ciclo de vida de suscripciones, cliente **PayPal Sandbox REST API v2** (`PayPalGateway` + `PayPalTokenCache`) y controladores `SubscriptionPlansController`, `SubscriptionsController` y `PaymentsController`.
+- **Web Application (`skycrop-webapp`):** se incorporaron **13 commits** posteriores al release `2.0.0` sobre `develop`: 8 commits para conectar el flujo de acceso de la aplicación Vue con el backend IAM (`IamApi`, `token-storage.js`, interceptor `Authorization: Bearer` en `BaseApi`, 2FA en `profiles-api.js`, i18n EN/ES y `.env.development`) y 5 commits para integrar la pasarela de pagos **PayPal Sandbox** (`@paypal/paypal-js`, `paypal-gateway.js`, actualización de `subscriptions-api.js` y `subscriptions.store.js`, renderizado de *PayPal Smart Payment Buttons* en `subscriptions.vue` y traducciones EN/ES).
 - **Landing Page (`skycrop-website`):** se integraron **4 commits** posteriores a `release/3.0.0` (PR #5 y PR #6) añadiendo íconos de redes sociales y actualizando los enlaces de videos demostrativos embebidos en `index.html`, publicados automáticamente en GitHub Pages.
 
 **Repositorios de evidencia:**
@@ -3994,6 +4035,12 @@ Durante el Sprint 4 (del **16 al 30 de noviembre de 2026**), el equipo GreenTech
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`e099e27`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/e099e276cd59fb5e414f29ec59f7c319e4359e70) | `feat(reports): update reports controller.` | Incorpora `PUT`/`PATCH /api/v1/reports/{reportId}` para modificar título/propietario sin alterar el snapshot consolidado y `DELETE /api/v1/reports/{reportId}`. | `29/11/2026` |
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `hotfix` | [`f8a912b`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/f8a912b870a9b68c19ba1fbeb09fbb3bd9699efa) | `feat(drones): update drones, flight routes and flights controller.` | Completa `PUT` y `DELETE` en drones, rutas de vuelo y vuelos, además de transiciones de estado `PATCH` (`IN_PROGRESS`, `COMPLETED`, `CANCELLED`) en `FlightsController`. | `29/11/2026` |
 | [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`13b2a79`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/13b2a79783c7266140860d469b815bbe3967d0ad) | `Merge pull request #6 from .../hotfix` | Consolida en `develop` la expansión completa de operaciones CRUD en los cinco contextos de negocio (79 archivos modificados, +1 413 / -129 líneas). | `29/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`315d2e2`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/315d2e2fb10f9947c10e988927004308a7c7abee) | `feat(crops): add crop plot_id migration` | Agrega la migración EF Core para la clave foránea opcional `plot_id` en la tabla de cultivos (`crops`). | `30/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d52c7d1`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d52c7d16b690e200df39dc14443dc6138b89a701) | `fix(program): enable OpenAPI in production` | Habilita la generación de OpenAPI/Scalar y configuración Docker Compose (`b70d41d`, integrados vía PR #7 y PR #11) en entornos productivos. | `30/11/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`d25d063`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d25d0639fecd2e49d9fb97c95e21bb3f4b7b9d14) | `feat(subscriptions): add Subscription aggregate root` | Implementa los agregados raíz `SubscriptionPlan`, `Subscription` (`d25d063`) y `Payment` (`427b38c`) junto con sus objetos de valor y eventos de ciclo de vida. | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`40f8f62`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/40f8f62d108176c5649ecdb67f5778d3e832d755) | `feat(subscriptions): implement PayPalGateway REST API v2 client` | Implementa el cliente HTTP hacia PayPal Sandbox REST API v2 con caché singleton de tokens OAuth (`f2a4b71`) y servicios `SubscriptionCommandService` (`ef4f5e1`) y `PaymentCommandService` (`0cb6d49`). | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`ed2d630`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ed2d630a3393f141dda042fc52fae51ae6a05d8a) | `feat(subscriptions): add EF Core entity configuration and USD plan seed` | Configura las tablas `subscription_plans`, `subscriptions` y `payments` en MySQL con datos semilla USD (`Starter`, `Pro`, `Enterprise`) y su migración EF Core (`cbe3dbe`). | `01/12/2026` |
+| [skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform) | `develop` | [`64a6c47`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/64a6c477ee2c7a1149c411651ec3115ddbe17327) | `feat(subscriptions): add PaymentsController` | Expone `SubscriptionPlansController` (`72a0e8b`), `SubscriptionsController` (`efa5bf7`) y `PaymentsController` (`64a6c47`) y registra el contexto en `Program.cs` (`62a0223`). | `01/12/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a68c8f9`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a68c8f9d6d4553d41c25612c98a0ed79ed859bca) | `feat(iam): add session token storage helpers` | Crea `token-storage.js` para leer, escribir y depurar de forma segura la sesión y el token JWT en el almacenamiento del navegador. | `27/11/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`a4ea61c`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/a4ea61c995561851125ca97754b0240bb77a3580) | `feat(iam): add IAM API client for authentication and users` | Implementa `IamApi` (`src/iam/infrastructure/iam-api.js`) consumiendo `/authentication/sign-up`, `/authentication/sign-in`, `/users/me` y `/users/{id}`. | `27/11/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`893a12a`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/893a12a53dbe74fc01feee7f0aa8dcb6687763e2) | `feat(shared): attach bearer token in BaseApi requests` | Añade un interceptor de solicitudes en Axios dentro de `BaseApi` que adjunta automáticamente `Authorization: Bearer <token>` cuando existe sesión activa. | `27/11/2026` |
@@ -4001,6 +4048,9 @@ Durante el Sprint 4 (del **16 al 30 de noviembre de 2026**), el equipo GreenTech
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`b62b580`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/b62b580688b884639fb798e94a1069d48d67da91) | `fix(profiles): handle two-factor endpoints safely against backend API` | Maneja de forma segura las respuestas `404`/`405` en `profiles-api.js` cuando se consulta o actualiza el indicador 2FA frente al backend `.NET`. | `27/11/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`6eed571`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/6eed5712cf6621b9e1e210eef7d1b5274de1c9cd) | `feat(i18n): add Spanish message for unavailable password recovery` | Incorpora el mensaje localizado en español (complementando `34fb2a1` en inglés) cuando se invoca recuperación de contraseña aún no expuesta por el backend. | `27/11/2026` |
 | [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`e0e8bcc`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/e0e8bcc442d68c0d1050180ee03685c124aa25ff) | `chore(env): configure local backend API URL for development` | Configura `.env.development` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1` para pruebas integradas entre la webapp Vue y `skycrop-platform`. | `27/11/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`7b4675b`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/7b4675bc38164dd47f3407a1e3e0893b1c42b2fb) | `chore(deps): add @paypal/paypal-js SDK dependency` | Instala el SDK oficial `@paypal/paypal-js` y configura `VITE_PAYPAL_CLIENT_ID` y rutas de suscripciones/pagos en `.env` (`b11fc54`). | `01/12/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`f4fdb94`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/f4fdb94fc309ccc962eea1755bcdf02031de35fb) | `feat(subscriptions): integrate PayPal Sandbox gateway, API client, and store` | Crea `paypal-gateway.js` y conecta `SubscriptionsApi` (heredando de `BaseApi`) y `useSubscriptionsStore` con órdenes PayPal (`create`, `capture`, `cancel`) y cancelación de suscripciones. | `01/12/2026` |
+| [skycrop-webapp](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp) | `develop` | [`486eca0`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-webapp/commit/486eca0fbe28dee1ba347fb18ef5c49a9d7f76d4) | `feat(ui): render PayPal Smart Payment Buttons in subscription checkout` | Renderiza los *PayPal Smart Payment Buttons* en `subscriptions.vue` con confirmación de plan e importe, y añade traducciones EN/ES para el flujo de checkout (`6ee01c9`). | `01/12/2026` |
 | [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `hotfix` | [`21b4954`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/21b49541358a7276c37522887eb03496283c1c91) | `feat: add social media logos` | Incorpora íconos oficiales de redes sociales en la landing page institucional de SkyCrop. | `28/11/2026` |
 | [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `hotfix` | [`84dc7e7`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/84dc7e79c46c95e86e1cd7ae2396fb46f047e42e) | `feat: add new video links.` | Actualiza los enlaces de YouTube embebidos en `index.html` con las versiones vigentes de los videos demostrativos del producto. | `30/11/2026` |
 | [skycrop-website](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website) | `main` | [`c0b96dd`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-website/commit/c0b96dda26bf2dbc5c3b393cd9c77fbbc0e47a43) | `Merge pull request #6 from .../develop` | Integra en `main` los ajustes finales de la landing page y dispara su publicación en GitHub Pages. | `30/11/2026` |
@@ -4038,6 +4088,14 @@ Asimismo, al navegar hacia el módulo *Mis parcelas* (`/plots`), la aplicación 
   <img src="resources/imgs/chapter_5/sprint4-vista-02-parcelas-crud.png" alt="Evidencia de ejecución Sprint 4 - Listado integrado de parcelas agrícolas registradas en skycrop-webapp" width="900">
 </div>
 
+**Pasarela de pagos con PayPal Sandbox y gestión de suscripciones (`/subscriptions`)**
+
+Desde el módulo *Suscripciones* (`/subscriptions`), el usuario autenticado consulta los planes vigentes en dólares estadounidenses (`Starter`, `Pro`, `Enterprise`) provistos por `GET /api/v1/subscription-plans`, verifica su suscripción activa e historial de pagos y accede a la vista **Adquirir una suscripción**. Mediante `paypal-gateway.js` (`@paypal/paypal-js`) y `SubscriptionsApi`, la aplicación web renderiza los *PayPal Smart Payment Buttons* (*PayPal* y *Tarjeta de débito o crédito*) previa confirmación del plan e importe mensual; al aprobar la orden se invoca `POST /api/v1/payments/paypal/orders` y `POST /api/v1/payments/paypal/orders/{orderId}/capture`, mientras que si el usuario abandona la ventana de pago se ejecuta `POST /api/v1/payments/paypal/orders/{orderId}/cancel` mostrando el mensaje localizado de cancelación (*«El pago con PayPal fue cancelado antes de completarse»*), tal como se evidencia en la siguiente captura:
+
+<div align="center">
+  <img src="resources/imgs/chapter_5/sprint4-vista-03-pasarela-paypal.png" alt="Evidencia de ejecución Sprint 4 - Pasarela de pagos PayPal Sandbox en skycrop-webapp" width="900">
+</div>
+
 **Actualización de Landing Page (`skycrop-website`)**
 
 La Landing Page publicada en GitHub Pages incorpora los nuevos íconos de redes sociales (`21b4954`) y los videos embebidos actualizados (`84dc7e7`), manteniendo la redirección directa hacia la aplicación web desplegada en Vercel (`https://skycrop-website.vercel.app/home`).
@@ -4059,14 +4117,14 @@ La Landing Page publicada en GitHub Pages incorpora los nuevos íconos de redes 
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review.
 
-El servicio backend **SkyCrop Platform** (`.NET 10`, ASP.NET Core Web API, Entity Framework Core + MySQL, Cortex.Mediator) genera automáticamente la especificación **OpenAPI** en `/openapi/v1.json` y expone la interfaz interactiva **Scalar** en `/scalar` (la ruta raíz `/` redirige a `/scalar`). Durante el Sprint 4 se incorporó `BearerSecuritySchemeTransformer` (`ffb05da`) para probar directamente endpoints protegidos con tokens JWT Bearer desde la interfaz interactiva, se habilitó la publicación de OpenAPI/Scalar independientemente del entorno (`d7c410f`) y se documentaron todos los recursos CRUD en sus diez controladores REST bajo el prefijo `/api/v1`.
+El servicio backend **SkyCrop Platform** (`.NET 10`, ASP.NET Core Web API, Entity Framework Core + MySQL, Cortex.Mediator) genera automáticamente la especificación **OpenAPI** en `/openapi/v1.json` y expone la interfaz interactiva **Scalar** en `/scalar` (la ruta raíz `/` redirige a `/scalar`). Durante el Sprint 4 se incorporó `BearerSecuritySchemeTransformer` (`ffb05da`) para probar directamente endpoints protegidos con tokens JWT Bearer desde la interfaz interactiva, se habilitó la publicación de OpenAPI/Scalar independientemente del entorno (`d7c410f`, `d52c7d1`) y se documentaron todos los recursos CRUD y transaccionales en sus trece controladores REST bajo el prefijo `/api/v1` (incluyendo los siete Bounded Contexts implementados: `IAM`, `Plots`, `Crops`, `Drones`/`Monitoring`, `Diagnoses`, `Reports` y `Subscriptions`).
 
 - **Repositorio de Web Services:** [https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform)
 - **Rutas de documentación OpenAPI / Scalar:**
   - Interfaz interactiva (Scalar): `https://localhost:7172/scalar` (local HTTPS) / `http://localhost:8080/scalar` (contenedor Docker) / `{BASE_URL}/scalar`
   - Esquema OpenAPI JSON: `{BASE_URL}/openapi/v1.json`
 - **Archivo de colección HTTP de pruebas:** [`GreenTech.SkyCrop.Platform.http`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/blob/develop/GreenTech.SkyCrop.Platform/GreenTech.SkyCrop.Platform.http)
-- **Commits relacionados con documentación y contratos REST:** [`d7c410f`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d7c410ff1a8faf8e880caeb95d308ea563848172) (`feature/deployment`), [`ffb05da`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ffb05daf52fcb0f0fb5c00fc573c1571aa5a4b12) (`develop`), [`a16be89`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/a16be89d11b68727acaca1e6668b80a46dc51b8a) (`develop`) y [`13b2a79`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/13b2a79783c7266140860d469b815bbe3967d0ad) (`develop`).
+- **Commits relacionados con documentación y contratos REST:** [`d7c410f`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d7c410ff1a8faf8e880caeb95d308ea563848172) (`feature/deployment`), [`ffb05da`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/ffb05daf52fcb0f0fb5c00fc573c1571aa5a4b12) (`develop`), [`a16be89`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/a16be89d11b68727acaca1e6668b80a46dc51b8a) (`develop`), [`13b2a79`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/13b2a79783c7266140860d469b815bbe3967d0ad) (`develop`), [`d52c7d1`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/d52c7d16b690e200df39dc14443dc6138b89a701) (`develop`) y [`64a6c47`](https://github.com/upc-pre-202620-1asi0730-8093-greentech/skycrop-platform/commit/64a6c477ee2c7a1149c411651ec3115ddbe17327) (`develop`).
 
 **Catálogo consolidado de endpoints RESTful implementados (Sprint 4)**
 
@@ -4086,14 +4144,17 @@ El servicio backend **SkyCrop Platform** (`.NET 10`, ASP.NET Core Web API, Entit
 | `/api/v1/aerial-images` *(alias `/aerialImages`)* | `GET` | `GET /api/v1/aerial-images` <br> `GET /api/v1/aerial-images/{id}` | Path `id` ≥ 1 (para consulta individual). | `200 OK` (`AerialImageResource` o lista de imágenes asociadas a vuelos) / `404 Not Found`. | `{BASE_URL}/scalar#tag/aerialimages` |
 | `/api/v1/diagnoses` y `/{id}` / `/{id}/map` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET /api/v1/diagnoses?plotId={id}` <br> `GET /api/v1/diagnoses/{id}/map` <br> `POST` / `PUT` / `PATCH` / `DELETE` | `POST` (`GenerateDiagnosisResource`): `scenario` (`HEALTHY`, `WATER_STRESS`, `PEST`) y opcionalmente el trío `plotId`, `flightId`, `imageIds`. `PUT`/`PATCH` (`UpdateDiagnosisResource`): `observations`. | `201 Created` (`DiagnosisResource` con `status`, `averageNdvi`, `anomalies`); `GET /{id}/map` devuelve `DiagnosisMapResource` (`AVAILABLE`, `PARTIAL` o `UNAVAILABLE`); `204 No Content` en `DELETE` (`409` si está en proceso). | `{BASE_URL}/scalar#tag/diagnoses` |
 | `/api/v1/reports` y `/{reportId}` | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | `GET` / `POST /api/v1/reports` <br> `GET` / `PUT` / `PATCH` / `DELETE /api/v1/reports/{reportId}` | Header opcional `Accept-Language`. `POST` (`CreateReportResource`): metadatos, métricas, `ndviEvolution`, `performance`; `PUT`/`PATCH` (`UpdateReportResource`): `title`, `owner`. | `200 OK` / `201 Created` (`ReportResource` con `metrics`, `ndviEvolution` y `performance`) / `204 No Content` en `DELETE`. | `{BASE_URL}/scalar#tag/reports` |
+| `/api/v1/subscription-plans` | `GET` | `GET /api/v1/subscription-plans` | Público (`AllowAnonymous`). Sin parámetros obligatorios. | `200 OK`: arreglo de `SubscriptionPlanResource` (`id`, `name`, `price`, `currency: "USD"`, `features`) para `Starter` ($19.00), `Pro` ($49.00) y `Enterprise` ($99.00). | `{BASE_URL}/scalar#tag/subscription-plans` |
+| `/api/v1/subscriptions` y `/{id}/cancel` | `GET`, `POST` | `GET /api/v1/subscriptions` <br> `POST /api/v1/subscriptions/{id}/cancel` | Header `Authorization: Bearer <token>`. Path `id` ≥ 1 en `/cancel`. | `200 OK`: lista de `SubscriptionResource` del usuario autenticado o la suscripción cancelada (`404` no encontrada, `409` si no está activa). | `{BASE_URL}/scalar#tag/subscriptions` |
+| `/api/v1/payments` y `/paypal/orders/*` | `GET`, `POST` | `GET /api/v1/payments` <br> `POST /api/v1/payments/paypal/orders` <br> `POST /api/v1/payments/paypal/orders/{orderId}/capture` <br> `POST /api/v1/payments/paypal/orders/{orderId}/cancel` | Header `Authorization: Bearer <token>`. Body `POST /orders` (`CreatePayPalOrderResource`): `planId`. Path `orderId` (PayPal Order ID) en `/capture` y `/cancel`. | `200 OK`: `PaymentResource[]` en `GET`; `PayPalOrderCreatedResource` (`orderId`, `subscriptionId`, `paymentId`, `amount`, `currency`, `status`) en creación; `PayPalOrderOutcomeResource` (`payment`, `subscription` activa por 1 mes o cancelada) en `/capture` y `/cancel` (`400`/`404`/`409`/`422`/`502`). | `{BASE_URL}/scalar#tag/payments` |
 
-Todos los endpoints utilizan el formato estándar **RFC 7807 ProblemDetails** (`ProblemDetailsFactory` y `GlobalExceptionHandler`) para respuestas de error (`400`, `401`, `403`, `404`, `409`, `503`) y soportan localización mediante el encabezado `Accept-Language` con las culturas `en-US`, `en`, `es-419` y `es`.
+Todos los endpoints utilizan el formato estándar **RFC 7807 ProblemDetails** (`ProblemDetailsFactory` y `GlobalExceptionHandler`) para respuestas de error (`400`, `401`, `403`, `404`, `409`, `422`, `502`, `503`) y soportan localización mediante el encabezado `Accept-Language` con las culturas `en-US`, `en`, `es-419` y `es`.
 
 **Evidencia de interacción con Scalar / OpenAPI**
 
-La interfaz de Scalar permite autenticar la sesión ingresando el token Bearer obtenido desde `POST /api/v1/authentication/sign-in` y probar de forma interactiva los recursos de los seis Bounded Contexts implementados.
+La interfaz de Scalar permite autenticar la sesión ingresando el token Bearer obtenido desde `POST /api/v1/authentication/sign-in` y probar de forma interactiva los recursos de los Bounded Contexts implementados.
 
-En la siguiente captura de la documentación desplegada localmente sobre `http://localhost:5231` (`GreenTech.SkyCrop.Platform | v1`, especificación `OAS 3.1.1`) se observa el panel lateral izquierdo con todos los controladores expuestos (`Reports`, `Plots`, `Authentication`, `Users`, `AerialImages`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses`, `Crops` y esquemas `Models`). En particular, el módulo `Reports` aparece desplegado con las operaciones completas del Sprint 4 (`Get report by Id`, `Update report metadata` por `PATCH` y `PUT`, `Delete a report`, `Create a Report` y `Get all reports`), junto con la descarga del esquema OpenAPI, la selección de autenticación (`Auth Type`) y los ejemplos listos en bibliotecas cliente (`Shell`, `Ruby`, `Node.js`, `PHP` y `Python`):
+En la siguiente captura de la documentación desplegada localmente sobre `http://localhost:5231` (`GreenTech.SkyCrop.Platform | v1`, especificación `OAS 3.1.1`) se observa el panel lateral izquierdo con los controladores expuestos (`Reports`, `Plots`, `Authentication`, `Users`, `AerialImages`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses`, `Crops` y esquemas `Models`), incorporando posteriormente los tags `Subscription Plans`, `Subscriptions` y `Payments` al registrar el módulo de suscripciones y pagos PayPal (`62a0223`). En particular, el módulo `Reports` aparece desplegado con las operaciones completas del Sprint 4 (`Get report by Id`, `Update report metadata` por `PATCH` y `PUT`, `Delete a report`, `Create a Report` y `Get all reports`), junto con la descarga del esquema OpenAPI, la selección de autenticación (`Auth Type`) y los ejemplos listos en bibliotecas cliente (`Shell`, `Ruby`, `Node.js`, `PHP` y `Python`):
 
 <div align="center">
   <img src="resources/imgs/chapter_5/sprint4-scalar-openapi.png" alt="Interacción con Scalar OpenAPI (GreenTech.SkyCrop.Platform v1) - Sprint 4" width="900">
@@ -4101,23 +4162,23 @@ En la siguiente captura de la documentación desplegada localmente sobre `http:/
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review.
 
-Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y de la Aplicación Web, y se incorporó la infraestructura de empaquetado Docker y configuración de variables de entorno para el despliegue productivo del backend `.NET 10` (`skycrop-platform`).
+Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y de la Aplicación Web, y se incorporó la infraestructura de empaquetado Docker y configuración de variables de entorno para el despliegue productivo del backend `.NET 10` (`skycrop-platform`), incluyendo las credenciales de autenticación JWT y pasarela PayPal Sandbox.
 
 | Producto | Plataforma / Proveedor | URL de despliegue | Estado / Verificación |
 | :--- | :--- | :--- | :--- |
 | Landing Page (`skycrop-website`) | GitHub Pages | [https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/](https://upc-pre-202620-1asi0730-8093-greentech.github.io/skycrop-website/) | **HTTP 200** — Verificado el `30/11/2026` tras publicar PR #6 (`c0b96dd`). |
 | Web Application (`skycrop-webapp`) | Vercel | [https://skycrop-website.vercel.app/home](https://skycrop-website.vercel.app/home) (y `/login`) | **HTTP 200** — Verificado el `30/11/2026` para las rutas `/home` y `/login` con reescritura SPA (`vercel.json`). |
-| Web Services (`skycrop-platform`) | Docker (`.NET 10`) + MySQL *(listo para despliegue en nube)* | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: *[Colocar URL pública definitiva al aprovisionar instancia remota]* | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`); migraciones EF Core automáticas al iniciar. |
+| Web Services (`skycrop-platform`) | Docker (`.NET 10`) + MySQL *(listo para despliegue en nube)* | Local / Contenedor: `http://localhost:8080/scalar` (`https://localhost:7172/scalar`) <br> Nube: *[Colocar URL pública definitiva al aprovisionar instancia remota]* | Contenedorizado mediante `Dockerfile` (`d4a8830`) y `docker-compose.prod.yml` (`e779648`, `b70d41d`); migraciones EF Core automáticas al iniciar (incluyendo `users`, `crops.plot_id`, `subscription_plans`, `subscriptions` y `payments`). |
 
 **Pasos y configuración del despliegue en Sprint 4**
 
 1. **Web Services (`skycrop-platform`):**
    - **Construcción multi-stage (`Dockerfile`):** utiliza `mcr.microsoft.com/dotnet/sdk:10.0` para restaurar y publicar `GreenTech.SkyCrop.Platform` en modo `Release`, y empaqueta los binarios en la imagen ligera `mcr.microsoft.com/dotnet/aspnet:10.0` exponiendo el puerto `8080` (`ASPNETCORE_HTTP_PORTS=8080`).
-   - **Orquestación (`docker-compose.prod.yml`):** define el servicio `api` con la imagen `skycrop-platform-wa:1.0.0`, mapeando `8080:8080` e inyectando las variables de entorno `ASPNETCORE_ENVIRONMENT`, `DATABASE_URL`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA` y `TokenSettings__Secret` (o `JWT_SECRET` según `appsettings.Production.json`).
-   - **Ajustes productivos (`Program.cs`):** habilita `UseForwardedHeaders` para operar detrás de balanceadores/proxies inversos, ejecuta `context.Database.Migrate()` automáticamente en el arranque para aplicar migraciones pendientes (incluyendo las nuevas tablas/columnas de `users` y `diagnoses`), expande variables de entorno en la cadena de conexión y publica `/openapi/v1.json` y `/scalar`.
+   - **Orquestación (`docker-compose.prod.yml`):** define el servicio `api` con la imagen `skycrop-platform-wa:1.0.0`, mapeando `8080:8080` e inyectando las variables de entorno `ASPNETCORE_ENVIRONMENT`, `DATABASE_URL`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret` y las credenciales de PayPal Sandbox (`PayPal__ClientId`, `PayPal__ClientSecret`, `PayPal__BaseUrl`).
+   - **Ajustes productivos (`Program.cs`):** habilita `UseForwardedHeaders` para operar detrás de balanceadores/proxies inversos, ejecuta `context.Database.Migrate()` automáticamente en el arranque para aplicar migraciones pendientes (incluyendo las nuevas tablas/columnas de `users`, `diagnoses`, `crops`, `subscription_plans`, `subscriptions` y `payments`), expande variables de entorno en la cadena de conexión y publica `/openapi/v1.json` y `/scalar` en todos los entornos (`d52c7d1`).
 2. **Web Application (`skycrop-webapp`):**
    - Mantiene la publicación continua en Vercel desde `main` con `npm ci`, `npm run build` (salida `dist`) y reescritura de rutas SPA en `vercel.json`.
-   - En desarrollo local, el commit `e0e8bcc` configura `.env.development` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1` para integrarse directamente contra la instancia local del backend `.NET 10` con autenticación JWT. Para promover `develop` a producción en Vercel, basta actualizar `VITE_SKYCROP_API_URL` con la URL pública del backend desplegado.
+   - En desarrollo local, los commits `e0e8bcc` y `b11fc54` configuran `.env.development` y `.env` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1`, las rutas `/subscription-plans`, `/subscriptions`, `/payments` y `VITE_PAYPAL_CLIENT_ID` para el SDK `@paypal/paypal-js`. Para promover `develop` a producción en Vercel, basta actualizar `VITE_SKYCROP_API_URL` con la URL pública del backend desplegado.
 3. **Landing Page (`skycrop-website`):**
    - Despliegue automático mediante GitHub Pages desde la rama `main` tras la integración de los pull requests #5 y #6 (`c0b96dd`), verificado con respuesta `HTTP 200` el 30/11/2026.
 
@@ -4128,7 +4189,7 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
 
-Durante el Sprint 4 (período del **16 al 30 de noviembre de 2026**, incluyendo los commits de `feature/diagnoses-standalone` integrados a `develop` el 18/11/2026), el trabajo colaborativo se concentró en la consolidación del backend `skycrop-platform` (**90 commits directos y 4 merges** en `v1.0.0..develop`), la integración de autenticación JWT en `skycrop-webapp` (**8 commits** en `2.0.0..develop`) y los ajustes finales de la Landing Page `skycrop-website` (**2 commits directos y 2 merges** en `20b2f42..main`).
+Durante el Sprint 4 (período del **16 de noviembre al 1 de diciembre de 2026**, incluyendo los commits de `feature/diagnoses-standalone` integrados a `develop` el 18/11/2026), el trabajo colaborativo se concentró en la consolidación del backend `skycrop-platform` (**131 commits directos y 8 merges** en `v1.0.0..develop`), la integración de autenticación JWT y pasarela de pagos PayPal Sandbox en `skycrop-webapp` (**13 commits** en `2.0.0..develop`) y los ajustes finales de la Landing Page `skycrop-website` (**2 commits directos y 2 merges** en `20b2f42..main`).
 
 **Contributors**
 
@@ -4136,8 +4197,8 @@ La siguiente tabla resume las contribuciones de los integrantes que participaron
 
 | Team Member | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| Jonseck Choque, Oliver | `Olizzy-upc` | 55 *(+1 merge)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6, +1 379 / -120 líneas); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
-| Castillo Guevara, Mathias Alejandro | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
+| Jonseck Choque, Oliver | `Olizzy-upc` | 59 *(+4 merges)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6), ajustes Docker Compose, habilitación de OpenAPI en producción (`d52c7d1`, PR #7/#9/#11, `+1 495 / -143` líneas en `skycrop-platform`); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
+| Castillo Guevara, Mathias Alejandro | `mathias9939` | 64 | 13 | 0 | Implementación completa del Bounded Context `IAM` (BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF), migración `crop.plot_id` (`315d2e2`) e implementación íntegra del Bounded Context `Subscriptions` con pasarela **PayPal Sandbox REST API v2**, semilla USD y controladores REST en `skycrop-platform` (`+6 007 / -2` líneas); integración JWT (`IamApi`, `token-storage.js`, interceptor `BaseApi`, `session.store.js`, 2FA) e integración completa de **PayPal Sandbox SDK** (`@paypal/paypal-js`, `paypal-gateway.js`, `subscriptions-api.js`, `subscriptions.store.js`, `subscriptions.vue` e i18n EN/ES) en `skycrop-webapp` (`+672 / -223` líneas). |
 
 <div align="center">
 <!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
@@ -4147,8 +4208,8 @@ La siguiente tabla resume las contribuciones de los integrantes que participaron
 **Insights / Pulse**
 
 El análisis del historial de ramas y pull requests durante el Sprint 4 refleja una actividad sostenida de integración hacia `develop` y `main`:
-- **`skycrop-platform` (`v1.0.0..develop`):** **90 commits no-merge** y **4 commits de integración** (`feature/diagnoses-standalone`, `feature/deployment` y **PR #6** desde `hotfix`), con **+4 337 adiciones** y **-2 436 eliminaciones** acumuladas en el sprint.
-- **`skycrop-webapp` (`2.0.0..develop`):** **8 commits enfocados** en la integración del cliente HTTP y almacenamiento de sesión JWT contra la API `.NET 10` (**+175 adiciones** y **-77 eliminaciones**).
+- **`skycrop-platform` (`v1.0.0..develop`):** **131 commits no-merge** y **8 commits de integración** (`feature/diagnoses-standalone`, `feature/deployment`, **PR #6**, **PR #7**, **PR #9** y **PR #11**), con **+8 439 adiciones** y **-2 270 eliminaciones** acumuladas en el sprint.
+- **`skycrop-webapp` (`2.0.0..develop`):** **13 commits enfocados** en la integración de autenticación JWT Bearer y pasarela de pagos PayPal Sandbox contra la API `.NET 10` (**+672 adiciones** y **-223 eliminaciones**).
 - **`skycrop-website` (`release/3.0.0..main`):** **2 pull requests integrados** (**PR #5** `hotfix` → `develop` y **PR #6** `develop` → `main`) publicando los ajustes finales en GitHub Pages.
 
 <div align="center">
