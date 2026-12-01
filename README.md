@@ -42,20 +42,6 @@ Proyecto
 </tr>
 
 <tr>
-<td style="border: none;">U202423973
-</td>
-<td style="border: none;">Landa Sánchez, Sunio Danilo
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202423775
-</td>
-<td style="border: none;">Cano Gomez, Yam Antony
-</td>
-</tr>
-
-<tr>
 <td style="border: none;">U202312912
 </td>
 <td style="border: none;">Jonseck Choque, Oliver
@@ -63,16 +49,9 @@ Proyecto
 </tr>
 
 <tr>
-<td style="border: none;">U202310349
+<td style="border: none;">U202410783
 </td>
-<td style="border: none;">Rubio Ortiz, Luis Sebastián
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202219266
-</td>
-<td style="border: none;">Pumahualcca Garcia, Diego Rodrigo
+<td style="border: none;">Castillo Guevara, Mathias Alejandro
 </td>
 </tr>
 </table>
@@ -361,6 +340,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Asumió el módulo de reportes, con listado y vistas de detalle, como parte de la implementación conjunta de las funcionalidades del sprint.
   <br>AV2:<br>
   Asumió el desarrollo del backend de IAM y notificaciones, aportando al trabajo conjunto en la gestión de identidad y acceso y en las notificaciones del sistema.<br>
+  TB2:<br>
+  Lideró la expansión integral de operaciones CRUD (<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code>) en los controladores REST de <code>Plots</code>, <code>Crops</code>, <code>Drones</code>, <code>FlightRoutes</code>, <code>Flights</code>, <code>Diagnoses</code> y <code>Reports</code> del backend <code>skycrop-platform</code>, además de las actualizaciones finales de la landing page <code>skycrop-website</code> y la consolidación de la entrega TB2.<br>
 
   <strong>Luis Sebastián Rubio Ortiz</strong><br>
   AV1:<br>
@@ -369,6 +350,10 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Asumió el registro de parcelas y sus vistas de detalle. Complementó este trabajo con la integración de la mock API, la configuración de despliegue y la actualización del informe.
   <br>AV2:<br>
   Asumió el desarrollo del backend de drones, notificaciones, rutas y vuelos. Su participación complementó la distribución de módulos del equipo e incluyó el área de notificaciones, también asignada a Oliver.<br>
+
+  <strong>Castillo Guevara, Mathias Alejandro</strong><br>
+  TB2:<br>
+  Asumió el liderazgo técnico en el diseño e implementación del Bounded Context <code>IAM</code> en <code>skycrop-platform</code> (agregado <code>User</code>, hashing BCrypt, emisión/validación de JWT Bearer, <code>AuthenticationController</code>, <code>UsersController</code>, <code>IamContextFacade</code> y documentación OpenAPI/Scalar) y lideró su integración en <code>skycrop-webapp</code> (cliente <code>IamApi</code>, <code>token-storage.js</code>, interceptor Bearer en <code>BaseApi</code>, <code>session.store.js</code> e i18n EN/ES), además de apoyar la actualización de los tableros en Trello y del informe final.<br>
   </td>
 
   <td>
@@ -378,6 +363,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   La distribución de módulos permitió organizar el trabajo conjunto en parcelas, cultivos, drones, diagnósticos y reportes. Las contribuciones se relacionan con el objetivo compartido de presentar una primera versión del frontend y con las evidencias de desarrollo y ejecución del Sprint 2.
   <br><br> AV2: <br>
   En AV2, la distribución de responsabilidades permitió que cada integrante aportara al desarrollo del backend: diagnósticos, parcelas, IAM, notificaciones, reportes, drones, rutas y vuelos. Sunio Danilo Landa Sánchez figura como Team Leader. Estas responsabilidades técnicas y el rol de liderazgo sustentan la contribución individual al trabajo conjunto.
+  <br><br> TB2: <br>
+  Para la entrega final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro ejercieron un liderazgo compartido y complementario entre la consolidación CRUD del backend y la landing page (Oliver) y la seguridad IAM con autenticación JWT Bearer e integración completa con el frontend Vue (Mathias), logrando un ecosistema coherente y operativo entre <code>skycrop-platform</code>, <code>skycrop-webapp</code>, <code>skycrop-website</code> y <code>skycrop-report</code>.
   </td>
   </tr>
 
@@ -416,6 +403,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Trabajó en el listado y los detalles de reportes, completando su módulo dentro del conjunto de vistas seleccionado para el avance.
   <br>AV2:<br>
   Desarrolló el backend de IAM y notificaciones dentro del alcance asignado. El registro de desempeño señala que cumplió a tiempo; la responsabilidad de notificaciones aparece compartida con Luis Sebastián dentro de la distribución del equipo.<br>
+  TB2:<br>
+  Planificó y ejecutó las tareas del Sprint Backlog 4 asociadas a los contextos de negocio (<code>UT-09</code> a <code>UT-15</code>, <code>TG-01</code> y <code>TG-03</code>), integrando los cambios mediante Pull Requests en GitFlow y coordinando el cierre técnico del release.<br>
 
   <strong>Luis Sebastián Rubio Ortiz</strong><br>
   AV1:<br>
@@ -424,6 +413,10 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   Organizó los cambios de parcelas y las correcciones del informe en ramas y commits. Incorporó las capturas de ejecución y la documentación de los servicios y del despliegue para relacionar el avance con sus evidencias.
   <br>AV2:<br>
   Desarrolló el backend de drones, notificaciones, rutas y vuelos conforme a las responsabilidades registradas para AV2. El registro de desempeño señala que cumplió a tiempo, aportando los módulos asignados a la entrega del equipo.<br>
+
+  <strong>Castillo Guevara, Mathias Alejandro</strong><br>
+  TB2:<br>
+  Planificó y cumplió a tiempo las tareas de autenticación e integración del Sprint Backlog 4 (<code>UT-01</code> a <code>UT-08</code> y <code>TG-02</code>), manteniendo comunicación directa para validar compilación y contratos REST, actualizando el seguimiento en Trello (Product Backlog y Sprint Backlog 3) y documentando las evidencias finales en <code>skycrop-report</code>.<br>
   </td>
 
   <td>
@@ -433,6 +426,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
   La planificación, el backlog y las evidencias de implementación vinculan las metas del sprint con entregables verificables. La publicación del frontend permite acceder a la primera versión de la aplicación. Las capturas documentan los estados visibles de las vistas y complementan el historial de desarrollo para evaluar el alcance presentado.
   <br><br> AV2: <br>
   El Participant Performance Report de AV2 identifica las tareas de los cinco integrantes y registra que todos cumplieron a tiempo. La asignación explícita de módulos y el cumplimiento del plazo respaldan la organización del trabajo y el logro de los objetivos de la entrega. Este registro aporta evidencia de responsabilidades y cumplimiento; la participación inclusiva se valora junto con las demás evidencias de colaboración del equipo.
+  <br><br> TB2: <br>
+  En la etapa final TB2, Jonseck Choque, Oliver y Castillo Guevara, Mathias Alejandro mantuvieron un entorno colaborativo e inclusivo mediante GitFlow, Conventional Commits y seguimiento en Trello, completando las 19 tareas planificadas del Sprint 4 (73 horas-persona estimadas), verificando los despliegues en GitHub Pages y Vercel, y cerrando el proyecto con trazabilidad completa entre código, diagramas e informe.
   </td>
   </tr>
 </table>
@@ -460,49 +455,21 @@ Consolidarse como una empresa *AgTech* líder y referente en Latinoamérica, emp
 
 ### 1.1.2. Perfiles de integrantes del equipo 
 
-| **Integrante** |Pumahualcca Garcia, Diego Rodrigo|
-| :--- | :--- |
-| **Código del Estudiante** |u202219266|
-| **Carrera** |Ingeniería de software|
-| **Descripción** | Tiene 21 años e interés en la tecnología y la programación. Busca especializarse en ciberseguridad y desarrollar videojuegos en su tiempo libre. |
-| **Foto** | <img src="resources/imgs/IntegranteDiego.jpeg" alt="Diego" width="200" height="240">  |
-
---------------
-
-
-| **Integrante** | Cano Gomez Yam Antony Gabriel |
-| :--- | :--- |
-| **Código del Estudiante** | U202423775 |
-| **Carrera** | Ingeniería de Software |
-| **Descripción** | Estudia Ingeniería de Software y tiene 20 años. Cuenta con habilidades analíticas y lógicas aplicadas a la programación. Busca oportunidades para ampliar sus conocimientos y aplicarlos en proyectos académicos y personales. |
-| **Foto** | <img src="resources/imgs/chapter_2/Yam.png" alt="Yam" width="200" height="240">  |
-
-----------------------
-
-| **Integrante** | Jonseck Choque Oliver |
+| **Integrante** | Jonseck Choque, Oliver |
 | :--- | :--- |
 | **Código del Estudiante** | U202312912 |
 | **Carrera** | Ingeniería de Software |
 | **Descripción** | Tiene 21 años y desarrolla proyectos personales de programación desde su ingreso a la universidad. Realiza trabajos independientes de forma ocasional. |
-| **Foto** | <img src="resources/imgs/Integrante Oliver.jpeg" alt="Integrante Oliver"> |
+| **Foto** | <img src="resources/imgs/Integrante Oliver.jpeg" alt="Integrante Oliver" width="200"> |
 
 ---------------------
 
-| **Integrante** | Sunio Danilo Landa Sánchez |
+| **Integrante** | Castillo Guevara, Mathias Alejandro |
 | :--- | :--- |
-| **Código del Estudiante** | U202423973 |
-| **Carrera** |Ingeniería de Software|
-| **Descripción** | Tiene 20 años, facilidad para aprender y disposición para colaborar con su equipo. |
-| **Foto** | <img src="resources/imgs/foto-landa.jpeg" alt="Sunio" width="200" height="240"> |
-
----------------------
-
-| **Integrante** | Luis Sebastián Rubio Ortiz |
-| :--- | :--- |
-| **Código del Estudiante** | U202310349 |
+| **Código del Estudiante** | U202410783 |
 | **Carrera** | Ingeniería de Software |
-| **Descripción** | Estudia Ingeniería de Software y tiene 20 años. Se interesa por aprender tecnologías de programación y colaborar en proyectos de equipo. Cuenta con conocimientos de C#, C++, JavaScript, Python y TypeScript. |
-| **Foto** | <img src="resources/imgs/foto-sebastian.jpeg" alt="Luis Sebastián Rubio Ortiz" width="200"> |
+| **Descripción** | Tiene 19 años, estudia Ingeniería de Software, le gusta la programación y le apasiona aprender nuevas tecnologías. |
+| **Foto** | <img src="resources/imgs/foto-mathias.png" alt="Castillo Guevara, Mathias Alejandro" width="200"> |
 
 ## 1.2. Solution Profile 
 
@@ -3733,7 +3700,7 @@ El Sprint 4 se enfoca en consolidar la plataforma SkyCrop para la entrega TB2 (R
 | **Time** | 14:00 PM |
 | **Location** | Reunión virtual mediante Discord |
 | **Prepared By** | Jonseck Choque, Oliver |
-| **Attendees (to planning meeting)** | Jonseck Choque, Oliver / Mathias |
+| **Attendees (to planning meeting)** | Jonseck Choque, Oliver / Castillo Guevara, Mathias Alejandro |
 | **Sprint 3 Review Summary** | Durante el Sprint 3 se publicó la versión inicial `v1.0.0` del backend (`skycrop-platform`) bajo arquitectura DDD/CQRS con Entity Framework Core y MySQL para los contextos `Plots`, `Crops`, `Drones`, `Diagnoses` y `Reports`, así como la versión `v2.0.0` de la aplicación web (`skycrop-webapp`) con vista `Home`, manejo de ruta `404`, `BaseApi` y vistas adicionales de perfil, suscripciones, notificaciones y colaboradores. Quedaron pendientes la implementación del contexto `IAM` en el backend con tokens JWT, su conexión con el frontend, la cobertura completa de operaciones de actualización y eliminación (`PUT`/`PATCH`/`DELETE`) en los controladores REST y la configuración contenedorizada para despliegue productivo. |
 | **Sprint 3 Retrospective Summary** | La retrospectiva destacó la coherencia estructural lograda con DDD, CQRS, Conventional Commits y GitFlow. Como oportunidades de mejora se acordó completar el contexto `IAM` antes de cerrar la integración cliente-servidor, uniformizar los contratos de actualización y eliminación en todos los recursos REST, habilitar la documentación interactiva OpenAPI/Scalar para entornos desplegados y sincronizar los diagramas y evidencias del informe con el código implementado. |
 | **Sprint Goal & User Stories** | |
@@ -3760,7 +3727,7 @@ A continuación, se detalla la matriz de liderazgo y colaboración (LACX) para l
 | Team Member (Last Name, First Name) | GitHub Username | Frontend (Vue)<br>Leader (L) / Collaborator (C) | Backend (.NET RESTful API)<br>Leader (L) / Collaborator (C) | Integración & Pruebas<br>Leader (L) / Collaborator (C) | Project Documentation<br>Leader (L) / Collaborator (C) | Software Deployment<br>Leader (L) / Collaborator (C) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | Jonseck Choque, Oliver | Olizzy-upc | C | L | L | L | L |
-| Mathias | mathias9939 | L | L | L | C | C |
+| Castillo Guevara, Mathias Alejandro | mathias9939 | L | L | L | C | C |
 
 #### 5.2.4.3. Sprint Backlog 4.
 
@@ -3806,7 +3773,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar dominio y comando de registro IAM</td>
     <td>Crear agregado <code>User</code>, objeto de valor <code>EmailAddress</code>, evento <code>UserRegisteredEvent</code>, catálogo <code>IamErrors</code>, comando <code>SignUpCommand</code>, servicio de hashing BCrypt y lógica de registro en <code>UserCommandService</code>.</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3815,7 +3782,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Integrar registro de usuario con la API en la webapp</td>
     <td>Conectar <code>session.store.js</code> con <code>IamApi.signUp</code> hacia <code>POST /api/v1/authentication/sign-up</code>, guardando el token JWT y mapeando errores HTTP 400 y 409.</td>
     <td>3</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3826,7 +3793,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar comando de inicio de sesión y emisión de JWT</td>
     <td>Implementar <code>SignInCommand</code>, servicio <code>TokenService</code> para firma y validación de JWT, y controlador <code>AuthenticationController</code> (<code>POST /sign-up</code> y <code>POST /sign-in</code>).</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3835,7 +3802,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar sesión con token Bearer e i18n en la webapp</td>
     <td>Crear <code>token-storage.js</code>, adjuntar automáticamente el encabezado <code>Authorization: Bearer</code> en <code>BaseApi</code>, gestionar expiración de sesión (8 h) en <code>session.store.js</code> y añadir mensajes EN/ES para recuperación no disponible.</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3846,7 +3813,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Configurar esquema JWT Bearer y middleware de autorización</td>
     <td>Implementar <code>TokenSettings</code>, <code>JwtAuthenticationHandler</code> y registrar autenticación/autorización e inyección de dependencias de IAM en <code>Program.cs</code>.</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3855,7 +3822,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Documentar seguridad Bearer en OpenAPI y pruebas HTTP</td>
     <td>Registrar <code>BearerSecuritySchemeTransformer</code> en OpenAPI/Scalar y actualizar <code>README.md</code> y <code>GreenTech.SkyCrop.Platform.http</code> con ejemplos de <code>sign-up</code>, <code>sign-in</code> y <code>/users/me</code>.</td>
     <td>2</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3866,7 +3833,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Implementar persistencia de usuarios y fachada ACL</td>
     <td>Configurar mapeo EF Core de la tabla <code>users</code>, generar migración, implementar <code>UserRepository</code>, <code>UserQueryService</code> y fachada <code>IamContextFacade</code>.</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3875,7 +3842,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Exponer endpoints protegidos de usuarios y compatibilidad de perfiles</td>
     <td>Implementar <code>UsersController</code> con <code>[Authorize]</code> (<code>GET /users</code>, <code>GET /users/{id}</code>, <code>GET /users/me</code>) y proteger consultas/actualizaciones de 2FA en <code>profiles-api.js</code> frente a respuestas 404/405.</td>
     <td>4</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3966,7 +3933,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Configurar entorno de desarrollo local en la webapp y verificar producción</td>
     <td>Configurar <code>.env.development</code> apuntando a <code>http://localhost:5231/api/v1</code> y comprobar la disponibilidad HTTP 200 de la aplicación web en Vercel.</td>
     <td>2</td>
-    <td>Mathias</td>
+    <td>Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 
@@ -3984,7 +3951,7 @@ A continuación, se presenta la tabla de control de estado del Sprint Backlog 4.
     <td>Actualizar diagramas y documentación del Sprint 4</td>
     <td>Sincronizar diagramas de clases/BD (secciones 4.7 y 4.8) con el backend implementado y completar las secciones 5.2.4.1 a 5.2.4.8 del informe.</td>
     <td>4</td>
-    <td>Jonseck Choque, Oliver / Mathias</td>
+    <td>Jonseck Choque, Oliver / Castillo Guevara, Mathias Alejandro</td>
     <td>Done</td>
   </tr>
 </table>
@@ -4162,7 +4129,7 @@ La siguiente tabla resume las contribuciones de los integrantes que participaron
 | Team Member | GitHub Username | Commits `skycrop-platform` | Commits `skycrop-webapp` | Commits `skycrop-website` | Descripción de aportes principales en Sprint 4 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | Jonseck Choque, Oliver | `Olizzy-upc` | 55 *(+1 merge)* | 0 | 2 *(+2 merges)* | Expansión completa CRUD (`PUT`/`PATCH`/`DELETE`) en `Plots`, `Crops`, `Drones`, `FlightRoutes`, `Flights`, `Diagnoses` y `Reports` (PR #6, +1 379 / -120 líneas); íconos de redes sociales y actualización de enlaces de video en `skycrop-website`. |
-| Mathias | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
+| Castillo Guevara, Mathias Alejandro | `mathias9939` | 27 | 8 | 0 | Implementación completa del Bounded Context `IAM` con BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF y documentación HTTP en `skycrop-platform` (+1 851 / -2 líneas); cliente `IamApi`, `token-storage.js`, interceptor Bearer en `BaseApi`, actualización de `session.store.js`, manejo seguro de 2FA en `profiles-api.js` e i18n EN/ES en `skycrop-webapp` (+175 / -77 líneas). |
 
 <div align="center">
 <!-- Insertar captura de GitHub Contributors de skycrop-platform / skycrop-webapp para el Sprint 4 -->
