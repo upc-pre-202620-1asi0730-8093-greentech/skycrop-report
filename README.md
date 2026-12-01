@@ -4409,7 +4409,7 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
 
 <div align="center">
 <!-- Insertar capturas del despliegue en nube / ejecución del contenedor Docker y panel de Vercel -->
-<img src="resources/imgs/chapter_5/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900">
+<img src="resources/imgs/sprint4-deployment-01.png" alt="Evidencia de despliegue - Sprint 4" width="900">
 </div>
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
@@ -4426,7 +4426,7 @@ La siguiente tabla resume las contribuciones de los integrantes que participaron
 | Castillo Guevara, Mathias Alejandro | `mathias9939` | 64 | 13 | 0 | Implementación completa del Bounded Context `IAM` (BCrypt, JWT Bearer, `AuthenticationController`, `UsersController`, migración EF), migración `crop.plot_id` (`315d2e2`) e implementación íntegra del Bounded Context `Subscriptions` con pasarela **PayPal Sandbox REST API v2**, semilla USD y controladores REST en `skycrop-platform` (`+6 007 / -2` líneas); integración JWT (`IamApi`, `token-storage.js`, interceptor `BaseApi`, `session.store.js`, 2FA) e integración completa de **PayPal Sandbox SDK** (`@paypal/paypal-js`, `paypal-gateway.js`, `subscriptions-api.js`, `subscriptions.store.js`, `subscriptions.vue` e i18n EN/ES) en `skycrop-webapp` (`+672 / -223` líneas). |
 
 <div align="center">
-<img src="resources/imgs/chapter_5/Sprint4-contributors.png" alt="GitHub Contributors del repositorio skycrop-platform - Sprint 4" width="900">
+<img src="resources/imgs/Contributors-TB2.png.png" alt="GitHub Contributors - Sprint 4" width="900">
 </div>
 
 La captura corresponde al repositorio `skycrop-platform`, donde se concentra la mayor parte del trabajo del sprint. Los aportes en `skycrop-webapp` y `skycrop-website` se indican en la tabla anterior.
@@ -4439,7 +4439,7 @@ El análisis del historial de ramas y pull requests durante el Sprint 4 refleja 
 - **`skycrop-website` (`release/3.0.0..main`):** **2 pull requests integrados** (**PR #5** `hotfix` → `develop` y **PR #6** `develop` → `main`) publicando los ajustes finales en GitHub Pages.
 
 <div align="center">
-<img src="resources/imgs/Sprint4-insights.png" alt="GitHub Insights del repositorio skycrop-platform - Sprint 4" width="900">
+<img src="resources/imgs/Insights-TB2.png" alt="GitHub Insights - Sprint 4" width="900">
 </div>
 
 La captura corresponde al repositorio `skycrop-platform`; la actividad de `skycrop-webapp` y `skycrop-website` se resume en los puntos anteriores.
@@ -4728,11 +4728,6 @@ El Video About-the-Product tiene orientación promocional. Está dirigido a los 
 | Agricultores | Drago Duarte | «Registrar mis parcelas en el mapa y ver los datos de siembra es muy sencillo. Con los diagnósticos puedo ubicar rápido las anomalías como el estrés hídrico y saber exactamente por dónde empezar a revisar en el campo.» | 01:40 |
 | Ingenieros agrónomos | Yamil Tejada | «La plataforma separa muy bien las parcelas, drones, diagnósticos y reportes. Me permite revisar la ficha del terreno, definir rutas con varios puntos y consultar resultados por parcela para orientar mis asesorías.» | 01:40 |
 | Ingenieros agrónomos | Ana Camila Patricio | «Poder filtrar diagnósticos por parcela y abrir el detalle con la severidad y ubicación me ayuda mucho a priorizar qué terreno visitar cuando tengo varias parcelas pendientes.» | 01:40 |
-
-<div align="center">
-  <img src="resources/imgs/about-the-product-testimonios.png" alt="Testimonios de usuarios en el Video About-the-Product" width="700">
-</div>
-
 
 
 <div style="page-break-after: always;"></div>
