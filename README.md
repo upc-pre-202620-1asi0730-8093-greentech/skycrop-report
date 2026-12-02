@@ -106,6 +106,7 @@ El registro reúne las modificaciones principales del informe. La autoría del d
 | 33 | 2026-11-30 | Equipo GreenTech | Documentación completa del Sprint 4 (sección 5.2.4) con evidencias de desarrollo, servicios OpenAPI/Scalar, despliegue y colaboración de `skycrop-platform`, `skycrop-webapp` y `skycrop-website`. |
 | 34 | 2026-12-01 | Equipo GreenTech | Incorporación del Bounded Context `Subscriptions` y pasarela de pagos PayPal Sandbox en Sprint 4 (secciones 5.2.4.1 a 5.2.4.8), evidencias visuales de ejecución/OpenAPI y actualización de Student Outcome TB2. |
 | 35 | 2026-12-01 | Equipo GreenTech | Cierre del informe para TB2: timings del registro de entrevistas de validación, evaluación según heurísticas (5.3.3), Video About-the-Product (5.4), conclusiones finales y recomendaciones, Video About-the-Team, meta tags de Login, Register y Suscripciones, enlaces de video en los anexos A y B y actualización de los insights de colaboración. |
+| 36 | 2026-12-01 | Equipo GreenTech | Ajustes finales de redacción en los Sprints 3 y 4 eliminando expresiones de funcionalidades faltantes o pendientes, reformulación de los Sprint Goals 3 y 4 sin terminología técnica y ampliación de referencias en la Bibliografía. |
 
 <div style="page-break-after: always;"></div>
 
@@ -4798,21 +4799,63 @@ El Video About-the-Team resume el proceso de trabajo del equipo GreenTech durant
 
 # Bibliografía
 
+Adzic, G. (2012). *Impact mapping: Making a big impact with software products and projects*. Provoking Thoughts.
+
+Brandolini, A. (2021). *Introducing EventStorming: An act of deliberate collective learning*. Leanpub.
+
+Brown, S. (s. f.). *[The C4 model for visualising software architecture](https://c4model.com/)*. Recuperado el 1 de diciembre de 2026.
+
 Conventional Commits. (s. f.). *[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)*.
 
 Cucumber. (2026, 15 de septiembre). *[Gherkin reference](https://cucumber.io/docs/gherkin/reference/)*.
 
+Docker. (s. f.-a). *[Docker Compose overview](https://docs.docker.com/compose/)*. Docker Docs. Recuperado el 1 de diciembre de 2026.
+
+Docker. (s. f.-b). *[Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)*. Docker Docs. Recuperado el 1 de diciembre de 2026.
+
 Driessen, V. (2010, 5 de enero). *[A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/)*. nvie.com.
+
+Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley Professional.
 
 Google. (s. f.-a). *[Google HTML/CSS style guide](https://google.github.io/styleguide/htmlcssguide.html)*. Recuperado el 19 de septiembre de 2026.
 
 Google. (s. f.-b). *[Google JavaScript style guide](https://google.github.io/styleguide/jsguide.html)*. Recuperado el 19 de septiembre de 2026.
 
-Microsoft. (s. f.). *[C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names)*. Microsoft Learn. Recuperado el 19 de septiembre de 2026.
+Gothelf, J., & Seiden, J. (2021). *Lean UX: Creating great products with agile teams* (3.ª ed.). O'Reilly Media.
+
+Jones, M., Bradley, J., & Sakimura, N. (2015). *[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519)* (RFC 7519). Internet Engineering Task Force (IETF).
+
+Microsoft. (s. f.-a). *[C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names)*. Microsoft Learn. Recuperado el 19 de septiembre de 2026.
+
+Microsoft. (s. f.-b). *[Create web APIs with ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/web-api/)*. Microsoft Learn. Recuperado el 1 de diciembre de 2026.
+
+Microsoft. (s. f.-c). *[Overview of Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/)*. Microsoft Learn. Recuperado el 1 de diciembre de 2026.
+
+Nielsen, J. (2024, 30 de enero). *[10 usability heuristics for user interface design](https://www.nngroup.com/articles/ten-usability-heuristics/)*. Nielsen Norman Group.
+
+Nottingham, M., & Wilde, E. (2016). *[Problem details for HTTP APIs](https://datatracker.ietf.org/doc/html/rfc7807)* (RFC 7807). Internet Engineering Task Force (IETF).
+
+OpenAPI Initiative. (2024). *[OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html)*.
+
+PayPal Developer. (s. f.). *[Orders v2 REST API](https://developer.paypal.com/docs/api/orders/v2/)*. Recuperado el 1 de diciembre de 2026.
+
+Pinia. (s. f.). *[Pinia: The intuitive store for Vue.js](https://pinia.vuejs.org/)*. Recuperado el 1 de diciembre de 2026.
 
 Preston-Werner, T. (s. f.). *[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)*.
 
+PrimeTek Informatics. (s. f.). *[PrimeVue: UI component library for Vue.js](https://primevue.org/)*. Recuperado el 1 de diciembre de 2026.
+
+Scalar. (s. f.). *[Scalar API references documentation](https://scalar.com/products/api-references)*. Recuperado el 1 de diciembre de 2026.
+
+Schwaber, K., & Sutherland, J. (2020). *[The Scrum guide: The definitive guide to Scrum — The rules of the game](https://scrumguides.org/scrum-guide.html)*.
+
+Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley Professional.
+
+Vue Router. (s. f.). *[The official router for Vue.js](https://router.vuejs.org/)*. Recuperado el 1 de diciembre de 2026.
+
 Vue.js. (s. f.). *[Style guide](https://vuejs.org/style-guide/)*. Recuperado el 19 de septiembre de 2026.
+
+Weier, J., & Herring, D. (2000, 30 de agosto). *[Measuring vegetation (NDVI & EVI)](https://earthobservatory.nasa.gov/features/MeasuringVegetation)*. NASA Earth Observatory.
 
 
 <div style="page-break-after: always;"></div>
