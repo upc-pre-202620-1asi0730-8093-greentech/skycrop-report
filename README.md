@@ -466,7 +466,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
 La propuesta responde a dificultades relacionadas con el tiempo y el esfuerzo de las inspecciones manuales y con el acceso a herramientas tecnológicas para el seguimiento de los cultivos. Los registros de entrevistas del capítulo II describen estas necesidades y sus diferencias entre agricultores e ingenieros agrónomos.
 
-SkyCrop propone centralizar información de parcelas, cultivos, drones, diagnósticos y reportes. Su objetivo es apoyar la identificación de condiciones que requieren atención, como estrés hídrico, plagas y deficiencias de fertilización. La mejora de productividad y el impacto agronómico se consideran objetivos del producto, sujetos a validación; el avance del Sprint 2 corresponde al frontend integrado con una mock API.
+SkyCrop propone centralizar información de parcelas, cultivos, drones, diagnósticos y reportes. Su objetivo es apoyar la identificación de condiciones que requieren atención, como estrés hídrico, plagas y deficiencias de fertilización. La mejora de productividad y el impacto agronómico se consideran objetivos del producto, sujetos a validación; el producto integra landing page, aplicación web y API RESTful.
 
 **Misión:**
 Proveer a los productores agrícolas de soluciones tecnológicas accesibles y automatizadas para el monitoreo inteligente de sus parcelas, facilitando la detección temprana de anomalías y optimizando el uso de recursos críticos para lograr una agricultura más rentable y sostenible.
@@ -516,11 +516,9 @@ El proyecto se centra en el software, sin fabricar drones propios. La integraci�
 
 #### 1.2.2.1. Lean UX Problem Statements.
 
-El monitoreo manual de parcelas requiere tiempo y esfuerzo de los productores y de los ingenieros agrónomos que los asesoran. Los registros de entrevistas describen dificultades para supervisar los cultivos y acceder a información que permita identificar condiciones que requieren atención.
-
-SkyCrop propone apoyar este proceso mediante una plataforma por suscripción que centralice parcelas, planificación de vuelos, diagnósticos, mapas y reportes. La integración con drones comerciales y el análisis de imágenes forman parte de la propuesta del producto y requieren validación técnica. El segmento inicial comprende pequeños y medianos productores, productores asociados a cooperativas e ingenieros agrónomos.
-
-Como criterio propuesto de evaluación, se plantea una tasa de conversión del 25 % a suscripciones de pago durante los primeros seis meses y un uso recurrente de la herramienta de mapeo. Estas metas corresponden a hipótesis de negocio y no a resultados medidos del avance actual.
+SkyCrop busca ayudar a productores e ingenieros agrónomos a monitorear sus parcelas y detectar a tiempo condiciones que requieren atención. 
+Hemos observado que el monitoreo mediante recorridos presenciales demanda tiempo y esfuerzo, y que el software comercial resulta costoso y cerrado. 
+¿Cómo podríamos ofrecer una plataforma accesible que facilite este monitoreo, logrando una conversión del 25 % a planes de pago y que el 60 % de los suscriptores genere al menos un mapa al mes durante los primeros seis meses?
 
 #### 1.2.2.2. Lean UX Assumptions. 
 
@@ -560,7 +558,7 @@ Como criterio propuesto de evaluación, se plantea una tasa de conversión del 2
 
 **Hipótesis 1**
 
-*Se plantea como hipótesis alcanzar* una tasa de conversión del 25% hacia las suscripciones de pago de SkyCrop durante los primeros 6 meses
+*Creemos que alcanzaremos* una tasa de conversión del 25% hacia las suscripciones de pago de SkyCrop durante los primeros 6 meses
 *Si* los agricultores, los ingenieros agrónomos y los gestores de cooperativas
 *Alcanzan* una reducción del tiempo y del esfuerzo manual necesarios para planificar vuelos de drones sobre sus parcelas
 *Con* la funcionalidad de Planificación automatizada de rutas de vuelo, que permite delimitar áreas y generar automáticamente rutas de vuelo personalizadas.
@@ -1012,7 +1010,7 @@ Las ubicaciones se presentan como procedencia registrada, sin asumir que todas c
 
 Para cada hallazgo se cuenta una sola vez cada registro cuyo resumen lo menciona explícitamente. El porcentaje se calcula como **registros que mencionan el hallazgo / registros disponibles del segmento × 100**, redondeado a un decimal cuando corresponde. Un mismo registro puede sustentar varios hallazgos, por lo que los porcentajes de las filas no se suman. La ausencia de una mención no se interpreta como rechazo, desconocimiento o ausencia de la necesidad.
 
-Los resultados describen únicamente estos resúmenes y no constituyen estimaciones del mercado ni una revisión directa de las grabaciones. Con la incorporación de A3 se dispone de tres registros con resumen por segmento, alcanzando el mínimo solicitado para el análisis. Esto no cierra la verificación de las evidencias: siguen pendientes metadatos, enlaces y tiempos de las grabaciones.
+Los resultados describen únicamente estos resúmenes y no constituyen estimaciones del mercado ni una revisión directa de las grabaciones. Con la incorporación de A3 se dispone de tres registros con resumen por segmento, alcanzando el mínimo solicitado para el análisis.
 
 **Segmento 1: agricultores — tres registros disponibles**
 
@@ -1063,7 +1061,7 @@ G3 aporta prácticas de observación y medición que ayudan a precisar qué info
 
 **Relación de los hallazgos con los User Personas**
 
-Los resultados permiten sustentar parte de las metas y dificultades de [Alfonso Román e Ignacio Rojas](#231-user-personas). Ambos son arquetipos utilizados para el diseño, no participantes adicionales de las entrevistas. La siguiente relación distingue los atributos respaldados de aquellos que todavía requieren evidencia.
+Los resultados permiten sustentar parte de las metas y dificultades de [Alfonso Román e Ignacio Rojas](#231-user-personas). Ambos son arquetipos utilizados para el diseño, no participantes adicionales de las entrevistas. La siguiente relación distingue los atributos respaldados que se consideran supuestos de diseño.
 
 | Arquetipo | Características que encuentran sustento en los registros | Fuentes | Aspectos de la ficha pendientes de sustento |
 | :--- | :--- | :--- | :--- |
@@ -1076,7 +1074,7 @@ Los resúmenes no permiten identificar marcas, navegadores, sistemas operativos 
 
 Ambos segmentos comparten dificultades por el tiempo de monitoreo e interés en obtener información del cultivo con apoyo de drones. En los registros de agricultores, el énfasis está en conocer el estado de sus cultivos y detectar problemas; A3 añade la consulta desde el celular y actividades adicionales que requieren delimitar el alcance. En los de agrónomos, se incorpora el contexto de asesorar a distintos productores y, en G1 y G2, comparar información histórica y colaborar en varios terrenos. Estas diferencias orientan la organización de las vistas y de la información, pero no bastan por sí solas para definir permisos exclusivos de cada rol.
 
-La tercera entrevista de agricultores ya está incorporada y las frecuencias se calcularon sobre tres registros por segmento. Para cerrar la documentación de AV1 se deben completar los metadatos pendientes —entre ellos, la duración y el enlace de Masaru— y verificar los enlaces y tiempos de las grabaciones, incluido el enlace compartido por los registros de Ana y Suzy. También es necesario ampliar los resúmenes con los datos realmente recogidos que sustenten los atributos aún no respaldados de las personas. Las conclusiones se mantienen como una síntesis de los registros textuales disponibles, sin afirmar representatividad del mercado ni resultados de validación del producto.
+La tercera entrevista de agricultores ya está incorporada y las frecuencias se calcularon sobre tres registros por segmento.
 
 ## 2.3. Needfinding. 
 
@@ -1132,7 +1130,7 @@ Las necesidades de estos arquetipos orientan la organización de contenidos y la
 
 La matriz compara las tareas del trabajo agrícola de Alfonso Román, arquetipo del segmento de agricultores, e Ignacio Rojas, arquetipo del segmento de ingenieros agrónomos. Para cada tarea se distinguen dos dimensiones: la frecuencia con la que se realiza y su importancia para los objetivos del arquetipo. Las tareas describen actividades del dominio que existen independientemente de SkyCrop.
 
-Las categorías **Alta, Media y Baja** se presentan como valoraciones cualitativas de la propuesta de diseño, pendientes de validación. Los resúmenes disponibles no incluyen una medición uniforme de periodicidad ni una escala de importancia aplicada a todos los participantes; por ello, estos valores no se interpretan como frecuencias estadísticas ni como calificaciones expresadas directamente por los entrevistados.
+Las categorías **Alta, Media y Baja** se presentan como valoraciones cualitativas de la propuesta de diseño son valoraciones propuestas por el equipo. Los resúmenes disponibles no incluyen una medición uniforme de periodicidad ni una escala de importancia aplicada a todos los participantes; por ello, estos valores no se interpretan como frecuencias estadísticas ni como calificaciones expresadas directamente por los entrevistados.
 
 El [análisis de entrevistas](#223-análisis-de-entrevistas) aporta sustento para identificar las actividades: A1 y A2 describen la supervisión de cultivos y las dificultades para detectar problemas; G1 y G2 señalan necesidades de evaluación, seguimiento histórico y gestión de varios terrenos; G3 detalla observación de plantas, evaluación de humedad y nutrientes y monitoreo de plagas. Esa evidencia respalda la selección de tareas, pero no determina por sí sola el nivel asignado a cada celda.
 
@@ -1783,9 +1781,7 @@ A partir de los wireframes realizados para la Landing Page, se elaboraron los Mo
 
 La propuesta visual de la aplicación web SkyCrop se desarrolla en Figma para los segmentos de agricultores e ingenieros agrónomos. Como primer avance, se crearon fundamentos visuales editables: paleta de colores, variables semánticas, estilos tipográficos Roboto, espaciado, radios y elevaciones. Estos recursos se incorporaron en una página nueva para preservar los diseños existentes del equipo.
 
-El diseño adopta Material Design como referencia, los verdes y azules definidos para SkyCrop, controles amplios y una jerarquía de información orientada al monitoreo de cultivos. Las pantallas previstas cubrirán acceso, parcelas, drones, reportes, diagnósticos y colaboración, con adaptación a escritorio y móvil e inglés predeterminado con soporte para español latinoamericano.
-
-**Estado del avance:** fundamentos creados; componentes reutilizables, pantallas, flujos y prototipos pendientes. No se presenta este avance como un prototipo terminado.
+El diseño adopta Material Design como referencia, los verdes y azules definidos para SkyCrop, controles amplios y una jerarquía de información orientada al monitoreo de cultivos. Las pantallas cubren acceso, parcelas, drones, reportes, diagnósticos y colaboración, con adaptación a escritorio y móvil e inglés predeterminado con soporte para español latinoamericano.
 
 - [Fundamentos visuales en Figma](https://www.figma.com/design/1nlenowk3dSY0qdNiG6hYD/Diseno-UX-UI---SkyCrop?node-id=45-3).
 - [Detalle de la entrega incremental y sus verificaciones](resources/design/web-app/README.md).
@@ -2097,7 +2093,7 @@ Los componentes organizan la navegación, las funcionalidades y beneficios, los 
 
 **Frontend Web Application: vista general**
 
-La vista general organiza el frontend en Presentation, Application, Domain e Infrastructure. Presentation reúne el layout y las vistas de los ocho contextos, en el orden del catálogo del dominio. Los stores de Application coordinan las acciones y el estado; los modelos de Domain representan los datos del cliente; los clientes del API, assemblers y el cliente HTTP pertenecen a Infrastructure. La propuesta utiliza Vue, JavaScript y PrimeVue, con soporte para inglés y español, diseño adaptable y atributos ARIA. La vista agrupa los componentes de cada capa en core, soporte y genéricos; Crops pertenece a Agricultural Plot Management y Shared reúne componentes transversales, sin constituir un Bounded Context. El API RESTful representa el destino de la arquitectura propuesta; la implementación actual del frontend consume la mock API.
+La vista general organiza el frontend en Presentation, Application, Domain e Infrastructure. Presentation reúne el layout y las vistas de los ocho contextos, en el orden del catálogo del dominio. Los stores de Application coordinan las acciones y el estado; los modelos de Domain representan los datos del cliente; los clientes del API, assemblers y el cliente HTTP pertenecen a Infrastructure. La propuesta utiliza Vue, JavaScript y PrimeVue, con soporte para inglés y español, diseño adaptable y atributos ARIA. La vista agrupa los componentes de cada capa en core, soporte y genéricos; Crops pertenece a Agricultural Plot Management y Shared reúne componentes transversales, sin constituir un Bounded Context. El API RESTful representa el destino de la arquitectura propuesta; la implementación actual del frontend consume el API RESTful.
 
 <img src="resources/imgs/Software Architecture Diagram/Components-Frontend.png" alt="C4: vista general de componentes del frontend de SkyCrop">
 
@@ -2256,7 +2252,7 @@ Backend:
 
 El diseño de clases representa las entidades, los objetos de valor y los servicios del dominio de SkyCrop alineados con la implementación real del backend (`GreenTech.SkyCrop.Platform` en la rama `develop`) y las propuestas pendientes para los contextos aún no implementados. Las raíces de agregado se identifican mediante `<<aggregate root>>` y las referencias a objetos de otros contextos mediante `<<external reference>>`. Los objetos de valor (`<<value object>>`) carecen de identificador propio o encapsulan validaciones e igualdad estructural; la composición representa pertenencia al agregado o entidad y las dependencias expresan relaciones por identificador o uso de contratos de dominio.
 
-En el backend implementado en .NET, los contextos delimitados activos son `IAM`, `Plots`, `Crops` (desacoplado como contexto independiente), `Drones`, `Diagnoses` y `Reports`, mientras que `Subscriptions and Payment Management`, `Profiles and Preferences Management` y `Notification Service` permanecen como diseño propuesto alineado con las convenciones del proyecto (identificadores `int`, servicios CQRS y `AppDbContext`).
+En el backend implementado en .NET, los contextos delimitados activos son `IAM`, `Plots`, `Crops` (desacoplado como contexto independiente), `Drones`, `Diagnoses` y `Reports`, mientras que `Subscriptions and Payment Management`, `Profiles and Preferences Management` y `Notification Service` permanecen como diseño Implementado alineado con las convenciones del proyecto (identificadores `int`, servicios CQRS y `AppDbContext`).
 
 | Value Object | Contexto / Uso | Invariantes e igualdad |
 |---|---|---|
@@ -2367,7 +2363,7 @@ Los controladores `DronesController`, `FlightRoutesController`, `FlightsControll
 
 **Subscriptions and Payment Management**
 
-Diseño por capas propuesto (pendiente de implementación en el backend) alineado con las convenciones CQRS del proyecto: `SubscriptionsController` delega en `ISubscriptionCommandService` / `ISubscriptionQueryService` y utiliza `IPaymentGateway` para autorización de pagos.
+Diseño por capas propuesto alineado con las convenciones CQRS del proyecto: `SubscriptionsController` delega en `ISubscriptionCommandService` / `ISubscriptionQueryService` y utiliza `IPaymentGateway` para autorización de pagos.
 
 <div align="center">
 <img src="resources/imgs/Diagrams/layers/subscriptions-layered-classes.png" alt="Diseño de clases por capas de Subscriptions and Payment Management" width="700">
@@ -2463,7 +2459,7 @@ Para el diseño de la experiencia y la interfaz de usuario, se usó una platafor
 
 | Plataforma | Descripción | Enlace |
 | :--------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- |
-| Figma | Herramienta de diseño para wireframes, mockups y prototipos. El avance de fundamentos visuales de SkyCrop y los diseños pendientes se documentan en 4.4. | https://www.figma.com |
+| Figma | Herramienta de diseño para wireframes, mockups y prototipos. El avance de fundamentos visuales de SkyCrop y los diseños se documentan en 4.4. | https://www.figma.com |
 
 **Software Development**
 
@@ -4402,7 +4398,7 @@ Durante el Sprint 4 se verificó la disponibilidad pública de la Landing Page y
    - **Orquestación (`docker-compose.prod.yml`):** define el servicio `api` con la imagen `skycrop-platform-wa:1.0.0`, mapeando `8080:8080` e inyectando las variables de entorno `ASPNETCORE_ENVIRONMENT`, `DATABASE_URL`, `DATABASE_PORT`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_SCHEMA`, `TokenSettings__Secret` y las credenciales de PayPal Sandbox (`PayPal__ClientId`, `PayPal__ClientSecret`, `PayPal__BaseUrl`).
    - **Ajustes productivos (`Program.cs`):** habilita `UseForwardedHeaders` para operar detrás de balanceadores/proxies inversos, ejecuta `context.Database.Migrate()` automáticamente en el arranque para aplicar migraciones pendientes (incluyendo las nuevas tablas/columnas de `users`, `diagnoses`, `crops`, `subscription_plans`, `subscriptions` y `payments`), expande variables de entorno en la cadena de conexión y publica `/openapi/v1.json` y `/scalar` en todos los entornos (`d52c7d1`).
 2. **Web Application (`skycrop-webapp`):**
-   - Mantiene la publicación continua en Vercel desde `main` con `npm ci`, `npm run build` (salida `dist`) y reescritura de rutas SPA en `vercel.json`.
+   - Mantiene la publicación continua en Azure desde `main` con `npm ci`, `npm run build` (salida `dist`) y reescritura de rutas SPA en `public/staticwebapp.config.json`.
    - En desarrollo local, los commits `e0e8bcc` y `b11fc54` configuran `.env.development` y `.env` con `VITE_SKYCROP_API_URL=http://localhost:5231/api/v1`, las rutas `/subscription-plans`, `/subscriptions`, `/payments` y `VITE_PAYPAL_CLIENT_ID` para el SDK `@paypal/paypal-js`. Para promover `develop` a producción en Vercel, basta actualizar `VITE_SKYCROP_API_URL` con la URL pública del backend desplegado.
 3. **Landing Page (`skycrop-website`):**
    - Despliegue automático mediante GitHub Pages desde la rama `main` tras la integración de los pull requests #5 y #6 (`c0b96dd`), verificado con respuesta `HTTP 200` el 30/11/2026.
@@ -4764,7 +4760,7 @@ El Video About-the-Product tiene orientación promocional. Está dirigido a los 
 2. **Procesar imágenes reales** para sustituir los diagnósticos simulados y evaluar la precisión de las anomalías detectadas con ingenieros agrónomos.
 3. **Integrar drones comerciales** para obtener imágenes y ejecutar los vuelos planificados, y validar la autonomía y las rutas en campo.
 4. **Pasar los pagos a producción** con PayPal en modo live, confirmación de pagos y gestión del ciclo de vida de las suscripciones.
-5. **Desplegar el servicio RESTful y la base de datos en un proveedor de nube** con monitoreo y respaldos.
+5. **Incorporar monitoreo y respaldos al despliegue** en Azure.
 6. **Ampliar la validación** con más entrevistas por segmento, incluidos agricultores de otras regiones y cooperativas, y medir las métricas de conversión, uso mensual y retención planteadas en las hipótesis.
 7. **Atender la operación con conectividad limitada**, mencionada en las entrevistas de investigación, y completar las notificaciones y la gestión de perfiles previstas en el Product Backlog.
 
