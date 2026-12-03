@@ -131,7 +131,7 @@ La captura de **Pulse** corresponde al período del **15 de noviembre al 1 de di
 </div>
 
 <div align="center">
-  <img src="resources/imgs/chapter_0/Contributors-TB2.png.png" alt="Contributors del repositorio skycrop-report para TB2" width="800">
+  <img src="resources/imgs/chapter_0/Contributors-TB2.png" alt="Contributors del repositorio skycrop-report para TB2" width="800">
 </div>
 
 Los valores de Pulse y de Contributors provienen de consultas distintas y no se suman. La cantidad de commits describe actividad registrada; la evaluación de la colaboración se complementa con los artefactos elaborados, la matriz de liderazgo y colaboración del Sprint 4 y el Participant Performance Report de TB2.
