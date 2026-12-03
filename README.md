@@ -1,65 +1,20 @@
-<div align="center" style="margin-top: -5px; font-size: 18pt;">
-<img src="resources/imgs/UPC_logo_transparente.png" alt="UPC_logo_transparente" style="width: 15%; height: auto;">
-
-<br>
-Universidad Peruana de Ciencias Aplicadas
-
-Carrera de Ingeniería de Software
-
-**1ASI0730**
-
-**Aplicaciones Web**
-
-NRC
-
-**8093**
-
-**Informe del Trabajo Final**
-
-Docente
-
-**Bautista Ubillús, Efrain Ricardo**
-
-Equipo
-
-**GreenTech**
-
-Proyecto
-
-**SkyCrop**
-
-
-**Integrantes**
-
-<table style="border: none; border-collapse: collapse;">
-<tr>
-<td style="border: none;">
-  <strong>Código</strong>
-</td>
-<td style="border: none;">
-  <strong>Apellidos y Nombres</strong>
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202312912
-</td>
-<td style="border: none;">Jonseck Choque, Oliver
-</td>
-</tr>
-
-<tr>
-<td style="border: none;">U202410783
-</td>
-<td style="border: none;">Castillo Guevara, Mathias Alejandro
-</td>
-</tr>
+<div align="center" style="text-align: center; font-size: 19.5pt; line-height: 1.4;">
+<img src="resources/imgs/UPC_logo_transparente.png" alt="UPC_logo_transparente" style="width: 22%; height: auto; margin-bottom: 34px;">
+<p style="margin: 0 0 34px 0;">Universidad Peruana de Ciencias Aplicadas<br>Carrera de Ingeniería de Software</p>
+<p style="margin: 0 0 34px 0;"><strong>1ASI0730<br>Aplicaciones Web</strong></p>
+<p style="margin: 0 0 34px 0;">NRC: <strong>8093</strong></p>
+<p style="margin: 0 0 34px 0;"><strong>Informe del Trabajo Final</strong></p>
+<p style="margin: 0 0 34px 0;">Docente<br><strong>Bautista Ubillús, Efrain Ricardo</strong></p>
+<p style="margin: 0 0 34px 0;">Equipo<br><strong>GreenTech</strong></p>
+<p style="margin: 0 0 34px 0;">Proyecto<br><strong>SkyCrop</strong></p>
+<p style="margin: 0 0 16px 0;"><strong>Integrantes</strong></p>
+<table style="margin: 0 auto 34px auto; width: auto; border: none; border-collapse: collapse;">
+<tr><td style="border: none; padding: 6px 20px;"><strong>Código</strong></td><td style="border: none; padding: 6px 20px;"><strong>Apellidos y Nombres</strong></td></tr>
+<tr><td style="border: none; padding: 6px 20px;">U202312912</td><td style="border: none; padding: 6px 20px;">Jonseck Choque, Oliver</td></tr>
+<tr><td style="border: none; padding: 6px 20px;">U202410783</td><td style="border: none; padding: 6px 20px;">Castillo Guevara, Mathias Alejandro</td></tr>
 </table>
-
-**Período 202620**
-
-**Diciembre 2026**
-
+<p style="margin: 0 0 34px 0;"><strong>Período 202620</strong></p>
+<p style="margin: 0;"><strong>Diciembre 2026</strong></p>
 </div>
 
 <div style="page-break-after: always;"></div>
