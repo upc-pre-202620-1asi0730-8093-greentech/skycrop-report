@@ -2072,7 +2072,7 @@ En la captura del paso 7, la agrupación `Account management` comprende operacio
 
 ### 4.6.2. Software Architecture Context Diagram. 
 
-<img src="resources/imgs/Software Architecture Diagram/Context_Diagram_new.png"
+<img src="resources/imgs/Software Architecture Diagram/Context_Diagram_newer.png"
 alt="Context-Diagram">
 
 ### 4.6.3. Software Architecture Container Diagrams.
